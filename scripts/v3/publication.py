@@ -46,19 +46,17 @@ _PUBLIC_EVENT_KEYS = {
     "source_id",
     "modality",
     "evidence_boundary",
-    "evidence_clips",
+    "evidence_ranges",
     "visual_observation",
     "viewing_value",
     "watch_focus",
     "formal_projection_sha256",
 }
-_PUBLIC_CLIP_KEYS = {
-    "clip_id",
+_PUBLIC_RANGE_KEYS = {
+    "range_id",
     "start_ms",
     "end_ms",
-    "modality",
     "evidence_text",
-    "visual_observation",
 }
 
 
@@ -206,60 +204,43 @@ def _approved_projection(
     return projection
 
 
-def _clip_id(
+def _range_id(
     teaching_event_id: str,
     start_ms: int,
     end_ms: int,
-    modality: str,
     evidence_text: str,
-    visual_observation: str,
 ) -> str:
     fingerprint = sha256_json(
         {
             "teaching_event_id": teaching_event_id,
             "start_ms": start_ms,
             "end_ms": end_ms,
-            "modality": modality,
             "evidence_text": evidence_text,
-            "visual_observation": visual_observation,
         }
     )
-    return f"clip_{fingerprint[:24]}"
+    return f"range_{fingerprint[:24]}"
 
 
-def _public_clip(
+def _public_range(
     *,
     teaching_event_id: str,
     start_ms: int,
     end_ms: int,
     evidence_text: str,
-    visual_observation: str,
     has_visual: bool,
 ) -> dict[str, Any]:
-    has_text = bool(evidence_text.strip())
-    if has_text and has_visual:
-        modality = "multimodal"
-    elif has_text:
-        modality = "language"
-    elif has_visual:
-        modality = "visual"
-    else:
-        raise ValueError("public evidence clip has no approved modality")
-    public_visual = visual_observation if has_visual else ""
+    if not evidence_text.strip() and not has_visual:
+        raise ValueError("public evidence range has no approved evidence")
     return {
-        "clip_id": _clip_id(
+        "range_id": _range_id(
             teaching_event_id,
             start_ms,
             end_ms,
-            modality,
             evidence_text,
-            public_visual,
         ),
         "start_ms": start_ms,
         "end_ms": end_ms,
-        "modality": modality,
         "evidence_text": evidence_text,
-        "visual_observation": public_visual,
     }
 
 
@@ -349,13 +330,12 @@ def export_publication(
                         f"publication projection: {event_id}"
                     )
                 has_visual = bool(visual_timestamps)
-                public_clips = [
-                    _public_clip(
+                public_ranges = [
+                    _public_range(
                         teaching_event_id=event_id,
                         start_ms=event_content["start_ms"],
                         end_ms=event_content["end_ms"],
                         evidence_text=full_text,
-                        visual_observation=full_visual_observation,
                         has_visual=has_visual,
                     )
                 ]
@@ -365,7 +345,7 @@ def export_publication(
                 watch_focus = event_content.get("watch_focus", "")
             else:
                 projection_content = projection["payload"]["content"]
-                public_clips = []
+                public_ranges = []
                 for clip in projection_content["clips"]:
                     selected = [
                         transcript_segments[segment_id]
@@ -384,15 +364,12 @@ def export_publication(
                         clip["start_ms"] <= timestamp <= clip["end_ms"]
                         for timestamp in visual_timestamps
                     )
-                    public_clips.append(
-                        _public_clip(
+                    public_ranges.append(
+                        _public_range(
                             teaching_event_id=event_id,
                             start_ms=clip["start_ms"],
                             end_ms=clip["end_ms"],
                             evidence_text=evidence_text,
-                            visual_observation=projection_content.get(
-                                "visual_observation", ""
-                            ),
                             has_visual=has_visual,
                         )
                     )
@@ -406,7 +383,7 @@ def export_publication(
                 "source_id": source["source_id"],
                 "modality": event_content["modality"],
                 "evidence_boundary": evidence_boundary,
-                "evidence_clips": public_clips,
+                "evidence_ranges": public_ranges,
                 "visual_observation": visual_observation,
                 "viewing_value": viewing_value,
                 "watch_focus": watch_focus,
@@ -524,24 +501,27 @@ def validate_publication(publication: dict[str, Any]) -> dict[str, int]:
             )
         if event.get("source_id") not in known_sources:
             raise ValueError("publication event references an unknown source")
-        clips = event.get("evidence_clips")
-        if not isinstance(clips, list) or not clips:
-            raise ValueError("publication event requires evidence clips")
-        clip_ids: list[str] = []
+        ranges = event.get("evidence_ranges")
+        if not isinstance(ranges, list) or not ranges:
+            raise ValueError("publication event requires evidence ranges")
+        range_ids: list[str] = []
         previous_end = -1
-        for clip in clips:
-            if not isinstance(clip, dict) or set(clip) != _PUBLIC_CLIP_KEYS:
-                raise ValueError(
-                    "publication evidence-clip fields do not match the contract"
-                )
-            clip_id = clip.get("clip_id")
-            if not isinstance(clip_id, str) or not re.fullmatch(
-                r"clip_[0-9a-f]{24}", clip_id
+        for evidence_range in ranges:
+            if (
+                not isinstance(evidence_range, dict)
+                or set(evidence_range) != _PUBLIC_RANGE_KEYS
             ):
-                raise ValueError("publication evidence clip identity is invalid")
-            clip_ids.append(clip_id)
-            start = clip.get("start_ms")
-            end = clip.get("end_ms")
+                raise ValueError(
+                    "publication evidence-range fields do not match the contract"
+                )
+            range_id = evidence_range.get("range_id")
+            if not isinstance(range_id, str) or not re.fullmatch(
+                r"range_[0-9a-f]{24}", range_id
+            ):
+                raise ValueError("publication evidence range identity is invalid")
+            range_ids.append(range_id)
+            start = evidence_range.get("start_ms")
+            end = evidence_range.get("end_ms")
             if (
                 not isinstance(start, int)
                 or not isinstance(end, int)
@@ -549,20 +529,15 @@ def validate_publication(publication: dict[str, Any]) -> dict[str, int]:
                 or end <= start
                 or start < previous_end
             ):
-                raise ValueError("publication evidence clip time range is invalid")
+                raise ValueError("publication evidence range time is invalid")
             previous_end = end
             if end - start > 120_000:
-                raise ValueError("publication evidence clip is too long")
-            if clip.get("modality") not in {"language", "visual", "multimodal"}:
-                raise ValueError("publication evidence clip modality is invalid")
-            for field in ("evidence_text", "visual_observation"):
-                value = clip.get(field)
-                if not isinstance(value, str) or len(value) > 500:
-                    raise ValueError("publication evidence clip text is too long")
-            if not clip["evidence_text"] and not clip["visual_observation"]:
-                raise ValueError("publication evidence clip is empty")
-        if len(clip_ids) != len(set(clip_ids)):
-            raise ValueError("publication evidence clip ids are not unique")
+                raise ValueError("publication evidence range is too long")
+            evidence_text = evidence_range.get("evidence_text")
+            if not isinstance(evidence_text, str) or len(evidence_text) > 500:
+                raise ValueError("publication evidence range text is too long")
+        if len(range_ids) != len(set(range_ids)):
+            raise ValueError("publication evidence range ids are not unique")
         for field in (
             "evidence_boundary",
             "visual_observation",
@@ -572,6 +547,17 @@ def validate_publication(publication: dict[str, Any]) -> dict[str, int]:
             value = event.get(field)
             if not isinstance(value, str) or len(value) > 500:
                 raise ValueError("publication teaching-event public text is invalid")
+        modality = event.get("modality")
+        visual_observation = event["visual_observation"]
+        has_text = any(item["evidence_text"].strip() for item in ranges)
+        if modality not in {"language", "visual", "multimodal"}:
+            raise ValueError("publication teaching-event modality is invalid")
+        if modality == "language" and (not has_text or visual_observation):
+            raise ValueError("language evidence unit has inconsistent evidence")
+        if modality == "visual" and (not visual_observation or has_text):
+            raise ValueError("visual evidence unit has inconsistent evidence")
+        if modality == "multimodal" and (not has_text or not visual_observation):
+            raise ValueError("multimodal evidence unit has inconsistent evidence")
     for claim in claims:
         supports = claim.get("support_event_ids")
         if not isinstance(supports, list) or not supports:

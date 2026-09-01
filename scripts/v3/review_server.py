@@ -367,11 +367,11 @@ class ReviewApplication:
         clips = []
         for index, raw_range in enumerate(raw_ranges, start=1):
             if not isinstance(raw_range, dict):
-                raise ValueError(f"publication clip {index} must be an object")
+                raise ValueError(f"publication range {index} must be an object")
             start = raw_range.get("start_ms")
             end = raw_range.get("end_ms")
             if not isinstance(start, int) or not isinstance(end, int):
-                raise ValueError(f"publication clip {index} times must be integers")
+                raise ValueError(f"publication range {index} times must be integers")
             selected = [
                 segment
                 for segment in formal_segments
@@ -384,7 +384,7 @@ class ReviewApplication:
                 selected[0]["start_ms"] != start or selected[-1]["end_ms"] != end
             ):
                 raise ValueError(
-                    f"publication clip {index} must align to formal transcript boundaries"
+                    f"publication range {index} must align to formal transcript boundaries"
                 )
             clips.append(
                 {

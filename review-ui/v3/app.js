@@ -90,10 +90,10 @@ function collectVisualTimestamps() {
 function collectProjectionRanges() {
   return lines($("#projection-ranges").value).map((line, index) => {
     const parts = line.split(/\s*[–—-]\s*/);
-    if (parts.length !== 2) throw new Error(`公开片段第 ${index + 1} 行无法识别：${line}`);
+    if (parts.length !== 2) throw new Error(`证据范围第 ${index + 1} 行无法识别：${line}`);
     const start_ms = parseReviewTimestamp(parts[0]);
     const end_ms = parseReviewTimestamp(parts[1]);
-    if (end_ms <= start_ms) throw new Error(`公开片段第 ${index + 1} 行结束时间必须晚于开始时间。`);
+    if (end_ms <= start_ms) throw new Error(`证据范围第 ${index + 1} 行结束时间必须晚于开始时间。`);
     return { start_ms, end_ms };
   });
 }
@@ -610,7 +610,7 @@ function renderProjectionForm() {
     const segments = new Map((formalContent()?.segments || []).map((item) => [item.segment_id, item]));
     preview.textContent = (value.clips || []).map((clip, index) => {
       const text = (clip.segment_ids || []).map((segmentId) => segments.get(segmentId)?.text || "").filter(Boolean).join(" ");
-      return `片段 ${index + 1} · ${formatReviewTimestamp(clip.start_ms)}–${formatReviewTimestamp(clip.end_ms)}\n${text || "[视觉片段]"}`;
+      return `范围 ${index + 1} · ${formatReviewTimestamp(clip.start_ms)}–${formatReviewTimestamp(clip.end_ms)}\n${text || "[视觉范围]"}`;
     }).join("\n\n");
     preview.hidden = false;
   }
@@ -946,15 +946,15 @@ async function transitionProjection(action) {
     return;
   }
   confirmFormal(
-    "批准公开证据片段",
-    "确认这些不连续片段足以公开支撑当前教学事件，且没有遗漏会改变含义的上下文。",
+    "批准公开证据单元",
+    "确认这个证据单元及其不连续时间范围足以公开支撑当前教学事件，且没有遗漏会改变含义的上下文。",
     "这只批准净化投影，不改变正式转写、来源事实或领域主张；自动系统不能替你执行。",
     async () => {
       await api("/api/entities/transition", {
         method: "POST",
         body: { ...body, reviewer_id: reviewer(), human_confirmation: true },
       });
-      await refreshAfter("公开证据片段已批准并写入 append-only 账本。");
+      await refreshAfter("公开证据单元已批准并写入 append-only 账本。");
     }
   );
 }

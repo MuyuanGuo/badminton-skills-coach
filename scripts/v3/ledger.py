@@ -445,7 +445,7 @@ class ReviewLedger:
         event_content = event_head["payload"]["content"]
         clips = content.get("clips")
         if not isinstance(clips, list) or not clips:
-            raise ValueError("publication projection requires at least one clip")
+            raise ValueError("publication projection requires at least one evidence range")
         for field in ("evidence_boundary", "viewing_value", "watch_focus"):
             _require_nonempty(content.get(field), f"publication projection {field}")
         visual_observation = content.get("visual_observation", "")
@@ -489,7 +489,7 @@ class ReviewLedger:
                 "end_ms",
                 "segment_ids",
             }:
-                raise ValueError(f"publication clip {index} fields must be exact")
+                raise ValueError(f"publication range {index} fields must be exact")
             start = clip.get("start_ms")
             end = clip.get("end_ms")
             segment_ids = clip.get("segment_ids")
@@ -500,50 +500,50 @@ class ReviewLedger:
                 or end > event_content["end_ms"]
                 or end <= start
             ):
-                raise ValueError(f"publication clip {index} has an invalid time range")
+                raise ValueError(f"publication range {index} has an invalid time range")
             if start < previous_end:
                 raise ValueError(
-                    "publication clips must be ordered and non-overlapping"
+                    "publication ranges must be ordered and non-overlapping"
                 )
             previous_end = end
             if end - start > 120_000:
-                raise ValueError("public evidence clip exceeds the 120-second limit")
+                raise ValueError("public evidence range exceeds the 120-second limit")
             if not isinstance(segment_ids, list) or any(
                 not isinstance(segment_id, str) or not segment_id
                 for segment_id in segment_ids
             ):
-                raise ValueError(f"publication clip {index} segment ids are invalid")
+                raise ValueError(f"publication range {index} segment ids are invalid")
             if len(segment_ids) != len(set(segment_ids)):
                 raise ValueError(
-                    f"publication clip {index} repeats a transcript segment"
+                    f"publication range {index} repeats a transcript segment"
                 )
             if used_segment_ids & set(segment_ids):
-                raise ValueError("publication clips cannot repeat transcript segments")
+                raise ValueError("publication ranges cannot repeat transcript segments")
             used_segment_ids.update(segment_ids)
             if not set(segment_ids) <= allowed_segment_ids:
                 raise ValueError(
-                    "publication clip references text outside the teaching event"
+                    "publication range references text outside the teaching event"
                 )
             selected = [transcript_segments[segment_id] for segment_id in segment_ids]
             selected.sort(key=lambda item: (item["start_ms"], item["end_ms"]))
             if selected:
                 if selected[0]["start_ms"] != start or selected[-1]["end_ms"] != end:
                     raise ValueError(
-                        "publication clip boundaries must match its transcript segments"
+                        "publication range boundaries must match its transcript segments"
                     )
                 evidence_text = " ".join(item["text"].strip() for item in selected)
                 if len(evidence_text) > 500:
                     raise ValueError(
-                        "public evidence clip exceeds the 500-character limit"
+                        "public evidence range exceeds the 500-character limit"
                     )
             has_visual = any(start <= value <= end for value in visual_timestamps)
             if not selected and not has_visual:
                 raise ValueError(
-                    "publication clip requires transcript text or a reviewed visual timestamp"
+                    "publication range requires transcript text or a reviewed visual timestamp"
                 )
             if has_visual and not visual_observation.strip():
                 raise ValueError(
-                    "visual publication clips require a public visual observation"
+                    "visual publication ranges require a public visual observation"
                 )
 
     def _validate_action_payload(

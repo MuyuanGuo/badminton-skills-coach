@@ -65,6 +65,13 @@ class PublicationContractTests(unittest.TestCase):
         checked_in = read_json(ROOT / "data/v3/publication.json")
         report = validate_publication(checked_in)
         self.assertGreaterEqual(report["claims"], 1)
+        for evidence_unit in checked_in["teaching_events"]:
+            self.assertTrue(evidence_unit["evidence_ranges"])
+            for evidence_range in evidence_unit["evidence_ranges"]:
+                self.assertEqual(
+                    set(evidence_range),
+                    {"range_id", "start_ms", "end_ms", "evidence_text"},
+                )
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             manifest = build_shadow_artifacts(
@@ -177,6 +184,45 @@ class PublicationContractTests(unittest.TestCase):
             },
         )
 
+    def test_explicit_play_mode_excludes_only_the_opposite_mode(self):
+        publication = read_json(ROOT / "data/v3/publication.json")
+        with tempfile.TemporaryDirectory() as directory:
+            store = Path(directory) / "shadow.sqlite3"
+            build_runtime(publication, store)
+            attack = shadow_answer_packet(
+                store,
+                "右手头顶突击架拍太低，杀球落点偏长怎么办？",
+            )
+            passive = shadow_answer_packet(
+                store,
+                "后场被动球来不及架拍和发力怎么办？",
+            )
+            mixed = shadow_answer_packet(
+                store,
+                "后场突击和被动球的架拍分别要注意什么？",
+            )
+
+        attack_ids = {claim["claim_id"] for claim in attack["claims"]}
+        passive_ids = {claim["claim_id"] for claim in passive["claims"]}
+        mixed_ids = {claim["claim_id"] for claim in mixed["claims"]}
+        self.assertIn("claim_e21c34d827bd54886c4b6fdb", attack_ids)
+        self.assertNotIn("claim_e21c34d827bd54886c4b6fdb", passive_ids)
+        self.assertIn("claim_e21c34d827bd54886c4b6fdb", mixed_ids)
+        self.assertTrue(
+            {
+                "claim_78bcfcdbb4600f3b7d75a774",
+                "claim_86db9db46f65ac031864654d",
+            }
+            & passive_ids
+        )
+        self.assertTrue(
+            {
+                "claim_78bcfcdbb4600f3b7d75a774",
+                "claim_86db9db46f65ac031864654d",
+            }
+            & mixed_ids
+        )
+
 
 class SanitizedPublicationTests(unittest.TestCase):
     def build_fixture_publication(self, ledger):
@@ -285,7 +331,7 @@ class SanitizedPublicationTests(unittest.TestCase):
             self.assertEqual(opposite["claims"], [])
             self.assertTrue(opposite["evidence_gap"])
 
-    def test_approved_projection_exports_disjoint_clips_without_segment_ids(self):
+    def test_approved_projection_exports_one_unit_with_disjoint_ranges(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             with ReviewLedger(root / "ledger.sqlite3") as ledger:
@@ -305,7 +351,7 @@ class SanitizedPublicationTests(unittest.TestCase):
                         [segment["segment_id"] for segment in selected],
                     ),
                     "viewing_value": "验证多片段不会伪装成连续窗口",
-                    "watch_focus": "分别核对两个公开片段",
+                    "watch_focus": "分别核对两个公开证据范围",
                 }
                 event_payload = {
                     "content": event_content,
@@ -367,9 +413,9 @@ class SanitizedPublicationTests(unittest.TestCase):
                 publication = export_publication(ledger)
 
             event = publication["teaching_events"][0]
-            self.assertEqual(len(event["evidence_clips"]), 2)
+            self.assertEqual(len(event["evidence_ranges"]), 2)
             self.assertEqual(
-                [clip["start_ms"] for clip in event["evidence_clips"]],
+                [item["start_ms"] for item in event["evidence_ranges"]],
                 [segment["start_ms"] for segment in selected],
             )
             serialized = json.dumps(publication, ensure_ascii=False)
@@ -378,7 +424,26 @@ class SanitizedPublicationTests(unittest.TestCase):
             store = root / "shadow.sqlite3"
             build_runtime(publication, store)
             packet = shadow_answer_packet(store, "fixture-only")
-            self.assertEqual(len(packet["evidence"][0]["evidence_clips"]), 2)
+            self.assertEqual(len(packet["evidence"]), 1)
+            self.assertEqual(len(packet["evidence"][0]["evidence_ranges"]), 2)
+
+    def test_multirange_unit_keeps_visual_observation_only_at_unit_level(self):
+        publication = read_json(ROOT / "data/v3/publication.json")
+        event = next(
+            item
+            for item in publication["teaching_events"]
+            if item["teaching_event_id"] == "event_cae9b9dc1ddd91cb06e2bdab"
+        )
+
+        self.assertEqual(len(event["evidence_ranges"]), 2)
+        self.assertIn("00:34–01:18", event["visual_observation"])
+        self.assertTrue(
+            all(
+                "visual_observation" not in evidence_range
+                and "modality" not in evidence_range
+                for evidence_range in event["evidence_ranges"]
+            )
+        )
 
     def test_approved_projection_is_validated_and_written_atomically(self):
         with tempfile.TemporaryDirectory() as directory:

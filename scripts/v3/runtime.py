@@ -16,7 +16,7 @@ from v3.publication import validate_publication
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SCHEMA = ROOT / "schemas" / "v3" / "runtime.sql"
-RETRIEVAL_RULE_VERSION = "v3-shadow-retrieval-v4"
+RETRIEVAL_RULE_VERSION = "v3-shadow-retrieval-v5"
 
 HAND_SIDE_TERMS = {
     "forehand": ("正手", "正拍", "forehand"),
@@ -86,6 +86,32 @@ MIXED_COURT_AREA_TERMS = (
     "front court or rear court",
 )
 
+PLAY_MODE_TERMS = {
+    "attack": (
+        "突击",
+        "杀球",
+        "进攻",
+        "smash",
+        "attack",
+        "attacking",
+    ),
+    "passive": (
+        "被动",
+        "passive",
+    ),
+}
+MIXED_PLAY_MODE_TERMS = (
+    "攻防",
+    "进攻和被动",
+    "进攻或被动",
+    "突击和被动",
+    "突击或被动",
+    "杀球和被动",
+    "杀球或被动",
+    "attack and passive",
+    "attack or passive",
+)
+
 
 def _runtime_fingerprint(publication: dict[str, Any]) -> str:
     return sha256_json(
@@ -149,7 +175,7 @@ def build_runtime(
                         event["source_id"],
                         event["modality"],
                         event["evidence_boundary"],
-                        canonical_json(event["evidence_clips"]),
+                        canonical_json(event["evidence_ranges"]),
                         event["visual_observation"],
                         event["viewing_value"],
                         event["watch_focus"],
@@ -269,6 +295,10 @@ def _court_areas(text: str) -> set[str]:
     return _explicit_axis_values(text, COURT_AREA_TERMS, MIXED_COURT_AREA_TERMS)
 
 
+def _play_modes(text: str) -> set[str]:
+    return _explicit_axis_values(text, PLAY_MODE_TERMS, MIXED_PLAY_MODE_TERMS)
+
+
 def _claim_positive_scope(row: sqlite3.Row, aliases: list[str]) -> str:
     return " ".join(
         [
@@ -290,6 +320,13 @@ def _claim_handednesses(row: sqlite3.Row, aliases: list[str]) -> set[str]:
 
 def _claim_court_areas(row: sqlite3.Row, aliases: list[str]) -> set[str]:
     return _court_areas(_claim_positive_scope(row, aliases))
+
+
+def _claim_play_modes(row: sqlite3.Row, aliases: list[str]) -> set[str]:
+    # Symptoms and applicability can describe a consequence or a negated alternative
+    # (for example, an attack that leaves the player passive). Topic and aliases carry
+    # the claim's positive retrieval intent without turning those contrasts into scope.
+    return _play_modes(" ".join([row["topic"], *aliases]))
 
 
 def _opposite_explicit_axis(
@@ -347,6 +384,7 @@ def shadow_answer_packet(path: Path, query: str, limit: int = 5) -> dict[str, An
         query_sides = _hand_sides(query)
         query_handednesses = _handednesses(query)
         query_court_areas = _court_areas(query)
+        query_play_modes = _play_modes(query)
         scored = []
         for row in connection.execute(
             "SELECT * FROM semantic_claims ORDER BY claim_id"
@@ -364,6 +402,8 @@ def shadow_answer_packet(path: Path, query: str, limit: int = 5) -> dict[str, An
                 query_handednesses, _claim_handednesses(row, aliases)
             ) or _opposite_explicit_axis(
                 query_court_areas, _claim_court_areas(row, aliases)
+            ) or _opposite_explicit_axis(
+                query_play_modes, _claim_play_modes(row, aliases)
             ):
                 continue
             score = _claim_score(query, row, aliases)
@@ -404,7 +444,7 @@ def shadow_answer_packet(path: Path, query: str, limit: int = 5) -> dict[str, An
                     "canonical_url": row["canonical_url"],
                     "alternate_urls": json.loads(row["alternate_urls_json"]),
                     "modality": row["modality"],
-                    "evidence_clips": json.loads(row["evidence_clips_json"]),
+                    "evidence_ranges": json.loads(row["evidence_ranges_json"]),
                     "visual_observation": row["visual_observation"],
                     "evidence_boundary": row["evidence_boundary"],
                     "viewing_value": row["viewing_value"],

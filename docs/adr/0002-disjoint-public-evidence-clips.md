@@ -1,6 +1,6 @@
 # ADR 0002: disjoint public evidence clips
 
-- Status: accepted
+- Status: superseded by ADR 0003
 - Date: 2026-08-31
 - Decision owner: product owner
 - Supersedes: the single-window assumption in the initial M1 publication shape
