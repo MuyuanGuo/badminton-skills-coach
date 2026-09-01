@@ -16,12 +16,82 @@ from v3.publication import validate_publication
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SCHEMA = ROOT / "schemas" / "v3" / "runtime.sql"
+RETRIEVAL_RULE_VERSION = "v3-shadow-retrieval-v4"
+
+HAND_SIDE_TERMS = {
+    "forehand": ("正手", "正拍", "forehand"),
+    "backhand": ("反手", "反拍", "backhand"),
+}
+MIXED_HAND_SIDE_TERMS = (
+    "正反手",
+    "正反拍",
+    "正反两侧",
+    "正反两边",
+    "forehand and backhand",
+    "forehand or backhand",
+)
+
+HANDEDNESS_TERMS = {
+    "left_handed": (
+        "左手持拍",
+        "左手握拍",
+        "左撇子",
+        "left-handed",
+        "left handed",
+    ),
+    "right_handed": (
+        "右手持拍",
+        "右手握拍",
+        "右撇子",
+        "right-handed",
+        "right handed",
+    ),
+}
+MIXED_HANDEDNESS_TERMS = (
+    "左右手持拍",
+    "左右手握拍",
+    "左/右手持拍",
+    "左/右手握拍",
+    "左手和右手持拍",
+    "左手或右手持拍",
+    "左手持拍和右手持拍",
+    "左手持拍或右手持拍",
+    "left- and right-handed",
+    "left and right handed",
+    "left-handed and right-handed",
+    "left-handed or right-handed",
+)
+
+COURT_AREA_TERMS = {
+    "frontcourt": ("网前", "前场", "frontcourt", "front court"),
+    "rearcourt": (
+        "后场",
+        "rearcourt",
+        "rear court",
+        "backcourt",
+        "back court",
+    ),
+}
+MIXED_COURT_AREA_TERMS = (
+    "前后场",
+    "前后场区",
+    "网前和后场",
+    "网前或后场",
+    "前场和后场",
+    "前场或后场",
+    "全场",
+    "frontcourt and rearcourt",
+    "frontcourt or rearcourt",
+    "front court and rear court",
+    "front court or rear court",
+)
 
 
 def _runtime_fingerprint(publication: dict[str, Any]) -> str:
     return sha256_json(
         {
             "runtime_schema_version": SCHEMA_VERSION,
+            "retrieval_rule_version": RETRIEVAL_RULE_VERSION,
             "publication_fingerprint": publication["publication_fingerprint"],
             "sources": publication["sources"],
             "teaching_events": publication["teaching_events"],
@@ -54,6 +124,7 @@ def build_runtime(
                 "schema_version": SCHEMA_VERSION,
                 "publication_id": publication["publication_id"],
                 "publication_fingerprint": publication["publication_fingerprint"],
+                "retrieval_rule_version": RETRIEVAL_RULE_VERSION,
                 "runtime_fingerprint": runtime_fingerprint,
             }
             connection.executemany(
@@ -72,15 +143,13 @@ def build_runtime(
                 )
             for event in publication["teaching_events"]:
                 connection.execute(
-                    "INSERT INTO teaching_events VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    "INSERT INTO teaching_events VALUES (?,?,?,?,?,?,?,?,?)",
                     (
                         event["teaching_event_id"],
                         event["source_id"],
-                        event["start_ms"],
-                        event["end_ms"],
                         event["modality"],
                         event["evidence_boundary"],
-                        event["evidence_text"],
+                        canonical_json(event["evidence_clips"]),
                         event["visual_observation"],
                         event["viewing_value"],
                         event["watch_focus"],
@@ -139,6 +208,7 @@ def build_runtime(
         "schema_version": SCHEMA_VERSION,
         "publication_id": publication["publication_id"],
         "publication_fingerprint": publication["publication_fingerprint"],
+        "retrieval_rule_version": RETRIEVAL_RULE_VERSION,
         "runtime_fingerprint": runtime_fingerprint,
         "row_counts": counts,
     }
@@ -170,6 +240,66 @@ def _claim_score(query: str, row: sqlite3.Row, aliases: list[str]) -> int:
     if any(len(term) >= 4 for term in matched_terms) or len(matched_terms) >= 2:
         score += len(matched_terms)
     return score
+
+
+def _explicit_axis_values(
+    text: str,
+    terms_by_value: dict[str, tuple[str, ...]],
+    mixed_terms: tuple[str, ...],
+) -> set[str]:
+    folded = text.casefold()
+    if any(term in folded for term in mixed_terms):
+        return set(terms_by_value)
+    return {
+        value
+        for value, terms in terms_by_value.items()
+        if any(term in folded for term in terms)
+    }
+
+
+def _hand_sides(text: str) -> set[str]:
+    return _explicit_axis_values(text, HAND_SIDE_TERMS, MIXED_HAND_SIDE_TERMS)
+
+
+def _handednesses(text: str) -> set[str]:
+    return _explicit_axis_values(text, HANDEDNESS_TERMS, MIXED_HANDEDNESS_TERMS)
+
+
+def _court_areas(text: str) -> set[str]:
+    return _explicit_axis_values(text, COURT_AREA_TERMS, MIXED_COURT_AREA_TERMS)
+
+
+def _claim_positive_scope(row: sqlite3.Row, aliases: list[str]) -> str:
+    return " ".join(
+        [
+            row["topic"],
+            *json.loads(row["symptoms_json"]),
+            *json.loads(row["applicability_json"]),
+            *aliases,
+        ]
+    )
+
+
+def _claim_hand_sides(row: sqlite3.Row, aliases: list[str]) -> set[str]:
+    return _hand_sides(_claim_positive_scope(row, aliases))
+
+
+def _claim_handednesses(row: sqlite3.Row, aliases: list[str]) -> set[str]:
+    return _handednesses(_claim_positive_scope(row, aliases))
+
+
+def _claim_court_areas(row: sqlite3.Row, aliases: list[str]) -> set[str]:
+    return _court_areas(_claim_positive_scope(row, aliases))
+
+
+def _opposite_explicit_axis(
+    query_values: set[str], claim_values: set[str]
+) -> bool:
+    return (
+        len(query_values) == 1
+        and bool(claim_values)
+        and query_values.isdisjoint(claim_values)
+    )
 
 
 def re_split_query(query: str) -> list[str]:
@@ -214,8 +344,13 @@ def shadow_answer_packet(path: Path, query: str, limit: int = 5) -> dict[str, An
     connection.row_factory = sqlite3.Row
     try:
         metadata = dict(connection.execute("SELECT key,value FROM metadata"))
+        query_sides = _hand_sides(query)
+        query_handednesses = _handednesses(query)
+        query_court_areas = _court_areas(query)
         scored = []
-        for row in connection.execute("SELECT * FROM semantic_claims ORDER BY claim_id"):
+        for row in connection.execute(
+            "SELECT * FROM semantic_claims ORDER BY claim_id"
+        ):
             aliases = [
                 alias_row[0]
                 for alias_row in connection.execute(
@@ -223,6 +358,14 @@ def shadow_answer_packet(path: Path, query: str, limit: int = 5) -> dict[str, An
                     (row["claim_id"],),
                 )
             ]
+            if _opposite_explicit_axis(
+                query_sides, _claim_hand_sides(row, aliases)
+            ) or _opposite_explicit_axis(
+                query_handednesses, _claim_handednesses(row, aliases)
+            ) or _opposite_explicit_axis(
+                query_court_areas, _claim_court_areas(row, aliases)
+            ):
+                continue
             score = _claim_score(query, row, aliases)
             if score > 0:
                 scored.append((score, row, aliases))
@@ -238,7 +381,9 @@ def shadow_answer_packet(path: Path, query: str, limit: int = 5) -> dict[str, An
                 )
             }
         )
-        labels = {event_id: f"V{index + 1}" for index, event_id in enumerate(evidence_ids)}
+        labels = {
+            event_id: f"V{index + 1}" for index, event_id in enumerate(evidence_ids)
+        }
         evidence = []
         for event_id in evidence_ids:
             row = connection.execute(
@@ -258,10 +403,8 @@ def shadow_answer_packet(path: Path, query: str, limit: int = 5) -> dict[str, An
                     "platform": row["platform"],
                     "canonical_url": row["canonical_url"],
                     "alternate_urls": json.loads(row["alternate_urls_json"]),
-                    "start_ms": row["start_ms"],
-                    "end_ms": row["end_ms"],
                     "modality": row["modality"],
-                    "evidence_text": row["evidence_text"],
+                    "evidence_clips": json.loads(row["evidence_clips_json"]),
                     "visual_observation": row["visual_observation"],
                     "evidence_boundary": row["evidence_boundary"],
                     "viewing_value": row["viewing_value"],
@@ -295,6 +438,7 @@ def shadow_answer_packet(path: Path, query: str, limit: int = 5) -> dict[str, An
             )
         return {
             "runtime_version": "v3-shadow",
+            "retrieval_rule_version": metadata["retrieval_rule_version"],
             "runtime_fingerprint": metadata["runtime_fingerprint"],
             "query": query,
             "claims": claims,

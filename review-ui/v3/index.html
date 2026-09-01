@@ -167,6 +167,31 @@
             <button id="verify-event" class="button button-primary" type="button">确认来源事实</button>
           </div>
         </form>
+        <section class="projection-gate" aria-labelledby="projection-gate-title">
+          <div class="subheading-row">
+            <div>
+              <p class="eyebrow">Sanitized public evidence</p>
+              <h3 id="projection-gate-title">公开证据投影</h3>
+            </div>
+            <span id="projection-state" class="state-chip">locked</span>
+          </div>
+          <p class="field-note">只有完整事件超过公开上限时才需要。每个片段最长 120 秒、文字不超过 500 字；多个片段不会被伪装成一个连续窗口。</p>
+          <form id="projection-form" class="review-form">
+            <input id="projection-id" type="hidden">
+            <label>公开片段（每行一个起止时间）
+              <textarea id="projection-ranges" rows="3" placeholder="00:37.140–01:12.870&#10;02:38.100–03:35.260"></textarea>
+            </label>
+            <label>公开证据边界<textarea id="projection-boundary" rows="3"></textarea></label>
+            <label>公开画面观察<textarea id="projection-visual" rows="3"></textarea></label>
+            <label>为什么值得看<input id="projection-value"></label>
+            <label>观看重点<input id="projection-focus"></label>
+            <pre id="projection-clips-preview" class="clip-preview" hidden></pre>
+            <div class="approval-lane">
+              <button id="save-projection-draft" class="button button-secondary" type="button">保存投影候选</button>
+              <button id="approve-projection" class="button button-warning" type="button">批准公开证据片段</button>
+            </div>
+          </form>
+        </section>
       </section>
 
       <section id="view-claim" class="view" aria-labelledby="claim-title" hidden>

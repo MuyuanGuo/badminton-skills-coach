@@ -184,6 +184,7 @@ def verified_event(ledger, candidate, compiled, transcript_head):
 def published_claim(ledger, event_head):
     content = {
         "topic": "synthetic_fixture",
+        "semantic_key": "synthetic_fixture_claim",
         "symptoms": ["合成症状"],
         "applicability": ["仅用于自动化测试"],
         "mechanism": "合成机制，不是羽毛球教学判断",
@@ -221,7 +222,9 @@ def published_claim(ledger, event_head):
 class CanonicalTests(unittest.TestCase):
     def test_canonical_json_and_atomic_write_are_deterministic(self):
         value = {"中文": [2, 1], "a": {"z": True}}
-        self.assertEqual(canonical_json(value), canonical_json(json.loads(canonical_json(value))))
+        self.assertEqual(
+            canonical_json(value), canonical_json(json.loads(canonical_json(value)))
+        )
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "nested" / "value.json"
             atomic_write_json(path, value)
@@ -240,12 +243,18 @@ class StateMachineTests(unittest.TestCase):
                 "Codex model",
                 True,
             )
+        with self.assertRaisesRegex(ValueError, "automated reviewer"):
+            resolve_transition(
+                "publication_projection",
+                "draft",
+                "approve",
+                "system:projection-builder",
+                True,
+            )
 
     def test_state_machine_rejects_skipped_approval(self):
         with self.assertRaisesRegex(ValueError, "invalid semantic_claim transition"):
-            resolve_transition(
-                "semantic_claim", "draft", "publish", "owner", True
-            )
+            resolve_transition("semantic_claim", "draft", "publish", "owner", True)
 
 
 class TranscriptTests(unittest.TestCase):
@@ -383,7 +392,9 @@ class LedgerTests(unittest.TestCase):
                     "source_url": "https://www.douyin.com/video/wrong-source",
                     "media_sha256": "",
                 }
-                with self.assertRaisesRegex(ValueError, "differs from the event source"):
+                with self.assertRaisesRegex(
+                    ValueError, "differs from the event source"
+                ):
                     append_current(
                         ledger,
                         "teaching_event",
@@ -470,7 +481,9 @@ class LedgerTests(unittest.TestCase):
                 loaded = ledger.load_draft("semantic_claim", "claim_draft")
                 self.assertIsNotNone(loaded)
                 assert loaded is not None
-                self.assertEqual(loaded["draft_fingerprint"], saved["draft_fingerprint"])
+                self.assertEqual(
+                    loaded["draft_fingerprint"], saved["draft_fingerprint"]
+                )
                 append_current(
                     ledger,
                     "semantic_claim",

@@ -16,14 +16,19 @@ from v3.state import entity_types, resolve_transition
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SCHEMA = ROOT / "schemas" / "v3" / "review-ledger.sql"
-ACTIVE_DEPENDENCY_STATES = {"source_verified", "domain_approved", "published"}
+ACTIVE_DEPENDENCY_STATES = {
+    "source_verified",
+    "domain_approved",
+    "published",
+    "approved",
+}
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _UTC_TIMESTAMP = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$")
 
 
 def utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace(
-        "+00:00", "Z"
+    return (
+        datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     )
 
 
@@ -288,7 +293,12 @@ class ReviewLedger:
             raise ValueError("unsupported teaching event modality")
         start = content.get("start_ms")
         end = content.get("end_ms")
-        if not isinstance(start, int) or not isinstance(end, int) or start < 0 or end <= start:
+        if (
+            not isinstance(start, int)
+            or not isinstance(end, int)
+            or start < 0
+            or end <= start
+        ):
             raise ValueError("teaching event requires a valid time range")
         evidence_window = content.get("evidence_window")
         if not isinstance(evidence_window, dict):
@@ -313,17 +323,23 @@ class ReviewLedger:
                 if segment["segment_id"] in segment_ids
             ]
             if len(selected) != len(set(segment_ids)):
-                raise ValueError("language evidence references missing transcript segments")
+                raise ValueError(
+                    "language evidence references missing transcript segments"
+                )
             selected.sort(key=lambda segment: (segment["start_ms"], segment["end_ms"]))
             expected_text = " ".join(segment["text"].strip() for segment in selected)
             if evidence_window.get("text") != expected_text:
-                raise ValueError("language evidence text must match the formal transcript")
+                raise ValueError(
+                    "language evidence text must match the formal transcript"
+                )
             if start > selected[0]["start_ms"] or end < selected[-1]["end_ms"]:
                 raise ValueError("teaching event time range must contain its segments")
             if content.get("formal_projection_sha256") != transcript.get(
                 "formal_projection_sha256"
             ):
-                raise ValueError("teaching event is bound to the wrong transcript projection")
+                raise ValueError(
+                    "teaching event is bound to the wrong transcript projection"
+                )
         if modality in {"visual", "multimodal"}:
             _require_nonempty(
                 evidence_window.get("visual_observation"), "visual observation"
@@ -347,11 +363,17 @@ class ReviewLedger:
                 raise ValueError("visual review timestamp is outside the event range")
             if review_basis == "source_page":
                 source = content.get("source")
-                source_url = source.get("canonical_url") if isinstance(source, dict) else ""
+                source_url = (
+                    source.get("canonical_url") if isinstance(source, dict) else ""
+                )
                 if visual_review.get("source_url") != source_url:
-                    raise ValueError("visual review source page differs from the event source")
+                    raise ValueError(
+                        "visual review source page differs from the event source"
+                    )
                 if visual_review.get("media_sha256") not in {"", None}:
-                    raise ValueError("source-page visual review cannot claim a local media hash")
+                    raise ValueError(
+                        "source-page visual review cannot claim a local media hash"
+                    )
             else:
                 media_sha256 = visual_review.get("media_sha256")
                 if not isinstance(media_sha256, str) or not re.fullmatch(
@@ -359,11 +381,18 @@ class ReviewLedger:
                 ):
                     raise ValueError("local visual review requires a media SHA-256")
                 if visual_review.get("source_url") not in {"", None}:
-                    raise ValueError("local visual review cannot claim a source-page URL")
+                    raise ValueError(
+                        "local visual review cannot claim a source-page URL"
+                    )
 
     def _validate_semantic_claim(self, payload: dict[str, Any]) -> None:
         content = payload["content"]
-        for field in ("topic", "mechanism", "correction_direction"):
+        for field in (
+            "topic",
+            "semantic_key",
+            "mechanism",
+            "correction_direction",
+        ):
             _require_nonempty(content.get(field), f"claim {field}")
         for field in ("symptoms", "applicability", "exclusions"):
             value = content.get(field)
@@ -391,6 +420,132 @@ class ReviewLedger:
         for dependency in event_dependencies:
             self._dependency_head(dependency)
 
+    def _validate_publication_projection(self, payload: dict[str, Any]) -> None:
+        """Validate a human-approved, bounded public view of one teaching event."""
+
+        content = payload["content"]
+        teaching_event_id = _require_nonempty(
+            content.get("teaching_event_id"),
+            "publication projection teaching event id",
+        )
+        dependencies = self._dependencies(payload)
+        if len(dependencies) != 1 or dependencies[0]["entity_type"] != "teaching_event":
+            raise ValueError(
+                "publication projection requires exactly one teaching-event dependency"
+            )
+        if dependencies[0]["entity_id"] != teaching_event_id:
+            raise ValueError(
+                "publication projection dependency differs from its teaching event"
+            )
+        event_head = self._dependency_head(dependencies[0])
+        if event_head["state"] != "source_verified":
+            raise ValueError(
+                "publication projection requires a source-verified teaching event"
+            )
+        event_content = event_head["payload"]["content"]
+        clips = content.get("clips")
+        if not isinstance(clips, list) or not clips:
+            raise ValueError("publication projection requires at least one clip")
+        for field in ("evidence_boundary", "viewing_value", "watch_focus"):
+            _require_nonempty(content.get(field), f"publication projection {field}")
+        visual_observation = content.get("visual_observation", "")
+        if not isinstance(visual_observation, str):
+            raise ValueError("publication projection visual_observation must be text")
+        if any(
+            len(str(content.get(field, ""))) > 500
+            for field in (
+                "evidence_boundary",
+                "visual_observation",
+                "viewing_value",
+                "watch_focus",
+            )
+        ):
+            raise ValueError(
+                "publication projection public text exceeds 500 characters"
+            )
+
+        event_window = event_content.get("evidence_window", {})
+        allowed_segment_ids = set(event_window.get("segment_ids") or [])
+        visual_review = event_window.get("visual_review") or {}
+        visual_timestamps = visual_review.get("timestamps_ms") or []
+        transcript_dependencies = [
+            dependency
+            for dependency in event_head["payload"].get("dependencies", [])
+            if dependency["entity_type"] == "transcript"
+        ]
+        transcript_segments: dict[str, dict[str, Any]] = {}
+        if transcript_dependencies:
+            transcript_head = self._dependency_head(transcript_dependencies[0])
+            transcript_segments = {
+                segment["segment_id"]: segment
+                for segment in transcript_head["payload"]["content"]["segments"]
+            }
+
+        previous_end = -1
+        used_segment_ids: set[str] = set()
+        for index, clip in enumerate(clips, start=1):
+            if not isinstance(clip, dict) or set(clip) != {
+                "start_ms",
+                "end_ms",
+                "segment_ids",
+            }:
+                raise ValueError(f"publication clip {index} fields must be exact")
+            start = clip.get("start_ms")
+            end = clip.get("end_ms")
+            segment_ids = clip.get("segment_ids")
+            if (
+                not isinstance(start, int)
+                or not isinstance(end, int)
+                or start < event_content["start_ms"]
+                or end > event_content["end_ms"]
+                or end <= start
+            ):
+                raise ValueError(f"publication clip {index} has an invalid time range")
+            if start < previous_end:
+                raise ValueError(
+                    "publication clips must be ordered and non-overlapping"
+                )
+            previous_end = end
+            if end - start > 120_000:
+                raise ValueError("public evidence clip exceeds the 120-second limit")
+            if not isinstance(segment_ids, list) or any(
+                not isinstance(segment_id, str) or not segment_id
+                for segment_id in segment_ids
+            ):
+                raise ValueError(f"publication clip {index} segment ids are invalid")
+            if len(segment_ids) != len(set(segment_ids)):
+                raise ValueError(
+                    f"publication clip {index} repeats a transcript segment"
+                )
+            if used_segment_ids & set(segment_ids):
+                raise ValueError("publication clips cannot repeat transcript segments")
+            used_segment_ids.update(segment_ids)
+            if not set(segment_ids) <= allowed_segment_ids:
+                raise ValueError(
+                    "publication clip references text outside the teaching event"
+                )
+            selected = [transcript_segments[segment_id] for segment_id in segment_ids]
+            selected.sort(key=lambda item: (item["start_ms"], item["end_ms"]))
+            if selected:
+                if selected[0]["start_ms"] != start or selected[-1]["end_ms"] != end:
+                    raise ValueError(
+                        "publication clip boundaries must match its transcript segments"
+                    )
+                evidence_text = " ".join(item["text"].strip() for item in selected)
+                if len(evidence_text) > 500:
+                    raise ValueError(
+                        "public evidence clip exceeds the 500-character limit"
+                    )
+            has_visual = any(start <= value <= end for value in visual_timestamps)
+            if not selected and not has_visual:
+                raise ValueError(
+                    "publication clip requires transcript text or a reviewed visual timestamp"
+                )
+            if has_visual and not visual_observation.strip():
+                raise ValueError(
+                    "visual publication clips require a public visual observation"
+                )
+
     def _validate_action_payload(
         self,
         entity_type: str,
@@ -413,8 +568,16 @@ class ReviewLedger:
             "publish",
         }:
             self._validate_semantic_claim(payload)
+        elif entity_type == "publication_projection" and action in {
+            "create_draft",
+            "approve",
+        }:
+            self._validate_publication_projection(payload)
         if action in {"domain_approve", "publish"}:
-            if current_head is None or current_head["content_fingerprint"] != content_fingerprint:
+            if (
+                current_head is None
+                or current_head["content_fingerprint"] != content_fingerprint
+            ):
                 raise ValueError(
                     f"{action} cannot silently change previously verified content"
                 )
@@ -731,15 +894,21 @@ class ReviewLedger:
             raise ValueError(f"SQLite integrity check failed: {integrity}")
         projected: dict[tuple[str, str], dict[str, Any]] = {}
         event_count = 0
-        for raw_row in self.connection.execute("SELECT * FROM review_events ORDER BY rowid"):
+        for raw_row in self.connection.execute(
+            "SELECT * FROM review_events ORDER BY rowid"
+        ):
             row = dict(raw_row)
             row["human_confirmation"] = bool(row["human_confirmation"])
             payload = json.loads(row["payload_json"])
             payload_fingerprint, content_fingerprint = self._payload_parts(payload)
             if payload_fingerprint != row["payload_fingerprint"]:
-                raise ValueError(f"event payload fingerprint mismatch: {row['event_id']}")
+                raise ValueError(
+                    f"event payload fingerprint mismatch: {row['event_id']}"
+                )
             if content_fingerprint != row["content_fingerprint"]:
-                raise ValueError(f"event content fingerprint mismatch: {row['event_id']}")
+                raise ValueError(
+                    f"event content fingerprint mismatch: {row['event_id']}"
+                )
             if f"review_{sha256_json(self._event_body(row))}" != row["event_id"]:
                 raise ValueError(f"event identity mismatch: {row['event_id']}")
             key = (row["entity_type"], row["entity_id"])
@@ -762,7 +931,9 @@ class ReviewLedger:
             if row["base_fingerprint"] != fingerprint:
                 raise ValueError(f"event base fingerprint mismatch: {row['event_id']}")
             if row["supersedes_event_id"] != last_event_id:
-                raise ValueError(f"event supersession chain mismatch: {row['event_id']}")
+                raise ValueError(
+                    f"event supersession chain mismatch: {row['event_id']}"
+                )
             projected[key] = {
                 "state": row["to_state"],
                 "revision": row["revision"],
@@ -812,7 +983,9 @@ class ReviewLedger:
             )
         }
         if projected_dependencies != stored_dependencies:
-            raise ValueError("dependency projection does not match current event payloads")
+            raise ValueError(
+                "dependency projection does not match current event payloads"
+            )
         return {
             "events": event_count,
             "entities": len(projected),

@@ -131,9 +131,7 @@ class ReviewApplication:
     def summary(self) -> dict[str, Any]:
         with ReviewLedger(self.ledger_path) as ledger:
             heads = self._scoped_heads(ledger.heads())
-            scoped_keys = {
-                (head["entity_type"], head["entity_id"]) for head in heads
-            }
+            scoped_keys = {(head["entity_type"], head["entity_id"]) for head in heads}
             events = [
                 event
                 for event in ledger.events()
@@ -170,9 +168,7 @@ class ReviewApplication:
         if not isinstance(base_revision, int) or not isinstance(draft, dict):
             raise ValueError("draft requires base_revision and a draft object")
         with ReviewLedger(self.ledger_path) as ledger:
-            return ledger.save_draft(
-                entity_type, entity_id, base_revision, draft
-            )
+            return ledger.save_draft(entity_type, entity_id, base_revision, draft)
 
     def begin_transcript_review(self, body: dict[str, Any]) -> dict[str, Any]:
         with ReviewLedger(self.ledger_path) as ledger:
@@ -192,7 +188,10 @@ class ReviewApplication:
                 ),
                 note=str(body.get("note") or ""),
             )
-            return {"event": event, "head": ledger.head("transcript", self.transcript_id)}
+            return {
+                "event": event,
+                "head": ledger.head("transcript", self.transcript_id),
+            }
 
     def preview_transcript(self, body: dict[str, Any]) -> dict[str, Any]:
         decisions = body.get("decisions")
@@ -230,7 +229,9 @@ class ReviewApplication:
     def _transcript_head(self, ledger: ReviewLedger) -> dict[str, Any]:
         head = ledger.head("transcript", self.transcript_id)
         if head is None or head["state"] != "source_verified":
-            raise ValueError("teaching events require a current source-verified transcript")
+            raise ValueError(
+                "teaching events require a current source-verified transcript"
+            )
         return head
 
     def _teaching_event_payload(
@@ -250,9 +251,7 @@ class ReviewApplication:
             content_input.get("visual_observation") or ""
         ).strip()
         if modality in {"visual", "multimodal"}:
-            visual_basis = str(
-                content_input.get("visual_review_basis") or ""
-            ).strip()
+            visual_basis = str(content_input.get("visual_review_basis") or "").strip()
             if visual_basis not in {"local_media", "source_page"}:
                 raise ValueError(
                     "visual evidence requires local_media or source_page review basis"
@@ -308,6 +307,7 @@ class ReviewApplication:
             raise ValueError("claim support_event_ids must be a list")
         content = {
             "topic": str(content_input.get("topic") or "").strip(),
+            "semantic_key": str(content_input.get("semantic_key") or "").strip(),
             "symptoms": content_input.get("symptoms"),
             "applicability": content_input.get("applicability"),
             "mechanism": str(content_input.get("mechanism") or "").strip(),
@@ -316,9 +316,7 @@ class ReviewApplication:
             ).strip(),
             "exclusions": content_input.get("exclusions"),
             "confidence": content_input.get("confidence"),
-            "training_method": str(
-                content_input.get("training_method") or ""
-            ).strip(),
+            "training_method": str(content_input.get("training_method") or "").strip(),
             "support_event_ids": support_ids,
             "aliases": content_input.get("aliases", []),
         }
@@ -330,11 +328,101 @@ class ReviewApplication:
             ),
         }
 
+    @staticmethod
+    def _publication_projection_payload(
+        ledger: ReviewLedger, content_input: dict[str, Any]
+    ) -> dict[str, Any]:
+        teaching_event_id = str(content_input.get("teaching_event_id") or "").strip()
+        event_head = ledger.head("teaching_event", teaching_event_id)
+        if event_head is None or event_head["state"] != "source_verified":
+            raise ValueError(
+                "publication projections require a source-verified teaching event"
+            )
+        transcript_dependencies = [
+            dependency
+            for dependency in event_head["payload"].get("dependencies", [])
+            if dependency["entity_type"] == "transcript"
+        ]
+        formal_segments: list[dict[str, Any]] = []
+        if transcript_dependencies:
+            transcript_head = ledger.head(
+                "transcript", transcript_dependencies[0]["entity_id"]
+            )
+            if (
+                transcript_head is None
+                or transcript_head["state"] != "source_verified"
+                or transcript_head["content_fingerprint"]
+                != transcript_dependencies[0]["fingerprint"]
+            ):
+                raise ValueError(
+                    "publication projection transcript dependency is stale"
+                )
+            formal_segments = transcript_head["payload"]["content"]["segments"]
+        event_segment_ids = set(
+            event_head["payload"]["content"]["evidence_window"].get("segment_ids", [])
+        )
+        raw_ranges = content_input.get("clip_ranges")
+        if not isinstance(raw_ranges, list) or not raw_ranges:
+            raise ValueError("publication projection requires clip ranges")
+        clips = []
+        for index, raw_range in enumerate(raw_ranges, start=1):
+            if not isinstance(raw_range, dict):
+                raise ValueError(f"publication clip {index} must be an object")
+            start = raw_range.get("start_ms")
+            end = raw_range.get("end_ms")
+            if not isinstance(start, int) or not isinstance(end, int):
+                raise ValueError(f"publication clip {index} times must be integers")
+            selected = [
+                segment
+                for segment in formal_segments
+                if segment["segment_id"] in event_segment_ids
+                and segment["start_ms"] >= start
+                and segment["end_ms"] <= end
+            ]
+            selected.sort(key=lambda segment: (segment["start_ms"], segment["end_ms"]))
+            if selected and (
+                selected[0]["start_ms"] != start or selected[-1]["end_ms"] != end
+            ):
+                raise ValueError(
+                    f"publication clip {index} must align to formal transcript boundaries"
+                )
+            clips.append(
+                {
+                    "start_ms": start,
+                    "end_ms": end,
+                    "segment_ids": [segment["segment_id"] for segment in selected],
+                }
+            )
+        content = {
+            "teaching_event_id": teaching_event_id,
+            "clips": clips,
+            "evidence_boundary": str(
+                content_input.get("evidence_boundary") or ""
+            ).strip(),
+            "visual_observation": str(
+                content_input.get("visual_observation") or ""
+            ).strip(),
+            "viewing_value": str(content_input.get("viewing_value") or "").strip(),
+            "watch_focus": str(content_input.get("watch_focus") or "").strip(),
+        }
+        return {
+            "content": content,
+            "dependencies": current_dependencies(
+                ledger, [("teaching_event", teaching_event_id)]
+            ),
+        }
+
     def transition_entity(self, body: dict[str, Any]) -> dict[str, Any]:
         entity_type = str(body.get("entity_type") or "")
         action = str(body.get("action") or "")
-        if entity_type not in {"teaching_event", "semantic_claim"}:
-            raise ValueError("workbench transition supports events and claims only")
+        if entity_type not in {
+            "teaching_event",
+            "semantic_claim",
+            "publication_projection",
+        }:
+            raise ValueError(
+                "workbench transition supports events, claims, and public projections only"
+            )
         content_input = body.get("content")
         if not isinstance(content_input, dict):
             raise ValueError("transition requires a content object")
@@ -353,7 +441,7 @@ class ReviewApplication:
                         ],
                     },
                 )
-            else:
+            elif entity_type == "semantic_claim":
                 generated_id = content_id(
                     "claim",
                     {
@@ -365,10 +453,32 @@ class ReviewApplication:
                 current = ledger.head(entity_type, entity_id_for_head)
                 if action in {"domain_approve", "publish", "withdraw", "reject"}:
                     if current is None:
-                        raise ValueError("formal claim transition requires an existing claim")
+                        raise ValueError(
+                            "formal claim transition requires an existing claim"
+                        )
                     payload = current["payload"]
                 else:
                     payload = self._claim_payload(ledger, content_input)
+            else:
+                teaching_event_id = str(
+                    content_input.get("teaching_event_id") or ""
+                ).strip()
+                generated_id = content_id(
+                    "projection",
+                    {"teaching_event_id": teaching_event_id},
+                )
+                entity_id_for_head = supplied_id or generated_id
+                current = ledger.head(entity_type, entity_id_for_head)
+                if action in {"approve", "reject"}:
+                    if current is None:
+                        raise ValueError(
+                            "formal publication projection transition requires an existing draft"
+                        )
+                    payload = current["payload"]
+                else:
+                    payload = self._publication_projection_payload(
+                        ledger, content_input
+                    )
             entity_id = supplied_id or generated_id
             current = ledger.head(entity_type, entity_id)
             if current is not None and (entity_type, entity_id) not in self._scope_keys(
@@ -455,7 +565,9 @@ def make_handler(application: ReviewApplication) -> type[BaseHTTPRequestHandler]
 
         def send_asset(self, path: Path) -> None:
             body = path.read_bytes()
-            content_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+            content_type = (
+                mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+            )
             self.send_response(200)
             self._send_headers(content_type, len(body))
             self.end_headers()
@@ -518,7 +630,10 @@ def make_handler(application: ReviewApplication) -> type[BaseHTTPRequestHandler]
                 if not secrets.compare_digest(csrf, application.csrf_token):
                     self.send_json(403, {"error": "invalid_csrf_token"})
                     return False
-                if self.headers.get("Content-Type", "").split(";", 1)[0] != "application/json":
+                if (
+                    self.headers.get("Content-Type", "").split(";", 1)[0]
+                    != "application/json"
+                ):
                     self.send_json(415, {"error": "json_content_type_required"})
                     return False
             return True

@@ -41,6 +41,25 @@ _TOP_LEVEL_KEYS = {
     "publication_id",
     "publication_fingerprint",
 }
+_PUBLIC_EVENT_KEYS = {
+    "teaching_event_id",
+    "source_id",
+    "modality",
+    "evidence_boundary",
+    "evidence_clips",
+    "visual_observation",
+    "viewing_value",
+    "watch_focus",
+    "formal_projection_sha256",
+}
+_PUBLIC_CLIP_KEYS = {
+    "clip_id",
+    "start_ms",
+    "end_ms",
+    "modality",
+    "evidence_text",
+    "visual_observation",
+}
 
 
 def _leak_paths(value: Any, path: str = "$") -> list[str]:
@@ -138,7 +157,10 @@ def _public_source(source: dict[str, Any]) -> dict[str, Any]:
     required = {"source_id", "platform", "canonical_url", "alternate_urls", "title"}
     if set(source) != required:
         raise ValueError("source metadata must contain only the public source fields")
-    if not all(isinstance(source[field], str) and source[field].strip() for field in required - {"alternate_urls"}):
+    if not all(
+        isinstance(source[field], str) and source[field].strip()
+        for field in required - {"alternate_urls"}
+    ):
         raise ValueError("public source metadata contains an empty value")
     if not isinstance(source["alternate_urls"], list):
         raise ValueError("alternate URLs must be a list")
@@ -148,6 +170,96 @@ def _public_source(source: dict[str, Any]) -> dict[str, Any]:
         "canonical_url": source["canonical_url"],
         "alternate_urls": sorted(set(source["alternate_urls"])),
         "title": source["title"],
+    }
+
+
+def _approved_projection(
+    ledger: ReviewLedger, teaching_event_id: str
+) -> dict[str, Any] | None:
+    matches = [
+        head
+        for head in ledger.heads("publication_projection")
+        if head["state"] == "approved"
+        and head["payload"]["content"].get("teaching_event_id") == teaching_event_id
+    ]
+    if len(matches) > 1:
+        raise ValueError(
+            f"multiple approved publication projections: {teaching_event_id}"
+        )
+    if not matches:
+        return None
+    projection = matches[0]
+    dependencies = projection["payload"].get("dependencies", [])
+    if len(dependencies) != 1:
+        raise ValueError(
+            f"publication projection dependency is invalid: {projection['entity_id']}"
+        )
+    dependency = dependencies[0]
+    if (
+        dependency.get("entity_type") != "teaching_event"
+        or dependency.get("entity_id") != teaching_event_id
+    ):
+        raise ValueError(
+            f"publication projection targets another event: {projection['entity_id']}"
+        )
+    _current_dependency(ledger, dependency)
+    return projection
+
+
+def _clip_id(
+    teaching_event_id: str,
+    start_ms: int,
+    end_ms: int,
+    modality: str,
+    evidence_text: str,
+    visual_observation: str,
+) -> str:
+    fingerprint = sha256_json(
+        {
+            "teaching_event_id": teaching_event_id,
+            "start_ms": start_ms,
+            "end_ms": end_ms,
+            "modality": modality,
+            "evidence_text": evidence_text,
+            "visual_observation": visual_observation,
+        }
+    )
+    return f"clip_{fingerprint[:24]}"
+
+
+def _public_clip(
+    *,
+    teaching_event_id: str,
+    start_ms: int,
+    end_ms: int,
+    evidence_text: str,
+    visual_observation: str,
+    has_visual: bool,
+) -> dict[str, Any]:
+    has_text = bool(evidence_text.strip())
+    if has_text and has_visual:
+        modality = "multimodal"
+    elif has_text:
+        modality = "language"
+    elif has_visual:
+        modality = "visual"
+    else:
+        raise ValueError("public evidence clip has no approved modality")
+    public_visual = visual_observation if has_visual else ""
+    return {
+        "clip_id": _clip_id(
+            teaching_event_id,
+            start_ms,
+            end_ms,
+            modality,
+            evidence_text,
+            public_visual,
+        ),
+        "start_ms": start_ms,
+        "end_ms": end_ms,
+        "modality": modality,
+        "evidence_text": evidence_text,
+        "visual_observation": public_visual,
     }
 
 
@@ -183,7 +295,9 @@ def export_publication(
             if dependency["entity_type"] == "teaching_event"
         }
         if sorted(support_ids) != sorted(dependency_by_id):
-            raise ValueError(f"published claim supports are inconsistent: {claim_head['entity_id']}")
+            raise ValueError(
+                f"published claim supports are inconsistent: {claim_head['entity_id']}"
+            )
         for event_id in support_ids:
             event_head = _current_dependency(ledger, dependency_by_id[event_id])
             if event_head["state"] != "source_verified":
@@ -194,36 +308,108 @@ def export_publication(
                 for dependency in event_head["payload"].get("dependencies", [])
                 if dependency["entity_type"] == "transcript"
             ]
+            transcript_segments: dict[str, dict[str, Any]] = {}
             for dependency in transcript_dependencies:
                 transcript_head = _current_dependency(ledger, dependency)
                 if transcript_head["state"] != "source_verified":
-                    raise ValueError(f"event transcript is not source verified: {event_id}")
+                    raise ValueError(
+                        f"event transcript is not source verified: {event_id}"
+                    )
+                transcript_segments = {
+                    segment["segment_id"]: segment
+                    for segment in transcript_head["payload"]["content"]["segments"]
+                }
                 include_review_chain("transcript", transcript_head["entity_id"])
             source = _public_source(event_content["source"])
             existing_source = sources.get(source["source_id"])
             if existing_source is not None and existing_source != source:
-                raise ValueError(f"conflicting public source metadata: {source['source_id']}")
+                raise ValueError(
+                    f"conflicting public source metadata: {source['source_id']}"
+                )
             sources[source["source_id"]] = source
             window = event_content["evidence_window"]
-            text = window.get("text", "")
-            visual_observation = window.get("visual_observation", "")
-            if not isinstance(text, str) or not isinstance(visual_observation, str):
+            full_text = window.get("text", "")
+            full_visual_observation = window.get("visual_observation", "")
+            if not isinstance(full_text, str) or not isinstance(
+                full_visual_observation, str
+            ):
                 raise ValueError("evidence window values must be text")
-            if len(text) > 500 or len(visual_observation) > 500:
-                raise ValueError("public evidence window exceeds the 500-character limit")
-            if event_content["end_ms"] - event_content["start_ms"] > 120_000:
-                raise ValueError("public evidence window exceeds the 120-second limit")
+            visual_review = window.get("visual_review") or {}
+            visual_timestamps = visual_review.get("timestamps_ms") or []
+            projection = _approved_projection(ledger, event_id)
+            if projection is None:
+                if len(full_text) > 500 or len(full_visual_observation) > 500:
+                    raise ValueError(
+                        "published teaching event requires an approved bounded "
+                        f"publication projection: {event_id}"
+                    )
+                if event_content["end_ms"] - event_content["start_ms"] > 120_000:
+                    raise ValueError(
+                        "published teaching event requires an approved bounded "
+                        f"publication projection: {event_id}"
+                    )
+                has_visual = bool(visual_timestamps)
+                public_clips = [
+                    _public_clip(
+                        teaching_event_id=event_id,
+                        start_ms=event_content["start_ms"],
+                        end_ms=event_content["end_ms"],
+                        evidence_text=full_text,
+                        visual_observation=full_visual_observation,
+                        has_visual=has_visual,
+                    )
+                ]
+                evidence_boundary = event_content["evidence_boundary"]
+                visual_observation = full_visual_observation
+                viewing_value = event_content.get("viewing_value", "")
+                watch_focus = event_content.get("watch_focus", "")
+            else:
+                projection_content = projection["payload"]["content"]
+                public_clips = []
+                for clip in projection_content["clips"]:
+                    selected = [
+                        transcript_segments[segment_id]
+                        for segment_id in clip["segment_ids"]
+                    ]
+                    selected.sort(
+                        key=lambda segment: (
+                            segment["start_ms"],
+                            segment["end_ms"],
+                        )
+                    )
+                    evidence_text = " ".join(
+                        segment["text"].strip() for segment in selected
+                    )
+                    has_visual = any(
+                        clip["start_ms"] <= timestamp <= clip["end_ms"]
+                        for timestamp in visual_timestamps
+                    )
+                    public_clips.append(
+                        _public_clip(
+                            teaching_event_id=event_id,
+                            start_ms=clip["start_ms"],
+                            end_ms=clip["end_ms"],
+                            evidence_text=evidence_text,
+                            visual_observation=projection_content.get(
+                                "visual_observation", ""
+                            ),
+                            has_visual=has_visual,
+                        )
+                    )
+                evidence_boundary = projection_content["evidence_boundary"]
+                visual_observation = projection_content.get("visual_observation", "")
+                viewing_value = projection_content["viewing_value"]
+                watch_focus = projection_content["watch_focus"]
+                include_review_chain("publication_projection", projection["entity_id"])
             public_event = {
                 "teaching_event_id": event_id,
                 "source_id": source["source_id"],
-                "start_ms": event_content["start_ms"],
-                "end_ms": event_content["end_ms"],
                 "modality": event_content["modality"],
-                "evidence_boundary": event_content["evidence_boundary"],
-                "evidence_text": text,
+                "evidence_boundary": evidence_boundary,
+                "evidence_clips": public_clips,
                 "visual_observation": visual_observation,
-                "viewing_value": event_content.get("viewing_value", ""),
-                "watch_focus": event_content.get("watch_focus", ""),
+                "viewing_value": viewing_value,
+                "watch_focus": watch_focus,
                 "formal_projection_sha256": event_content.get(
                     "formal_projection_sha256", ""
                 ),
@@ -308,11 +494,17 @@ def validate_publication(publication: dict[str, Any]) -> dict[str, int]:
         raise ValueError("publication identity mismatch")
     privacy = publication.get("privacy_contract")
     if not isinstance(privacy, dict) or any(privacy.values()):
-        raise ValueError("publication privacy contract must exclude all private classes")
+        raise ValueError(
+            "publication privacy contract must exclude all private classes"
+        )
     sources = publication.get("sources")
     events = publication.get("teaching_events")
     claims = publication.get("semantic_claims")
-    if not isinstance(sources, list) or not isinstance(events, list) or not isinstance(claims, list):
+    if (
+        not isinstance(sources, list)
+        or not isinstance(events, list)
+        or not isinstance(claims, list)
+    ):
         raise ValueError("publication entity collections must be lists")
     source_ids = [source.get("source_id") for source in sources]
     event_ids = [event.get("teaching_event_id") for event in events]
@@ -326,10 +518,60 @@ def validate_publication(publication: dict[str, Any]) -> dict[str, int]:
     known_sources = set(source_ids)
     known_events = set(event_ids)
     for event in events:
+        if set(event) != _PUBLIC_EVENT_KEYS:
+            raise ValueError(
+                "publication teaching-event fields do not match the contract"
+            )
         if event.get("source_id") not in known_sources:
             raise ValueError("publication event references an unknown source")
-        if len(event.get("evidence_text", "")) > 500:
-            raise ValueError("publication evidence text is too long")
+        clips = event.get("evidence_clips")
+        if not isinstance(clips, list) or not clips:
+            raise ValueError("publication event requires evidence clips")
+        clip_ids: list[str] = []
+        previous_end = -1
+        for clip in clips:
+            if not isinstance(clip, dict) or set(clip) != _PUBLIC_CLIP_KEYS:
+                raise ValueError(
+                    "publication evidence-clip fields do not match the contract"
+                )
+            clip_id = clip.get("clip_id")
+            if not isinstance(clip_id, str) or not re.fullmatch(
+                r"clip_[0-9a-f]{24}", clip_id
+            ):
+                raise ValueError("publication evidence clip identity is invalid")
+            clip_ids.append(clip_id)
+            start = clip.get("start_ms")
+            end = clip.get("end_ms")
+            if (
+                not isinstance(start, int)
+                or not isinstance(end, int)
+                or start < 0
+                or end <= start
+                or start < previous_end
+            ):
+                raise ValueError("publication evidence clip time range is invalid")
+            previous_end = end
+            if end - start > 120_000:
+                raise ValueError("publication evidence clip is too long")
+            if clip.get("modality") not in {"language", "visual", "multimodal"}:
+                raise ValueError("publication evidence clip modality is invalid")
+            for field in ("evidence_text", "visual_observation"):
+                value = clip.get(field)
+                if not isinstance(value, str) or len(value) > 500:
+                    raise ValueError("publication evidence clip text is too long")
+            if not clip["evidence_text"] and not clip["visual_observation"]:
+                raise ValueError("publication evidence clip is empty")
+        if len(clip_ids) != len(set(clip_ids)):
+            raise ValueError("publication evidence clip ids are not unique")
+        for field in (
+            "evidence_boundary",
+            "visual_observation",
+            "viewing_value",
+            "watch_focus",
+        ):
+            value = event.get(field)
+            if not isinstance(value, str) or len(value) > 500:
+                raise ValueError("publication teaching-event public text is invalid")
     for claim in claims:
         supports = claim.get("support_event_ids")
         if not isinstance(supports, list) or not supports:

@@ -1,16 +1,17 @@
 {
   "builder": "scripts/v3/build.py",
-  "manifest_fingerprint": "ba4ab213aaa1652c0d1464862811c4c7c9e77bbb005b26afdcccccd06541f263",
+  "manifest_fingerprint": "46bd7ba7b57a2f1abb01c0830dd121d5666a0dd0519d956c1f4760b40dc6e85c",
   "mode": "shadow",
-  "publication_fingerprint": "62b726959bbd7767f2fc426dcb68fc08db0f0f93c2ec58d21edd0d8e6931a939",
-  "publication_id": "publication_62b726959bbd7767f2fc426d",
+  "publication_fingerprint": "f71bbcce5cf8b40ee3f2be8ad5b64167a19a6f1227457c6c71a93403fe1d5c33",
+  "publication_id": "publication_f71bbcce5cf8b40ee3f2be8a",
   "publication_path": "data/v3/publication.json",
+  "retrieval_rule_version": "v3-shadow-retrieval-v4",
   "row_counts": {
-    "claims": 1,
-    "events": 1,
-    "sources": 1
+    "claims": 3,
+    "events": 3,
+    "sources": 3
   },
-  "runtime_fingerprint": "ea5b4c2e243b367e8a9e40f9f1fbf7842d618fce6b2f13b2b4dab7503d39ac13",
+  "runtime_fingerprint": "174ccb2d02f42d7b7f7a066f5e9e6cde57a6deac4e93d3efecc7cf2ab4b3a3d5",
   "runtime_schema": "schemas/v3/runtime.sql",
   "schema_version": "3.0.0-m1",
   "source_inventory_fingerprint": "a5e71ab606fe68348913fe94d9989bf23e0d58ac9962e584c5ce6a50c972193a",

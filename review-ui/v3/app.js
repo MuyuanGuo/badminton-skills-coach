@@ -51,6 +51,14 @@ function formatTime(milliseconds) {
   return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
+function formatReviewTimestamp(milliseconds) {
+  const value = Math.max(0, Number(milliseconds || 0));
+  const minutes = Math.floor(value / 60000);
+  const seconds = Math.floor((value % 60000) / 1000);
+  const fraction = String(Math.floor(value % 1000)).padStart(3, "0");
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.${fraction}`;
+}
+
 function lines(value) {
   return String(value || "").split("\n").map((item) => item.trim()).filter(Boolean);
 }
@@ -79,6 +87,17 @@ function collectVisualTimestamps() {
   return [...new Set(timestamps)].sort((left, right) => left - right);
 }
 
+function collectProjectionRanges() {
+  return lines($("#projection-ranges").value).map((line, index) => {
+    const parts = line.split(/\s*[–—-]\s*/);
+    if (parts.length !== 2) throw new Error(`公开片段第 ${index + 1} 行无法识别：${line}`);
+    const start_ms = parseReviewTimestamp(parts[0]);
+    const end_ms = parseReviewTimestamp(parts[1]);
+    if (end_ms <= start_ms) throw new Error(`公开片段第 ${index + 1} 行结束时间必须晚于开始时间。`);
+    return { start_ms, end_ms };
+  });
+}
+
 function head(entityType, entityId = null) {
   const matches = app.session.heads.filter((item) => item.entity_type === entityType);
   if (entityId) return matches.find((item) => item.entity_id === entityId) || null;
@@ -105,6 +124,24 @@ function eventHeads() {
 function eventHead() {
   const selected = $("#event-id").value;
   const matches = eventHeads();
+  return matches.find((item) => item.entity_id === selected) || matches.at(-1) || null;
+}
+
+function projectionHeads() {
+  const eventIds = new Set(eventHeads().map((item) => item.entity_id));
+  return app.session.heads.filter((item) => (
+    item.entity_type === "publication_projection"
+    && dependencyKeys(item, "teaching_event").some((entityId) => eventIds.has(entityId))
+  ));
+}
+
+function projectionHead() {
+  const event = eventHead();
+  if (!event) return null;
+  const selected = $("#projection-id")?.value;
+  const matches = projectionHeads().filter((item) => (
+    dependencyKeys(item, "teaching_event").includes(event.entity_id)
+  ));
   return matches.find((item) => item.entity_id === selected) || matches.at(-1) || null;
 }
 
@@ -535,6 +572,68 @@ function collectEventContent() {
   return content;
 }
 
+function projectionRequired(event) {
+  const content = event?.payload?.content;
+  if (!content) return false;
+  const window = content.evidence_window || {};
+  return (
+    Number(content.end_ms) - Number(content.start_ms) > 120000
+    || String(window.text || "").length > 500
+    || String(window.visual_observation || "").length > 500
+  );
+}
+
+function renderProjectionForm() {
+  const event = eventHead();
+  const unlocked = event?.state === "source_verified";
+  const current = projectionHead();
+  $("#projection-id").value = "";
+  $("#projection-ranges").value = "";
+  $("#projection-boundary").value = event?.payload?.content?.evidence_boundary || "";
+  $("#projection-visual").value = event?.payload?.content?.evidence_window?.visual_observation || "";
+  $("#projection-value").value = event?.payload?.content?.viewing_value || "";
+  $("#projection-focus").value = event?.payload?.content?.watch_focus || "";
+  $("#projection-state").textContent = current?.state || (unlocked ? (projectionRequired(event) ? "required" : "optional") : "locked");
+  const preview = $("#projection-clips-preview");
+  preview.hidden = true;
+  preview.textContent = "";
+  if (current) {
+    $("#projection-id").value = current.entity_id;
+    const value = current.payload.content;
+    $("#projection-ranges").value = (value.clips || []).map((clip) => (
+      `${formatReviewTimestamp(clip.start_ms)}–${formatReviewTimestamp(clip.end_ms)}`
+    )).join("\n");
+    $("#projection-boundary").value = value.evidence_boundary || "";
+    $("#projection-visual").value = value.visual_observation || "";
+    $("#projection-value").value = value.viewing_value || "";
+    $("#projection-focus").value = value.watch_focus || "";
+    const segments = new Map((formalContent()?.segments || []).map((item) => [item.segment_id, item]));
+    preview.textContent = (value.clips || []).map((clip, index) => {
+      const text = (clip.segment_ids || []).map((segmentId) => segments.get(segmentId)?.text || "").filter(Boolean).join(" ");
+      return `片段 ${index + 1} · ${formatReviewTimestamp(clip.start_ms)}–${formatReviewTimestamp(clip.end_ms)}\n${text || "[视觉片段]"}`;
+    }).join("\n\n");
+    preview.hidden = false;
+  }
+  const fixed = current?.state === "approved";
+  $$("#projection-form textarea, #projection-form input:not([type=hidden])").forEach((item) => {
+    item.disabled = !unlocked || fixed;
+  });
+  $("#save-projection-draft").disabled = !unlocked || Boolean(current) || !projectionRequired(event);
+  $("#approve-projection").disabled = !current || current.state !== "draft";
+}
+
+function collectProjectionContent() {
+  const event = eventHead();
+  return {
+    teaching_event_id: event?.entity_id || "",
+    clip_ranges: collectProjectionRanges(),
+    evidence_boundary: $("#projection-boundary").value.trim(),
+    visual_observation: $("#projection-visual").value.trim(),
+    viewing_value: $("#projection-value").value.trim(),
+    watch_focus: $("#projection-focus").value.trim(),
+  };
+}
+
 function renderClaimForm() {
   const events = eventHeads().filter((item) => item.state === "source_verified");
   const unlocked = events.length > 0;
@@ -570,6 +669,7 @@ function renderClaimForm() {
     $("#claim-id").value = current.entity_id;
     const value = current.payload.content;
     $("#claim-topic").value = value.topic || "";
+    $("#claim-key").value = value.semantic_key || "";
     $("#claim-symptoms").value = (value.symptoms || []).join("\n");
     $("#claim-applicability").value = (value.applicability || []).join("\n");
     $("#claim-mechanism").value = value.mechanism || "";
@@ -588,6 +688,19 @@ function renderClaimForm() {
   $("#source-verify-claim").disabled = !current || current.state !== "draft";
   $("#domain-approve-claim").disabled = !current || current.state !== "source_verified";
   $("#publish-claim").disabled = !current || current.state !== "domain_approved";
+  if (current?.state === "domain_approved") {
+    const projectionByEvent = new Map(
+      projectionHeads().map((item) => [
+        dependencyKeys(item, "teaching_event")[0],
+        item,
+      ])
+    );
+    const supportsReady = (current.payload.content.support_event_ids || []).every((eventId) => {
+      const event = events.find((item) => item.entity_id === eventId);
+      return !projectionRequired(event) || projectionByEvent.get(eventId)?.state === "approved";
+    });
+    $("#publish-claim").disabled = !supportsReady;
+  }
 }
 
 function collectClaimContent() {
@@ -639,6 +752,7 @@ function renderSpine() {
   const transcript = transcriptHead();
   const event = eventHead();
   const claim = claimHead();
+  const projection = projectionHead();
   const done = new Set(["candidate"]);
   let current = "corrected";
   let stale = false;
@@ -655,9 +769,15 @@ function renderSpine() {
     done.add("claim"); current = "published";
   }
   if (claim?.state === "published") {
-    done.add("claim"); done.add("published"); current = "";
+    done.add("claim");
+    if (!projectionRequired(event) || projection?.state === "approved") {
+      done.add("published"); current = "";
+    } else {
+      current = "published";
+    }
   }
   if (claim?.state === "stale") stale = true;
+  if (projection?.state === "stale") stale = true;
   $$("#evidence-spine li").forEach((item) => {
     item.classList.toggle("is-done", done.has(item.dataset.stage));
     item.classList.toggle("is-current", item.dataset.stage === current);
@@ -689,6 +809,7 @@ function renderSession() {
   renderInsertions();
   hydrateDraftChecks();
   renderEventForm();
+  renderProjectionForm();
   renderClaimForm();
   renderHistory();
   renderSpine();
@@ -809,6 +930,35 @@ async function transitionEvent(action) {
   );
 }
 
+async function transitionProjection(action) {
+  const current = projectionHead();
+  const body = {
+    entity_type: "publication_projection",
+    entity_id: $("#projection-id").value,
+    action,
+    content: collectProjectionContent(),
+    ...expectedFields(current),
+  };
+  if (action === "create_draft") {
+    const result = await api("/api/entities/transition", { method: "POST", body });
+    $("#projection-id").value = result.head.entity_id;
+    await refreshAfter("公开投影候选已保存；它尚未获准进入 publication。");
+    return;
+  }
+  confirmFormal(
+    "批准公开证据片段",
+    "确认这些不连续片段足以公开支撑当前教学事件，且没有遗漏会改变含义的上下文。",
+    "这只批准净化投影，不改变正式转写、来源事实或领域主张；自动系统不能替你执行。",
+    async () => {
+      await api("/api/entities/transition", {
+        method: "POST",
+        body: { ...body, reviewer_id: reviewer(), human_confirmation: true },
+      });
+      await refreshAfter("公开证据片段已批准并写入 append-only 账本。");
+    }
+  );
+}
+
 async function transitionClaim(action) {
   const current = claimHead();
   const labels = {
@@ -850,6 +1000,8 @@ function bindEvents() {
   $$(".check-stack input").forEach((item) => item.addEventListener("change", scheduleDraft));
   $("#save-event-draft").addEventListener("click", () => transitionEvent("create_draft").catch((error) => toast(error.message, true)));
   $("#verify-event").addEventListener("click", () => transitionEvent("source_verify").catch((error) => toast(error.message, true)));
+  $("#save-projection-draft").addEventListener("click", () => transitionProjection("create_draft").catch((error) => toast(error.message, true)));
+  $("#approve-projection").addEventListener("click", () => transitionProjection("approve").catch((error) => toast(error.message, true)));
   $("#save-claim-draft").addEventListener("click", () => transitionClaim("create_draft").catch((error) => toast(error.message, true)));
   $("#source-verify-claim").addEventListener("click", () => transitionClaim("source_verify").catch((error) => toast(error.message, true)));
   $("#domain-approve-claim").addEventListener("click", () => transitionClaim("domain_approve").catch((error) => toast(error.message, true)));

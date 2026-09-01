@@ -9,7 +9,7 @@ from v3 import SCHEMA_VERSION
 from v3.canonical import atomic_write_json, read_json, sha256_json
 from v3.inventory import validate_source_inventory
 from v3.publication import validate_publication
-from v3.runtime import build_runtime, runtime_metadata
+from v3.runtime import RETRIEVAL_RULE_VERSION, build_runtime, runtime_metadata
 
 
 def build_manifest(
@@ -30,6 +30,7 @@ def build_manifest(
             "answer_eligible_sources"
         ],
         "runtime_schema": "schemas/v3/runtime.sql",
+        "retrieval_rule_version": runtime_result["retrieval_rule_version"],
         "runtime_fingerprint": runtime_result["runtime_fingerprint"],
         "row_counts": runtime_result["row_counts"],
         "stable_v2_behavior": "unchanged",
@@ -65,6 +66,8 @@ def validate_manifest(
         "summary", {}
     ).get("answer_eligible_sources"):
         raise ValueError("v3 build manifest source count mismatch")
+    if manifest.get("retrieval_rule_version") != RETRIEVAL_RULE_VERSION:
+        raise ValueError("v3 build manifest retrieval rule mismatch")
     if manifest.get("stable_v2_behavior") != "unchanged":
         raise ValueError("M1/M2 shadow build must not change stable v2 behavior")
     if manifest.get("switch_eligible") is not False:

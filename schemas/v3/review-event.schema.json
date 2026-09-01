@@ -22,7 +22,13 @@
   "properties": {
     "event_id": {"type": "string", "pattern": "^review_[0-9a-f]{64}$"},
     "entity_type": {
-      "enum": ["transcript", "video_summary", "teaching_event", "semantic_claim"]
+      "enum": [
+        "transcript",
+        "video_summary",
+        "teaching_event",
+        "semantic_claim",
+        "publication_projection"
+      ]
     },
     "entity_id": {"type": "string", "minLength": 1},
     "revision": {"type": "integer", "minimum": 1},
