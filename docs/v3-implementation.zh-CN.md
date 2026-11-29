@@ -1,9 +1,9 @@
 # v3 证据重构实施手册
 
 - 状态：M1、M2 已实现；M3 全局来源路由与六类首轮审核队列已实现
-- 日期：2026-08-31
+- 日期：2026-09-01
 - 权威规格：[`spec-v3.zh-CN.md`](spec-v3.zh-CN.md)
-- 决策记录：[`adr/0001-v3-evidence-boundary.md`](adr/0001-v3-evidence-boundary.md)
+- 决策记录：[`adr/0001-v3-evidence-boundary.md`](adr/0001-v3-evidence-boundary.md)、[`adr/0002-disjoint-public-evidence-clips.md`](adr/0002-disjoint-public-evidence-clips.md)、[`adr/0003-public-evidence-unit-with-ranges.md`](adr/0003-public-evidence-unit-with-ranges.md)
 
 ## 1. 当前交付边界
 
@@ -19,7 +19,7 @@
 ```
 
 当前 v2 Skill、v2 runtime、发行清单和回答路径均未改变。仓库中的
-`data/v3/publication.json` 已包含首条经完整人工门禁批准的最小投影；
+`data/v3/publication.json` 已包含四条经完整人工门禁批准的最小投影；
 `data/v3/build-manifest.json` 仍明确记录 `switch_eligible: false`。
 
 ## 2. M1 已实现内容
@@ -27,12 +27,13 @@
 - 规范 JSON、内容哈希、稳定内容 ID 和原子写入；
 - SQLite append-only review events、可重建 current heads 和可恢复草稿；
 - 正式转写、教学事件与语义主张的显式状态机；
+- 语义主张的非空稳定语义键进入私有审核 payload 并可从审核台恢复；公开投影继续只使用稳定 `claim_id`；
 - 自动审核者阻断、显式人类确认、乐观并发和防跳级；
 - 正式转写逐段处理与完整媒体播放两个独立门禁；
 - 内容/时间/媒体变化后的递归 stale 传播；
 - publication 最小投影、私有字段扫描、引用完整性和内容指纹；
 - 只读 shadow runtime、逻辑 runtime fingerprint 和空证据缺口回答；
-- 959 条可回答来源的净化输入快照不伪造正式状态；首条已批准主张只通过
+- 959 条可回答来源的净化输入快照不伪造正式状态；四条已批准主张只通过
   publication 投影进入 shadow runtime。
 
 输入清单当前事实：
@@ -45,7 +46,7 @@
 | 仅有嵌入式旧候选转写 | 148 |
 | 候选转写缺失 | 64 |
 | 可定位但尚未哈希的本地候选媒体 | 415 |
-| 已进入 v3 publication 的来源 | 1 |
+| 已进入 v3 publication 的来源 | 4 |
 
 这些数字描述 2026-08-31 本机私有输入快照的可用性，不代表审核通过率或回答质量。
 公开 CI 校验其内容指纹、统计一致性和 959 条公共来源身份覆盖；只有持有私有输入的维护机
@@ -101,7 +102,8 @@ CSRF 令牌，不加载远程脚本、字体、分析或遥测。视频按需从
 5. 确认正式转写；
 6. 建立并核对 teaching event；新事件默认全选整条正式转写，仅在同一视频拆分多个事件时缩小窗口；
 7. 写出条件、机制、纠正方向与排除项，依次执行来源确认、领域批准和发布批准；
-8. 预览净化 publication，确认不存在完整转写或审核身份。
+8. 若完整 teaching event 超过公开上限，保存一个公开证据单元候选，并在其中选择一个或多个不连续时间范围后单独执行人工批准；
+9. 预览净化 publication，确认不存在完整转写、未选片段或审核身份。
 
 草稿可以更新，正式操作只能追加。审核台不会批量批准意义敏感修改、正式转写、事件或
 主张。
@@ -133,6 +135,8 @@ CSRF 令牌，不加载远程脚本、字体、分析或遥测。视频按需从
 - 全片播放与逐段处理相互独立；
 - 来源变化使 event 和 published claim 递归失效；
 - publication/runtime 同输入同指纹；
+- 检索规则有独立版本并进入 runtime/manifest 指纹；正反手、持拍手、前/后场区与突击/被动情境分别闭锁对侧主张，混合或未指定查询保留原匹配范围，身体侧别、普通动作方向与结果性“被动”不得误触发过滤；
+- 每个公开证据单元只输出一次共享说明；多个内部时间范围保持各自边界，草稿或自动审核者不能使超限事件进入 publication；
 - 公开投影无私有路径、raw ASR、完整转写或审核身份；
 - 审核台 token、Origin、CSRF、Range 媒体和草稿恢复；
 - 959 条来源逐条存在且没有伪造 v3 正式状态。

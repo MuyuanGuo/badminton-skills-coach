@@ -67,7 +67,11 @@ v3 在通过六类原子切换门禁前与上述稳定运行时隔离。完整�
 审核身份和草稿只存在于 Git 忽略的 `.local/v3/` 私有平面。正式决定写入 append-only
 SQLite 账本，current heads 与依赖关系是可重建投影；上游内容指纹改变会使下游对象
 递归变为 `stale`。公开 runtime 的唯一输入是净化、指纹化的
-`data/v3/publication.json`，其中只允许 published claim、最小证据窗口和公共来源身份。
+`data/v3/publication.json`，其中只允许 published claim、人工批准或自动安全投影的最小
+公开证据单元和公共来源身份。一个证据单元只保存一份证据边界、画面观察、观看价值与
+观看重点；`evidence_ranges` 仅记录单元内部有序、不重叠的时间范围和对应文字。完整事件
+可以引用整条正式转写，但超出公开上限时必须另经人工批准投影；不连续范围不会被合并成
+虚假的连续时间窗。
 
 Before all six pilot gates pass atomically, v3 remains isolated from the stable
 runtime above. Complete media, raw ASR, formal transcripts, reviewer identities,
@@ -75,8 +79,14 @@ and drafts live only in the Git-ignored `.local/v3/` private plane. Formal
 decisions append to a SQLite ledger; current heads and dependencies are
 rebuildable projections, and upstream fingerprint changes recursively mark
 dependents stale. The sole public runtime input is the sanitized, fingerprinted
-`data/v3/publication.json`, limited to published claims, minimal evidence
-windows, and public source identity.
+`data/v3/publication.json`, limited to published claims, minimal
+evidence units, and public source identity. Each unit stores its evidence
+boundary, visual observation, viewing value, and watch focus once;
+`evidence_ranges` are only ordered, non-overlapping internal time anchors with
+their bounded text. A complete private event may bind the full formal
+transcript, but an over-limit event needs a separately approved public
+projection and disjoint ranges are never flattened into a false continuous
+window.
 
 Implementation commands and current M1/M2 status are documented in
 `docs/v3-implementation.zh-CN.md`.

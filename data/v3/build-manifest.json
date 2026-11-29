@@ -1,16 +1,17 @@
 {
   "builder": "scripts/v3/build.py",
-  "manifest_fingerprint": "ba4ab213aaa1652c0d1464862811c4c7c9e77bbb005b26afdcccccd06541f263",
+  "manifest_fingerprint": "d8649042cd835b09e0798511610c6879103e26a8a270b65868aa5eef13554b88",
   "mode": "shadow",
-  "publication_fingerprint": "62b726959bbd7767f2fc426dcb68fc08db0f0f93c2ec58d21edd0d8e6931a939",
-  "publication_id": "publication_62b726959bbd7767f2fc426d",
+  "publication_fingerprint": "63a57db67ec97c729b865a21fc9474d8bb6a834d7767850d7caa00a890dbac74",
+  "publication_id": "publication_63a57db67ec97c729b865a21",
   "publication_path": "data/v3/publication.json",
+  "retrieval_rule_version": "v3-shadow-retrieval-v5",
   "row_counts": {
-    "claims": 1,
-    "events": 1,
-    "sources": 1
+    "claims": 4,
+    "events": 4,
+    "sources": 4
   },
-  "runtime_fingerprint": "ea5b4c2e243b367e8a9e40f9f1fbf7842d618fce6b2f13b2b4dab7503d39ac13",
+  "runtime_fingerprint": "fb520b248c781ce6c65a039c5a30e11d10fb8bd0e61ca0afcdba816c2afece03",
   "runtime_schema": "schemas/v3/runtime.sql",
   "schema_version": "3.0.0-m1",
   "source_inventory_fingerprint": "a5e71ab606fe68348913fe94d9989bf23e0d58ac9962e584c5ce6a50c972193a",

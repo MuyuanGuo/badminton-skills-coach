@@ -8,6 +8,7 @@ from typing import Any
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+from test_v3_evidence_core import verified_event, verified_transcript
 from v3.canonical import atomic_write_json, sha256_text
 from v3.ledger import ReviewLedger
 from v3.review_server import ReviewApplication, create_server
@@ -74,6 +75,33 @@ def make_application(root, media_suffix=".mp4"):
 
 
 class ReviewApplicationTests(unittest.TestCase):
+    def test_claim_semantic_key_round_trips_into_review_payload(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with ReviewLedger(Path(directory) / "ledger.sqlite3") as ledger:
+                candidate, compiled, transcript_head = verified_transcript(ledger)
+                event_head = verified_event(
+                    ledger, candidate, compiled, transcript_head
+                )
+                payload = ReviewApplication._claim_payload(
+                    ledger,
+                    {
+                        "topic": "synthetic_fixture",
+                        "semantic_key": "stable_synthetic_claim",
+                        "symptoms": ["合成症状"],
+                        "applicability": ["仅用于测试"],
+                        "mechanism": "合成机制",
+                        "correction_direction": "合成纠正方向",
+                        "exclusions": ["不得回答真实问题"],
+                        "confidence": "low",
+                        "training_method": "",
+                        "support_event_ids": [event_head["entity_id"]],
+                        "aliases": ["fixture-only"],
+                    },
+                )
+            self.assertEqual(
+                payload["content"]["semantic_key"], "stable_synthetic_claim"
+            )
+
     def test_real_state_starts_candidate_only_and_draft_round_trips(self):
         with tempfile.TemporaryDirectory() as directory:
             application = make_application(Path(directory))
@@ -264,7 +292,9 @@ class VerticalSliceSeedTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            source.write_text(json.dumps({"profile_id": "fixture-owner"}), encoding="utf-8")
+            source.write_text(
+                json.dumps({"profile_id": "fixture-owner"}), encoding="utf-8"
+            )
             transcript.write_text(
                 json.dumps(
                     {
@@ -323,7 +353,9 @@ class VerticalSliceSeedTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            source.write_text(json.dumps({"profile_id": "fixture-owner"}), encoding="utf-8")
+            source.write_text(
+                json.dumps({"profile_id": "fixture-owner"}), encoding="utf-8"
+            )
             transcript.write_text(
                 json.dumps(
                     {
@@ -362,8 +394,12 @@ class VerticalSliceSeedTests(unittest.TestCase):
                 suggestions_path=suggestions,
             )
             self.assertEqual(result["private_suggestions_loaded"], 1)
-            candidate = json.loads(Path(result["candidate_path"]).read_text(encoding="utf-8"))
-            self.assertEqual(candidate["candidate"]["segments"][0]["suggested_text"], "人工候选")
+            candidate = json.loads(
+                Path(result["candidate_path"]).read_text(encoding="utf-8")
+            )
+            self.assertEqual(
+                candidate["candidate"]["segments"][0]["suggested_text"], "人工候选"
+            )
 
             payload["suggestions"][0]["raw_text_sha256"] = sha256_text("other text")
             suggestions.write_text(json.dumps(payload), encoding="utf-8")
@@ -457,7 +493,9 @@ class ReviewHTTPTests(unittest.TestCase):
         self.thread.join(timeout=3)
         self.temporary.cleanup()
 
-    def request(self, path, *, token=True, body=None, origin=True, csrf=True, headers=None):
+    def request(
+        self, path, *, token=True, body=None, origin=True, csrf=True, headers=None
+    ):
         values = dict(headers or {})
         if token:
             values["X-Review-Token"] = self.application.session_token
@@ -478,7 +516,9 @@ class ReviewHTTPTests(unittest.TestCase):
     def test_static_assets_have_security_headers_and_api_requires_token(self):
         with self.request("/", token=False) as response:
             self.assertEqual(response.status, 200)
-            self.assertIn("frame-ancestors 'none'", response.headers["Content-Security-Policy"])
+            self.assertIn(
+                "frame-ancestors 'none'", response.headers["Content-Security-Policy"]
+            )
             self.assertEqual(response.headers["X-Frame-Options"], "DENY")
         with self.assertRaises(HTTPError) as context:
             self.request("/api/session", token=False)
@@ -513,7 +553,9 @@ class ReviewHTTPTests(unittest.TestCase):
 
     def test_media_supports_authenticated_byte_ranges(self):
         path = f"/api/media?token={self.application.session_token}"
-        with self.request(path, token=False, headers={"Range": "bytes=0-8"}) as response:
+        with self.request(
+            path, token=False, headers={"Range": "bytes=0-8"}
+        ) as response:
             self.assertEqual(response.status, 206)
             self.assertEqual(response.read(), b"synthetic")
             self.assertEqual(response.headers["Accept-Ranges"], "bytes")
@@ -581,6 +623,18 @@ class ReviewUIContractTests(unittest.TestCase):
         self.assertIn("event-segment-note", self.html)
         self.assertIn("function selectAllEventSegments()", self.javascript)
         self.assertIn("else {\n    selectAllEventSegments();", self.javascript)
+
+    def test_ui_requires_a_separate_human_gate_for_bounded_public_clips(self):
+        for identifier in (
+            "projection-ranges",
+            "projection-boundary",
+            "save-projection-draft",
+            "approve-projection",
+        ):
+            self.assertIn(identifier, self.html)
+        self.assertIn("function collectProjectionRanges()", self.javascript)
+        self.assertIn("function transitionProjection(action)", self.javascript)
+        self.assertIn("自动系统不能替你执行", self.javascript)
 
 
 if __name__ == "__main__":

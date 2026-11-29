@@ -65,6 +65,16 @@ _TRANSITIONS: dict[str, dict[tuple[str, str], str]] = {
         ("rejected", "reopen"): "draft",
         ("withdrawn", "reopen"): "draft",
     },
+    "publication_projection": {
+        ("missing", "create_draft"): "draft",
+        ("draft", "approve"): "approved",
+        ("draft", "reject"): "rejected",
+        ("approved", "invalidate"): "stale",
+        ("approved", "reject"): "rejected",
+        ("stale", "reopen"): "draft",
+        ("stale", "reject"): "rejected",
+        ("rejected", "reopen"): "draft",
+    },
 }
 
 _MACHINE_ACTIONS = {"register_raw", "create_candidate", "create_draft", "invalidate"}

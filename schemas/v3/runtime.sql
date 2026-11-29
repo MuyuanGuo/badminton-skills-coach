@@ -16,11 +16,9 @@ CREATE TABLE sources (
 CREATE TABLE teaching_events (
     teaching_event_id TEXT PRIMARY KEY,
     source_id TEXT NOT NULL REFERENCES sources(source_id),
-    start_ms INTEGER NOT NULL CHECK (start_ms >= 0),
-    end_ms INTEGER NOT NULL CHECK (end_ms > start_ms),
     modality TEXT NOT NULL CHECK (modality IN ('language', 'visual', 'multimodal')),
     evidence_boundary TEXT NOT NULL,
-    evidence_text TEXT NOT NULL,
+    evidence_ranges_json TEXT NOT NULL CHECK (json_valid(evidence_ranges_json)),
     visual_observation TEXT NOT NULL,
     viewing_value TEXT NOT NULL,
     watch_focus TEXT NOT NULL,

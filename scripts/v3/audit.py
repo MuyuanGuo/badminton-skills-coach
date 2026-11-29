@@ -39,6 +39,10 @@ def audit_shadow_artifacts(
             raise ValueError("runtime was built from another publication")
         if metadata.get("runtime_fingerprint") != manifest.get("runtime_fingerprint"):
             raise ValueError("runtime fingerprint differs from build manifest")
+        if metadata.get("retrieval_rule_version") != manifest.get(
+            "retrieval_rule_version"
+        ):
+            raise ValueError("runtime retrieval rule differs from build manifest")
         result["runtime"] = "valid"
     return result
 
