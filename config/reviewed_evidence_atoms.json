@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "version": 1,
-  "description": "Maintainer-reviewed claim atoms that the answer composer may verbalize without inventing new technical detail.",
+  "version": 2,
+  "description": "Bounded claim statements checked against source evidence. Transcript-backed additions retain exact source windows.",
   "atoms": [
     {
       "atom_id": "EA-REAR-LATE-FRAME-CHOICE-001",
@@ -14,7 +14,9 @@
       "actor": "player",
       "action": "rear_dynamic_low_frame",
       "scope": {
-        "court_zone": ["rearcourt"]
+        "court_zone": [
+          "rearcourt"
+        ]
       },
       "conditions": [
         "后场快速来球导致准备时间不足",
@@ -44,8 +46,12 @@
       "actor": "player",
       "action": "doubles_receive_followup_coverage",
       "scope": {
-        "discipline": ["doubles"],
-        "serve_role": ["receive"]
+        "discipline": [
+          "doubles"
+        ],
+        "serve_role": [
+          "receive"
+        ]
       },
       "conditions": [
         "接发后进入抓直线回头与搭档轮转场景",
@@ -76,7 +82,9 @@
       "actor": "player",
       "action": "drive_continuity",
       "scope": {
-        "shot_family": ["drive"]
+        "shot_family": [
+          "drive"
+        ]
       },
       "conditions": [
         "高速平球或平抽挡对抗",
@@ -110,8 +118,12 @@
       "actor": "player",
       "action": "forehand_clear_swing_path",
       "scope": {
-        "stroke_side": ["forehand"],
-        "shot_family": ["clear"]
+        "stroke_side": [
+          "forehand"
+        ],
+        "shot_family": [
+          "clear"
+        ]
       },
       "conditions": [
         "正常正手后场挥拍",
@@ -141,8 +153,12 @@
       "actor": "player",
       "action": "serve_receive_grip_adjustment",
       "scope": {
-        "discipline": ["doubles"],
-        "serve_role": ["receive"]
+        "discipline": [
+          "doubles"
+        ],
+        "serve_role": [
+          "receive"
+        ]
       },
       "conditions": [
         "握拍调整取决于触球位置和出球方向",
@@ -177,7 +193,9 @@
       "actor": "team",
       "action": "team_coverage_rotation",
       "scope": {
-        "discipline": ["doubles"]
+        "discipline": [
+          "doubles"
+        ]
       },
       "conditions": [
         "前场队员已在前场或边线处理球",
@@ -209,7 +227,10 @@
       "actor": "player",
       "action": "forehand_forecourt_start",
       "scope": {},
-      "conditions": ["正手前场向右前方启动", "仅覆盖该方向的启动动作"],
+      "conditions": [
+        "正手前场向右前方启动",
+        "仅覆盖该方向的启动动作"
+      ],
       "verbalizable_claim": "正手前场向右前方启动时，先开腿，把左腿放到左后方形成蹬地空间，再由左腿向前蹬出第一步。",
       "confidence_ceiling": "moderate",
       "evidence_id": "7406541084219821312",
@@ -239,7 +260,10 @@
       "actor": "player",
       "action": "long_distance_forecourt_movement",
       "scope": {},
-      "conditions": ["向前距离较长", "全程小碎步会增加步数"],
+      "conditions": [
+        "向前距离较长",
+        "全程小碎步会增加步数"
+      ],
       "verbalizable_claim": "向前距离较长时不要全程用小碎步；途中加入垫步可以少走一步，并减小继续前冲的惯性。",
       "confidence_ceiling": "moderate",
       "evidence_id": "7099644893269839144",
@@ -265,7 +289,10 @@
       "actor": "player",
       "action": "forecourt_running_rhythm",
       "scope": {},
-      "conditions": ["追前场来球", "最后确认步仍需根据来球调整"],
+      "conditions": [
+        "追前场来球",
+        "最后确认步仍需根据来球调整"
+      ],
       "verbalizable_claim": "追前场球时第一启动可以快，途中要让跑动节奏匹配来球速度；最后一个确认步不能预设死，要保留根据来球继续调整的余地。",
       "confidence_ceiling": "moderate",
       "evidence_id": "7642648621985030138",
@@ -287,7 +314,9 @@
       "actor": "player",
       "action": "forward_reception_movement",
       "scope": {},
-      "conditions": ["正手向前步法的最后一步"],
+      "conditions": [
+        "正手向前步法的最后一步"
+      ],
       "verbalizable_claim": "正手向前步法的最后一步要落稳，重心不要越过前脚膝盖，并让前脚膝盖和脚尖外摆。",
       "confidence_ceiling": "moderate",
       "evidence_id": "7353467942706695458",
@@ -309,11 +338,19 @@
       "actor": "player",
       "action": "smash_to_net_transition",
       "scope": {
-        "shot_family": ["smash"],
-        "technique_variant": ["kill_to_net"],
-        "tactical_phase": ["attack"]
+        "shot_family": [
+          "smash"
+        ],
+        "technique_variant": [
+          "kill_to_net"
+        ],
+        "tactical_phase": [
+          "attack"
+        ]
       },
-      "conditions": ["已经决定杀球后继续向前衔接"],
+      "conditions": [
+        "已经决定杀球后继续向前衔接"
+      ],
       "verbalizable_claim": "如果已经决定杀球后继续向前衔接，视觉复核来源展示的核心步法是交叉步；先核对杀球落地后的第一步是否及时向前进入交叉步，平衡情况仍需连续视频确认。需要停步、回收或转守时，不能机械前冲。",
       "confidence_ceiling": "moderate",
       "evidence_id": "7065157571816000809",
@@ -331,11 +368,20 @@
       "actor": "player",
       "action": "mixed_doubles_smash_to_net_rotation",
       "scope": {
-        "shot_family": ["smash"],
-        "technique_variant": ["kill_to_net"],
-        "tactical_phase": ["attack"]
+        "shot_family": [
+          "smash"
+        ],
+        "technique_variant": [
+          "kill_to_net"
+        ],
+        "tactical_phase": [
+          "attack"
+        ]
       },
-      "conditions": ["混双女选手在后场", "男队友能够覆盖剩余后场"],
+      "conditions": [
+        "混双女选手在后场",
+        "男队友能够覆盖剩余后场"
+      ],
       "verbalizable_claim": "在混双女选手后场打斜线或中路杀上网时，可以杀后直接向前，但前提是男队友覆盖剩余后场；这个条件不能推广成单打或所有双打的固定做法。",
       "confidence_ceiling": "moderate",
       "evidence_id": "7087759120761228578",
@@ -357,11 +403,20 @@
       "actor": "player",
       "action": "smash_to_net_transition",
       "scope": {
-        "shot_family": ["smash"],
-        "technique_variant": ["kill_to_net"],
-        "tactical_phase": ["attack"]
+        "shot_family": [
+          "smash"
+        ],
+        "technique_variant": [
+          "kill_to_net"
+        ],
+        "tactical_phase": [
+          "attack"
+        ]
       },
-      "conditions": ["杀上网会带来由后向前的惯性", "到中路后线路选择必须结合自己与对手的位置"],
+      "conditions": [
+        "杀上网会带来由后向前的惯性",
+        "到中路后线路选择必须结合自己与对手的位置"
+      ],
       "verbalizable_claim": "杀上网本身会带来由后向前的惯性；到中路后，衔接线路要结合自己与对手的位置选择，并保留停止前冲或转守的选择，不能把前冲当成不分情形的固定线路。",
       "confidence_ceiling": "moderate",
       "evidence_id": "7092959332047785250",
@@ -387,11 +442,20 @@
       "actor": "player",
       "action": "soft_pressure_then_follow",
       "scope": {
-        "shot_family": ["smash"],
-        "technique_variant": ["kill_to_net"],
-        "tactical_phase": ["attack"]
+        "shot_family": [
+          "smash"
+        ],
+        "technique_variant": [
+          "kill_to_net"
+        ],
+        "tactical_phase": [
+          "attack"
+        ]
       },
-      "conditions": ["位置不好时", "全力杀球会缩短下一拍准备时间"],
+      "conditions": [
+        "位置不好时",
+        "全力杀球会缩短下一拍准备时间"
+      ],
       "verbalizable_claim": "位置不好时全力杀球会让球更快回来并使脚下脱节；软压可以在保持下压的同时给下一拍衔接留出时间。",
       "confidence_ceiling": "moderate",
       "evidence_id": "7093706918492917033",
@@ -409,14 +473,23 @@
     {
       "atom_id": "EA-KTN-SMASH-WEIGHT-HYPOTHESIS-001",
       "canonical_claim": "第一拍杀太重",
-      "claim_aliases": ["杀太重", "重杀导致来不及上网"],
+      "claim_aliases": [
+        "杀太重",
+        "重杀导致来不及上网"
+      ],
       "claim_kind": "user_hypothesis",
       "actor": "player",
       "action": "smash_weight_and_recovery_time",
       "scope": {
-        "shot_family": ["smash"],
-        "technique_variant": ["kill_to_net"],
-        "tactical_phase": ["attack"]
+        "shot_family": [
+          "smash"
+        ],
+        "technique_variant": [
+          "kill_to_net"
+        ],
+        "tactical_phase": [
+          "attack"
+        ]
       },
       "conditions": [
         "位置不好时",
@@ -444,10 +517,17 @@
       "actor": "player",
       "action": "doubles_net_block",
       "scope": {
-        "discipline": ["doubles"],
-        "shot_family": ["net_shot"]
+        "discipline": [
+          "doubles"
+        ],
+        "shot_family": [
+          "net_shot"
+        ]
       },
-      "conditions": ["下手挡网", "拿点较低时需要调整手臂使拍面对准目标方向"],
+      "conditions": [
+        "下手挡网",
+        "拿点较低时需要调整手臂使拍面对准目标方向"
+      ],
       "verbalizable_claim": "拍面方向可能影响挡网出球，但只能在触球高度和目标方向明确后作条件判断。",
       "confidence_ceiling": "low",
       "evidence_id": "7524557392328461627",
@@ -469,10 +549,17 @@
       "actor": "player",
       "action": "doubles_net_block",
       "scope": {
-        "discipline": ["doubles"],
-        "shot_family": ["net_shot"]
+        "discipline": [
+          "doubles"
+        ],
+        "shot_family": [
+          "net_shot"
+        ]
       },
-      "conditions": ["下手挡网", "拿点高低会改变拍面调整方式"],
+      "conditions": [
+        "下手挡网",
+        "拿点高低会改变拍面调整方式"
+      ],
       "verbalizable_claim": "击球点高低会改变挡网时的拍面调整方式，因此它可能与冒高有关，但不是仅凭文字就能确认的唯一原因。",
       "confidence_ceiling": "low",
       "evidence_id": "7524557392328461627",
@@ -494,10 +581,17 @@
       "actor": "player",
       "action": "doubles_net_block",
       "scope": {
-        "discipline": ["doubles"],
-        "shot_family": ["net_shot"]
+        "discipline": [
+          "doubles"
+        ],
+        "shot_family": [
+          "net_shot"
+        ]
       },
-      "conditions": ["挡网弧线控制", "需要观察整段飞行弧线"],
+      "conditions": [
+        "挡网弧线控制",
+        "需要观察整段飞行弧线"
+      ],
       "verbalizable_claim": "挡网弧线的最高点应靠近球网上方；需要观察最高点位置才能判断是否出球过高。",
       "confidence_ceiling": "low",
       "evidence_id": "7524557392328461627",
@@ -515,11 +609,20 @@
       "actor": "player",
       "action": "passive_rearcourt_clear",
       "scope": {
-        "court_zone": ["rearcourt"],
-        "pressure_state": ["passive"],
-        "shot_family": ["clear"]
+        "court_zone": [
+          "rearcourt"
+        ],
+        "pressure_state": [
+          "passive"
+        ],
+        "shot_family": [
+          "clear"
+        ]
       },
-      "conditions": ["进入被动后", "没有正常主动球的完整架拍时间"],
+      "conditions": [
+        "进入被动后",
+        "没有正常主动球的完整架拍时间"
+      ],
       "verbalizable_claim": "进入后场被动后，应更早组织球拍位置；极度被动时不能照搬主动球的完整架拍。",
       "confidence_ceiling": "moderate",
       "evidence_id": "7558912953539071292",
@@ -541,11 +644,20 @@
       "actor": "player",
       "action": "passive_rearcourt_clear",
       "scope": {
-        "court_zone": ["rearcourt"],
-        "pressure_state": ["passive"],
-        "shot_family": ["clear"]
+        "court_zone": [
+          "rearcourt"
+        ],
+        "pressure_state": [
+          "passive"
+        ],
+        "shot_family": [
+          "clear"
+        ]
       },
-      "conditions": ["击球点后移", "被动程度增加"],
+      "conditions": [
+        "击球点后移",
+        "被动程度增加"
+      ],
       "verbalizable_claim": "越被动、击球点越靠后，越不能靠继续放大挥拍幅度解决；应把力量用在挥拍速度上。",
       "confidence_ceiling": "low",
       "evidence_id": "7153445193713290511",
@@ -681,6 +793,759 @@
           "text": "迅速脚登地引动腰腹出引肘尽管被动"
         }
       ]
+    },
+    {
+      "atom_id": "EA-REAR-MALAY-FAST-001",
+      "canonical_claim": "来球快时怎么用简化马来步",
+      "claim_aliases": [
+        "来球快时怎么用简化马来步和垫步突击",
+        "快平球来不及完整转髋，马来步怎么简化",
+        "来球快时如何简化马来步",
+        "赶不上转髋时可以用简化马来步吗"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "rearcourt_fast_malay_step",
+      "scope": {},
+      "conditions": [
+        "来的是偏快偏平的球，完整转过去再转回来会来不及",
+        "用半侧身和较小幅度的垫步组织突击，具体左右脚顺序没有清楚说明"
+      ],
+      "verbalizable_claim": "遇到较快、较平的来球，完整转髋会来不及时，可以减少大幅转髋，往后移动时加一个小垫步，用半侧身做突击，非持拍手可以帮助保持平衡。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "7710196826179664762",
+      "evidence_windows": [
+        {
+          "timestamp": "00:07-00:19",
+          "text": "这个球来得比较快你转过去转回来时间也不够你直接做交叉布是距离不够这怎么都不合适简易板那简易板的马来布呢",
+          "source_seconds": [
+            7.36,
+            19.36
+          ]
+        },
+        {
+          "timestamp": "00:33-00:45",
+          "text": "那我们现在可不可以这样理解我把你原本的这个转宽咱们变成什么变成一个往后躺的状态就是我或者往后走着垫你看这也是马来布",
+          "source_seconds": [
+            33.1,
+            45.67
+          ]
+        },
+        {
+          "timestamp": "01:13-01:22",
+          "text": "那我这宽一直朝着前面这个方向哎对然后去打就是一个半特身的状态去打这个突击",
+          "source_seconds": [
+            73.97,
+            82.8
+          ]
+        },
+        {
+          "timestamp": "01:42-01:56",
+          "text": "应对这种平球还比较到位的距离狗第三个因为这个球来得比较快你不用那么大的转宽动作转宽动作 实战效果强弦阶快 不容易丢重心出去的比较急 左手保持平衡",
+          "source_seconds": [
+            102.27,
+            116.39
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "EA-GROUND-SMASH-CONTACT-001",
+      "canonical_claim": "右手遁地炮重杀的击球",
+      "claim_aliases": [
+        "右手遁地炮重杀的击球和左脚落地哪个先？",
+        "右手遁地炮先击球还是先落左脚",
+        "右手遁地炮击球是在左脚落地前吗"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "ground_cannon_contact_timing",
+      "scope": {
+        "shot_family": [
+          "smash"
+        ]
+      },
+      "conditions": [
+        "限于这条视频的右手遁地炮重杀示范"
+      ],
+      "verbalizable_claim": "这次右手示范在身体已经开始下落时击球。触球时左脚仍在空中。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV1Vm4y1Y7as",
+      "evidence_windows": [
+        {
+          "timestamp": "08:26-08:35",
+          "text": "不是还是先击球后落地因为我挥到下面的时候我左脚才落地 说明我击球都是我左脚落地沒有落地",
+          "source_seconds": [
+            506.25,
+            515.39
+          ]
+        },
+        {
+          "timestamp": "08:43-08:54",
+          "text": "那正好就眉補了什麼我現在仍然也是在向下落的一個狀態我也是在向下落的一個狀態",
+          "source_seconds": [
+            523.63,
+            534.65
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "EA-MIXED-SMASH-FIRST-PACE-001",
+      "canonical_claim": "混双对手老能挡回直杀，第一拍一定要全力吗？",
+      "claim_aliases": [
+        "混双第一拍杀球一定要全力吗",
+        "对面老能挡回直线杀球，第一拍一定要用尽力吗"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "doubles_smash_opening_placement",
+      "scope": {
+        "discipline": [
+          "doubles"
+        ]
+      },
+      "conditions": [
+        "面对总能挡回固定线路的双打防守，观察接杀习惯与防守位置",
+        "只给如何制造后续空档的选球思路"
+      ],
+      "verbalizable_claim": "第一拍可以先创造空档。观察防守人的习惯拍位和站位，试用较软的边线球让对方移动，再从对方让出的线路改线。后续球路要随防守人的反应调整。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV111421t7s3",
+      "evidence_windows": [
+        {
+          "timestamp": "00:43-00:52",
+          "text": "杀球是要有策略的你比如说每个人接杀首先是有一个习惯动作的他的球牌比如说放在哪你先得看一眼对吧",
+          "source_seconds": [
+            43.21,
+            52.13
+          ]
+        },
+        {
+          "timestamp": "01:04-01:19",
+          "text": "想办法先看一眼第一盘这个杀球你先把他扯一下对吧你先把他扯到这边来你再杀到这边来他就连上去了嘛",
+          "source_seconds": [
+            64.06,
+            79.94
+          ]
+        },
+        {
+          "timestamp": "01:22-01:36",
+          "text": "站那么死先调一个慌啥对看一点杀个边边软一点来个尖一点呢就再调一盘挑太高了哈哈哈对吧你是进攻也是要讲究策略和线路的",
+          "source_seconds": [
+            82.94,
+            96.94
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "EA-FOREHAND-CLEAR-NATURAL-ROTATION-001",
+      "suppress_inferred_diagnostics": true,
+      "canonical_claim": "高远球为什么不该刻意转出内旋，大臂带小臂是什么先后？",
+      "claim_aliases": [
+        "正手高远球不刻意拧内旋，大臂和小臂怎么配合",
+        "正手高远为什么不刻意内旋，大臂先还是小臂先"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "forehand_clear_arm_rotation_sequence",
+      "scope": {
+        "shot_family": [
+          "clear"
+        ]
+      },
+      "conditions": [
+        "正手上手挥拍；指避免刻意拧拍，内旋仍随挥动发生"
+      ],
+      "verbalizable_claim": "正手高远球不要为了找内旋单独拧拍，刻意多转容易把动作做僵。让大臂先向前带，小臂随惯性先向后，再甩向前。内旋随这段甩动发生。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV11F411D7s4",
+      "evidence_windows": [
+        {
+          "timestamp": "00:00-00:11",
+          "text": "为什么刻意内旋不行你刻意内旋你就不怕转过了吗你刻意内旋你不怕转过它吗",
+          "source_seconds": [
+            0.43,
+            11.34
+          ]
+        },
+        {
+          "timestamp": "00:15-00:24",
+          "text": "你的内旋动作一定是什么你顺着大臂去甩动小臂的惯性自然出现了连起来",
+          "source_seconds": [
+            15.34,
+            24.34
+          ]
+        },
+        {
+          "timestamp": "01:04-01:15",
+          "text": "那大臂和小臂是这种关系那也就是说你要出来大臂向前小臂向后然后再向前的感觉那才叫甩出去小臂对不对",
+          "source_seconds": [
+            64.63,
+            75.63
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "EA-FORECOURT-CUT-BELOW-NET-001",
+      "suppress_inferred_diagnostics": true,
+      "canonical_claim": "网前切腰球低过网带还能继续向下切吗？",
+      "claim_aliases": [
+        "网前切腰球低于网带时什么时候改提拉",
+        "网前切腰来球太低应该继续向下切还是提拉"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "forecourt_waist_cut_below_net",
+      "scope": {
+        "court_zone": [
+          "forecourt"
+        ]
+      },
+      "conditions": [
+        "只限于网前切腰来球已经低于网带的处理分界"
+      ],
+      "verbalizable_claim": "示范中，低于网带一段还在说明怎样切腰。球再低到无法沿原来方向送过网时，就改用提拉。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV1Av42127u2",
+      "evidence_windows": [
+        {
+          "timestamp": "01:32-01:42",
+          "text": "这已经我已经在网道之下做了看没有我已经在网道之下做了那再切就得提拉了那就另一回事了",
+          "source_seconds": [
+            92.26,
+            102.65
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "EA-BACKHAND-DEFENSE-CROSS-BODY-001",
+      "canonical_claim": "反手接杀身体先到，怎么挡斜线",
+      "claim_aliases": [
+        "反手接杀挡斜线如何让身体先带拍",
+        "怎样在反手接杀时让身体带拍挡出斜线"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "backhand_defense_crosscourt_drive",
+      "scope": {
+        "stroke_side": [
+          "backhand"
+        ],
+        "shot_family": [
+          "smash_block"
+        ]
+      },
+      "conditions": [
+        "反手接杀且有空间让身体先带拍，具体拍面角度无文字证据"
+      ],
+      "verbalizable_claim": "想挡出斜线时，先让身体带着球拍更早到来球的位置，给手上留出变线的余地。球拍将将追到球时再靠手硬掰，变线就会更难。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "7697995981703905658",
+      "evidence_windows": [
+        {
+          "timestamp": "00:32-00:41",
+          "text": "因为如果比如我想接杀党鞋像你看我扔这么快我很容易就变过去了但是如果你将将把盘追到这个球的话你掰过去所以你就得找这个感觉",
+          "source_seconds": [
+            32.1,
+            41.38
+          ]
+        },
+        {
+          "timestamp": "00:45-00:55",
+          "text": "一定是身体带着球盘明显快过于这个球的",
+          "source_seconds": [
+            45.3,
+            55.2
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "EA-BACKHAND-TRANSITION-REDIRECT-001",
+      "canonical_claim": "反手过渡从直线换成斜线，要改手上动作还是转身体？",
+      "claim_aliases": [
+        "反手直线过渡变斜线，身体朝向可以替代改挥拍吗",
+        "反手过渡我想把直线换成对角，能不能保留原来的挥拍，改一下人朝哪边？",
+        "反手过渡时我想换到斜线，只改身体朝向、挥拍照旧可以吗？"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "backhand_transition_body_orientation",
+      "scope": {
+        "stroke_side": [
+          "backhand"
+        ],
+        "shot_family": [
+          "transition"
+        ]
+      },
+      "conditions": [
+        "限于来源用改身体朝向重定向同一挥拍的场地演示，具体角度依赖来球"
+      ],
+      "verbalizable_claim": "这段演示是先调身体朝向，再沿自己身体的直线做原来的挥拍。同一挥拍相对于实际球场就可以出斜线。实际是否打得到仍要看来球和击球点。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV1ADeA6vEMY",
+      "evidence_windows": [
+        {
+          "timestamp": "03:58-04:10",
+          "text": "你想象一下这里是场地的中线这是你的反手那是你的直线你就不会打斜线了吗我现在还对着这打直线那不就是斜线吗",
+          "source_seconds": [
+            238.43,
+            250.43
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "EA-BACKHAND-PASSIVE-CLEAR-FRAME-001",
+      "canonical_claim": "反手被动高远球老打不正，架拍是放脸左边还是右边？",
+      "claim_aliases": [
+        "右手反手被动高远老打不正，架拍放脸哪边",
+        "反手高远打不正时架拍放脸左边还是右边",
+        "右手球员反手被动高远总打不正，架拍在脸右边还是左边？",
+        "我是右手，反手被动高远老打不正，应该把拍架在脸哪一边？",
+        "右手打反手被动高远容易打歪，球拍应该放在脸的左边还是右边？",
+        "我用右手打球，反手被动高远老打不正，架拍应该靠脸的哪一侧？"
+      ],
+      "answers_technique_choice": true,
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "backhand_passive_clear_frame_location",
+      "scope": {},
+      "conditions": [
+        "右手持拍，反手被动高远容易打不正"
+      ],
+      "verbalizable_claim": "先把拍架在脸的右边，直接向上引拍挥出，比较容易打正。偏左的架拍有较大的摆动空间，需要更好的手感。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV19GmKBsEJ8",
+      "evidence_windows": [
+        {
+          "timestamp": "01:32-01:41",
+          "text": "好吧你就不用这种了你现在最重要的事你先打正好你就架在这架在脸的右边你直接向上引走更容易能打正",
+          "source_seconds": [
+            92.38,
+            101.1
+          ]
+        },
+        {
+          "timestamp": "00:10-00:21",
+          "text": "你在这有一个什么好处打得正他不容易打歪但是甩动感会相对来说差一点你能保证能打正你看我直接向上提拍就可以",
+          "source_seconds": [
+            10.94,
+            21.86
+          ]
+        },
+        {
+          "timestamp": "00:38-00:48",
+          "text": "直接把手臂基本上贴到身体球拍放置于身体的偏左你这样会获得一个很大的摆动种的空间",
+          "source_seconds": [
+            38.14,
+            48.18
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "EA-GROUND-SMASH-LANDING-001",
+      "canonical_claim": "左脚落地哪个先",
+      "claim_aliases": [
+        "右手遁地炮重杀的击球和左脚落地哪个先？",
+        "右手遁地炮先击球还是先落左脚",
+        "右手遁地炮击球是在左脚落地前吗",
+        "我是右手，学遁地炮重杀是不是要等左脚踩实了再击球？",
+        "右手打遁地炮重杀，左脚踩稳后才触球吗？"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "ground_cannon_contact_timing",
+      "scope": {
+        "shot_family": [
+          "smash"
+        ]
+      },
+      "conditions": [
+        "限于这条视频的右手遁地炮重杀示范"
+      ],
+      "verbalizable_claim": "左脚在触球之后落地。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV1Vm4y1Y7as",
+      "evidence_windows": [
+        {
+          "timestamp": "08:26-08:35",
+          "text": "不是还是先击球后落地因为我挥到下面的时候我左脚才落地 说明我击球都是我左脚落地沒有落地",
+          "source_seconds": [
+            506.25,
+            515.39
+          ]
+        },
+        {
+          "timestamp": "08:43-08:54",
+          "text": "那正好就眉補了什麼我現在仍然也是在向下落的一個狀態我也是在向下落的一個狀態",
+          "source_seconds": [
+            523.63,
+            534.65
+          ]
+        }
+      ],
+      "answers_technique_choice": true
+    },
+    {
+      "atom_id": "EA-DOUBLES-LOW-RECEIVE-CUT-001",
+      "canonical_claim": "双打接发拿到特别低的球，提拉与直接打腰有什么不同？",
+      "claim_aliases": [
+        "双打接发球很低，提拉和直接打腰有何区别",
+        "双打接发低点击球用提拉还是直接打腰"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "doubles_low_receive_trajectory",
+      "scope": {
+        "discipline": [
+          "doubles"
+        ]
+      },
+      "conditions": [
+        "双打接发时在低点处理球，面向教练所示腰部线路"
+      ],
+      "verbalizable_claim": "在这个低点直接打腰，发力多一点容易出界，打轻又容易慢。提拉带着切削，前半程过人时可以快，后半程减速并往下坠，用弧线把前段速度和后段下坠分开。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV1W7K5eJETc",
+      "evidence_windows": [
+        {
+          "timestamp": "02:42-02:52",
+          "text": "那么现在在这个腰的这个位置如果我直接打的话来扔球如果我直接打的话你这个角度肯定加点力就出界了我想轻的话又会特别慢",
+          "source_seconds": [
+            162.74,
+            172.9
+          ]
+        },
+        {
+          "timestamp": "03:00-03:09",
+          "text": "前半程快过人的时候快到了地方他就开始往下坠了因为削所以提拉是重要的发接发手段",
+          "source_seconds": [
+            180.17,
+            189.09
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "EA-REAR-MALAY-FAST-PAD-001",
+      "canonical_claim": "垫步突击",
+      "claim_aliases": [
+        "来球快时怎么用简化马来步和垫步突击"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "rearcourt_fast_malay_pad",
+      "scope": {},
+      "conditions": [
+        "偏快偏平的来球，采用视频演示的简配马来步"
+      ],
+      "verbalizable_claim": "把小垫步放进后移的过程里，用半侧身完成突击。这段可以说明移动与垫步怎样衔接，具体左右脚先后需要另有清楚的视频依据。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "7710196826179664762",
+      "evidence_windows": [
+        {
+          "timestamp": "00:33-00:45",
+          "text": "那我们现在可不可以这样理解我把你原本的这个转宽咱们变成什么变成一个往后躺的状态就是我或者往后走着垫你看这也是马来布",
+          "source_seconds": [
+            33.1,
+            45.67
+          ]
+        },
+        {
+          "timestamp": "01:13-01:22",
+          "text": "那我这宽一直朝着前面这个方向哎对然后去打就是一个半特身的状态去打这个突击",
+          "source_seconds": [
+            73.97,
+            82.8
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "EA-DOUBLES-HIGH-SERVE-PUSH-INTERCEPTION-001",
+      "canonical_claim": "搭档发高后对手平推两个底线，双打后场到底该站前还是站后接？",
+      "claim_aliases": [
+        "双打搭档发球偏高，对手平推两边底线，我该往前站还是守在底线？",
+        "队友双打发高了，对手总平推我两个后场角，应该靠前截还是退到底线接？",
+        "双打搭档发得高，对面接发把球平平地推去两个后角，我该提前往前拦，还是退到最后等？",
+        "搭档双打发得很高，对手平推向两边底线，我该抢在前面截住还是退到后场等球？",
+        "《双打被推底线怎么接？后场两点被动抽球教学！被动哦！业余超实用的回球技术》里，搭档发高后对手平推两个底线，双打后场到底该站前还是站后接？"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "doubles_high_serve_push_interception",
+      "scope": {
+        "court_zone": [
+          "rearcourt"
+        ]
+      },
+      "conditions": [
+        "双打搭档发得偏高、对手随即平推后场，站在前面仍能截到球"
+      ],
+      "verbalizable_claim": "站位往前提到还能高点拦截、发得上力的位置。对方平推过来时，用小动作把球截住；等在底线，往往就错过可发力的击球点。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV1YDaW6MEbF",
+      "evidence_windows": [
+        {
+          "timestamp": "04:15-04:26",
+          "text": "他发的高这个事你不会改变你就要想到怎么能在前面能在发力位通过小发力能把他全给截住所以你们会看到职业选手两个人站得都很近不会有一个职业选手站在底线的",
+          "source_seconds": [
+            255.73,
+            266.65
+          ]
+        },
+        {
+          "timestamp": "04:27-04:43",
+          "text": "你首先要学的是两个东西第一个叫做高点击球你手上要在这你要习惯这球你能厚养的状态下的击球对吧第二个就是你能把这两个东西拦截下来我可以教你拦截的动作拦截的步法但是你要站到底线的话我就没办法了",
+          "source_seconds": [
+            267.65,
+            283.85
+          ]
+        },
+        {
+          "timestamp": "03:25-03:35",
+          "text": "你就得往前站你怕也没有用你就得想办法在这这样的话对面推的平球你还能顶得上劲发得上力可以通过手指手腕的小动作",
+          "source_seconds": [
+            205.53,
+            215.17
+          ]
+        }
+      ],
+      "answers_technique_choice": true
+    },
+    {
+      "atom_id": "EA-BACKHAND-MATCH-GRIP-CONTACT-SWING-001",
+      "canonical_claim": "看了几个教练的反手教程，为什么把握拍、击球点和挥拍拼起来反而打不到？",
+      "claim_aliases": [
+        "反手教程里的握拍、触球位置和挥拍，为什么不能从不同教练那里拼着学？",
+        "反手握拍跟一个人学、击球点跟另一个人学、挥拍又跟别人学，为什么合在一起反而打不好？",
+        "反手我照一个教练的握法、另一个的打点和第三个人的挥拍练，怎么凑在一起总是打空？",
+        "反手我照一个教练的握法、另一个的打点。第三个人的挥拍练 怎么凑在一起总是打空",
+        "反手我把三个教练各自教的握拍、打点、挥拍混着用，为什么反倒打不着球？",
+        "《业余反手学不好的原因！都是大实话 90%业余中招！》里，看了几个教练的反手教程，为什么把握拍、击球点和挥拍拼起来反而打不到？",
+        "看了几个教练的反手教程 为什么把握拍、击球点。挥拍拼起来反而打不到",
+        "《业余反手学不好的原因 都是大实话 90%业余中招 》里 看了几个教练的反手教程 为什么把握拍、击球点。挥拍拼起来反而打不到",
+        "反手教程里的握拍、触球位置。挥拍 为什么不能从不同教练那里拼着学"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "backhand_match_grip_contact_swing",
+      "scope": {
+        "stroke_side": [
+          "backhand"
+        ]
+      },
+      "conditions": [
+        "反手的握拍、挥拍和实际能拿到的击球点需要搭配的场景"
+      ],
+      "verbalizable_claim": "握拍、击球点和挥拍要按同一个击球条件来配。从前点的示范抄手指手腕发力，套到拿不到前点的来球上，这组动作就对不上。先确认自己能拿到的击球点；这个示范不用强求最前或最深，侧身点就够。 这是一种有证据的错配解释。要判断你哪次打空是这个原因，先核对该球的实际触球位置。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV1nTpb66Eou",
+      "evidence_windows": [
+        {
+          "timestamp": "00:00-00:17",
+          "text": "所以有些人会怎么学跟A学了个握拍看手标 眼擅子 按涂钉又跟B学了个击球位置右边 右脚尖招球又跟C学了个挥拍 向上顶走你就别挂了 这动作就完了 你知道就完蛋了",
+          "source_seconds": [
+            0.0,
+            17.3
+          ]
+        },
+        {
+          "timestamp": "00:59-01:17",
+          "text": "他现在别人一推一定会超过他的前卫的他一定拿不到前点我跟他做的这个示范是后点他不需要后点他只需要在侧身点就行那咱们看反手的这个共性是什么来 反手伸前点的动作主要靠手指手腕",
+          "source_seconds": [
+            59.47,
+            77.19
+          ]
+        },
+        {
+          "timestamp": "01:22-01:27",
+          "text": "那是对的但是你得清楚那只能在伸前打人是这个姿势的",
+          "source_seconds": [
+            82.03,
+            87.23
+          ]
+        }
+      ],
+      "suppress_inferred_diagnostics": true
+    },
+    {
+      "atom_id": "EA-SMASH-SIDE-ON-FORWARD-LOAD-001",
+      "canonical_claim": "杀球总像削球，为什么教练说不能光侧身转体？",
+      "claim_aliases": [
+        "双打重杀时光侧身横着转，球总像切出去，侧身到底该怎么用？",
+        "重杀一转体就把球劈出去了，侧身是要左右转，还是要重心往前？",
+        "我双打杀球就是把人侧过来再转，结果常常像切过去的，力量怎么传到球上？",
+        "双打重杀时我一横着转身就像切球，怎么把重心送到前脚来发力？",
+        "《羽毛球双打重杀教学！成人班学员杀球爆改全过程！适合有基础的业余中高手！全是细节》里，杀球总像削球，为什么教练说不能光侧身转体？"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "smash_side_on_forward_weight_transfer",
+      "scope": {
+        "shot_family": [
+          "smash"
+        ]
+      },
+      "conditions": [
+        "双打重杀时身体横着转、挥拍容易变成劈切的情况；个人实际原因仍需看击球"
+      ],
+      "verbalizable_claim": "这段重杀示范里，侧身是为了让后脚向前蹬，把重心由后脚送到前脚。挥拍要带着向前和向下的分量。身体原地像陀螺一样横转，容易把挥拍带成劈切。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV1tgho6DE1n",
+      "evidence_windows": [
+        {
+          "timestamp": "01:31-01:50",
+          "text": "记着羽毛球的测身根本就不是为了让你的人左右转而是为了什么扭转一定要记着我说这个词扭转因为咱们测身的话是可以有一个脚由后向前去登地重心由后来到前脚那这个我是需要的所以我需要我们去做测身",
+          "source_seconds": [
+            91.83,
+            110.23
+          ]
+        },
+        {
+          "timestamp": "05:31-05:44",
+          "text": "因为我们的PARS是由后向前由上到下回的你必须得有纵向的捐赴发力进去所以你先第一关不要转着打自然就不会批了你转着打是什么的东西来看 转着打就是劈的要领了",
+          "source_seconds": [
+            331.08,
+            344.68
+          ]
+        }
+      ],
+      "answers_technique_choice": true
+    },
+    {
+      "atom_id": "EA-REAR-MALAY-TRAJECTORY-LIMIT-001",
+      "canonical_claim": "后场平一些的推球和能从头顶过去的高推，跨步和马来步分别怎么选？",
+      "claim_aliases": [
+        "后场平推和过头顶的高推，跨步与马来步要怎么选？",
+        "后场平推。过头顶的高推 跨步与马来步要怎么选"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "rear_court_footwork_by_trajectory",
+      "scope": {
+        "court_zone": [
+          "rearcourt"
+        ]
+      },
+      "conditions": [
+        "后场，按来球高度选择退步方法；现有文字只够说明通用退法"
+      ],
+      "verbalizable_claim": "后场退步可以按来球高度调整。这段把后交叉的倒退步作为较通用的选择。平推和过顶高推分别该配跨步还是马来步，现有片段还不足以确定固定搭配。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV1aT4y187RN",
+      "evidence_windows": [
+        {
+          "timestamp": "02:05-02:19",
+          "text": "这是很自然的动作,你们再随便找一个比赛都能见到这三种步法他应对的是不同的高度千万不要不要想着我就用个马来布或者怎么样接就接所有的球",
+          "source_seconds": [
+            125.32,
+            139.02
+          ]
+        },
+        {
+          "timestamp": "02:19-02:25",
+          "text": "其实你做后交叉这种倒退步我当时说这叫万能步嘛他倒是可以接所有的球我问你刚才那个中高度你不做马来布行不行",
+          "source_seconds": [
+            139.02,
+            145.94
+          ]
+        }
+      ],
+      "suppress_inferred_diagnostics": true
+    },
+    {
+      "atom_id": "EA-FORECOURT-CUT-LOW-RECEIVE-001",
+      "suppress_inferred_diagnostics": true,
+      "canonical_claim": "接发时球已经在网带下面挺多了，压腕还能往下切对方腰吗？",
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "forecourt_waist_cut_below_net",
+      "scope": {
+        "serve_role": [
+          "receive"
+        ]
+      },
+      "conditions": [
+        "双打接发示范中，站位较后，触球点已很低"
+      ],
+      "verbalizable_claim": "这段双打接发示范中，站位较后、触球点又很低，直接往下切腰的空间不够，教练改用提拉把球送过去。能否直接切还要看实际站位和触球点。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "bilibili:BV1W7K5eJETc",
+      "evidence_windows": [
+        {
+          "timestamp": "01:04-01:25",
+          "text": "切不了吧这个地方只有提拉才能切腰这个地方只有提拉才能提我拿的点非常低了",
+          "source_seconds": [
+            64.04,
+            85.98
+          ]
+        }
+      ]
+    },
+    {
+      "atom_id": "EA-NET-TWO-STEP-FOLLOW-RECOVERY-001",
+      "canonical_claim": "刘辉讲「两步一冲」时，进网跨完步左脚一定得跟上吗？近距离接杀怎么回位？",
+      "claim_aliases": [
+        "「两步一冲」里往网前跨出去以后左脚都得跟上吗？近距离接杀怎样靠右脚蹬回？",
+        "刘辉的两步一冲，跨步往网前冲后一定要拖左脚吗？离得近的接杀又要怎样回位？"
+      ],
+      "claim_kind": "question_unit",
+      "actor": "player",
+      "action": "two_step_net_follow_foot_recovery_choice",
+      "scope": {
+        "shot_family": [
+          "smash_block"
+        ]
+      },
+      "conditions": [
+        "来源示范中的杀球后上网和前场近距离接杀"
+      ],
+      "verbalizable_claim": "左脚不一定要跟。两步一冲进网时，左脚往前拖一点能帮助跨步后还原重心；杀上网冲得快、惯性大或重心偏得多时，用跟脚帮助回动。近距离接杀、惯性小的这组示范里，右脚直接跨出，接完就用右脚蹬地回位，左脚不用再跟一步。",
+      "confidence_ceiling": "moderate",
+      "evidence_id": "7142313105324870950",
+      "evidence_windows": [
+        {
+          "timestamp": "00:32-00:47",
+          "text": "如果近距离的接杀掉我们右脚直接跨然后直接蹬地回这样的话我们是比较稳如果这个球我们跨完以后我们左脚再跟一下的话我们这样回位就比较慢了所以在近距离的球的话我们是不用跟脚的",
+          "source_seconds": [
+            32.68,
+            47.56
+          ]
+        },
+        {
+          "timestamp": "00:06-00:24",
+          "text": "那么一定要注意在我们杀球之后我们的左脚一定要向后伸伸完了左脚我们的这个灯力就能起来那么能够抢成迅速回动的动力那么到了往前之后呢我们一定要把这个左脚啊移往前做一定的这样的一个拖拽能够更好地方面我们的这个跨步的重心还原这样我们向后灯的时候",
+          "source_seconds": [
+            6.04,
+            24.12
+          ]
+        },
+        {
+          "timestamp": "00:53-01:02",
+          "text": "好的 其实就是惯性比如说现在我们的惯性小那么我们就不用跟脚直接用右脚 蹬地他的力量就足够把我们人蹬回来",
+          "source_seconds": [
+            53.48,
+            62.8
+          ]
+        },
+        {
+          "timestamp": "01:06-01:19",
+          "text": "但是当我们重心特别偏或者速度惯性特别大的时候比如说一个杀上了这么快的速度谁还能用一个腿再蹬回来呢那这个时候就要做跟脚回动",
+          "source_seconds": [
+            66.44,
+            79.88
+          ]
+        }
+      ],
+      "answers_technique_choice": true
     }
   ]
 }

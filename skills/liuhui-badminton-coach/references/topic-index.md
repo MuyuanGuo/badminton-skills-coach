@@ -3,9 +3,9 @@
 Use this index to orient retrieval and answer structure. It is a topic map, not a substitute for timestamped evidence from `knowledge-base.json`.
 
 - Source: `data/knowledge/douyin_knowledge_base.json`
-- Videos: `1017`
-- Assigned videos: `959`
-- Multi-topic videos: `455`
+- Videos: `1034`
+- Assigned videos: `976`
+- Multi-topic videos: `462`
 
 ## How To Use
 
@@ -20,15 +20,15 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
 
 后场击球、被动处理、杀吊突击与架拍框架。
 
-- Matched videos: `424`
+- Matched videos: `430`
 
-- **被动后场与高远**: `132` videos, `132` ready, `0` needs visual review.
+- **被动后场与高远**: `134` videos, `134` ready, `0` needs visual review.
   Keywords: 被动后场, 反手高远, 后高点, 摆脱, 高远, 底线
   Representative videos:
   - 让反手高远爆炸的秘诀！正确的反手框架加上神仙操作！学员想学反手杀！先把反手高远打透 [ready/primary] https://www.bilibili.com/video/BV1ZbcUzDEd6/
   - 反手高远球从1到2进阶教学！业余羽毛球高手发力进阶细节纠错提升！反动反手高远才是实战中需要的 [ready/primary] https://www.bilibili.com/video/BV1Ra7BzoEpM/
   - 高远球如何轻松打到底线？深度理解越想发力越没有！羽毛球正反手高远球示范 [ready/primary] https://www.bilibili.com/video/BV13cTMzgE3U/
-- **杀球与突击**: `167` videos, `167` ready, `0` needs visual review.
+- **杀球与突击**: `169` videos, `169` ready, `0` needs visual review.
   Keywords: 杀球, 重杀, 点杀, 突击, 扣杀
   Representative videos:
   - 杀球杀不好可能是因为你没搞懂什么是杀球？ 正确的杀球概念 看懂后再去试试杀球 猛一倍不止 [ready/primary] https://www.bilibili.com/video/BV1Dh4y1h7vW/
@@ -46,19 +46,19 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
   - 劈吊球 来啦！ 轻吊劈吊重劈的关键技巧！看不懂的多看几遍 别再错过十亿了 [ready/primary] https://www.bilibili.com/video/BV1iF411k7R2/
   - 后场滑拍吊球进阶教学！爆改球友 羽毛球滑板吊球加半侧身闪动发力 [ready/primary] https://www.bilibili.com/video/BV1W14qzhEtA/
   - 致命劈吊教学！羽毛球高阶吊球必学项！好用是真好用啊 [ready/primary] https://www.bilibili.com/video/BV1BFmNYNEN5/
-- **正反手过渡**: `36` videos, `36` ready, `0` needs visual review.
+- **正反手过渡**: `37` videos, `37` ready, `0` needs visual review.
   Keywords: 过渡球, 过度球, 过渡动作, 正手过渡, 反手过渡, 正反手过渡, 过渡击球点, 过渡基础
   Representative videos:
   - 正手被动过渡球【一】 实战过渡球这样打能直接得分 别再打又高又慢的过渡球拉 [ready/primary] https://www.bilibili.com/video/BV1FB4y1Z7cD/
   - 反手过渡秘籍！成人班小姐姐从0-1学反手过渡球全程纠错 [ready/primary] https://www.bilibili.com/video/BV1sKRjBREQj/
   - 如何让反手过渡球打出球速？ 真正实战用的反手过渡教学(第一部分)反手击球点 [ready/primary] https://www.bilibili.com/video/BV1ba4y1C7E5/
-- **反手后场**: `41` videos, `41` ready, `0` needs visual review.
+- **反手后场**: `42` videos, `42` ready, `0` needs visual review.
   Keywords: 反手高远, 反手后场, 反手杀球, 反拍
   Representative videos:
   - 让反手高远爆炸的秘诀！正确的反手框架加上神仙操作！学员想学反手杀！先把反手高远打透 [ready/primary] https://www.bilibili.com/video/BV1ZbcUzDEd6/
   - 业余反手高远球爆改教学！反手高远击球点架拍挥拍技巧！没发错啊，前面几分钟是杀球展示 [ready/primary] https://www.bilibili.com/video/BV198CdBHEPF/
   - 反手高远球从1到2进阶教学！业余羽毛球高手发力进阶细节纠错提升！反动反手高远才是实战中需要的 [ready/primary] https://www.bilibili.com/video/BV1Ra7BzoEpM/
-- **后场综合待细分**: `15` videos, `15` ready, `0` needs visual review.
+- **后场综合待细分**: `16` videos, `16` ready, `0` needs visual review.
   Keywords: none
   Representative videos:
   - 【进阶】业余跳杀爆改双脚跳杀细节教学！进阶必看！又是醍醐灌顶的一期 [ready/primary] https://www.bilibili.com/video/BV1QY6qBdEBt/
@@ -118,7 +118,7 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
 
 平抽挡、接杀、防反及中前场高速衔接。
 
-- Matched videos: `53`
+- Matched videos: `54`
 
 - **平抽挡与高速对抗**: `8` videos, `8` ready, `0` needs visual review.
   Keywords: 平抽挡, 抽挡, 压抽, 快挡, 高速对抗
@@ -126,7 +126,7 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
   - 8166 抽挡细节 会了抽挡动作，做动作的节奏才是最重要的 [ready/primary] https://www.douyin.com/video/7667841485241148145
   - 羽毛球万能平抽挡教学！职业级抽档握拍细节！进阶必学 平抽档直接进入专业级 [ready/primary] https://www.bilibili.com/video/BV1Y5kMY9ELd/
   - 握拍微调 抽挡反手为主，尽量不做正反手转换 [ready/primary] https://www.douyin.com/video/7447084061371272507
-- **接杀与防反**: `40` videos, `40` ready, `0` needs visual review.
+- **接杀与防反**: `41` videos, `41` ready, `0` needs visual review.
   Keywords: 接杀, 挡杀, 防反, 防守反击
   Representative videos:
   - 反手接杀怎么握拍？大拇指顶在哪？羽毛球单打双打接杀常见握拍方法 [ready/primary] https://www.bilibili.com/video/BV18V3Ez2ECs/
@@ -147,32 +147,32 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
 
 启动、回动、不同步型、重心与场区移动。
 
-- Matched videos: `91`
+- Matched videos: `95`
 
-- **启动与预动**: `39` videos, `39` ready, `0` needs visual review.
+- **启动与预动**: `40` videos, `40` ready, `0` needs visual review.
   Keywords: 启动, 预动, 起动, 第一步
   Representative videos:
   - 打球时启动是听击球声吗？到底什么才是正确的启动时机！没有童子功基础的要仔细听了，不然再打十年你可能还是不会启动 [ready/primary] https://www.bilibili.com/video/BV1H1421Q75w/
   - 为什么打球时启动步做不出来？启动步快速移动的奥秘！不看又错过一个亿 [ready/primary] https://www.bilibili.com/video/BV16u4m1N7VP/
   - 羽毛球启动步如何做到更快 [ready/primary] https://www.bilibili.com/video/BV1neBsY3EUb/
-- **回动与下一拍**: `24` videos, `24` ready, `0` needs visual review.
+- **回动与下一拍**: `25` videos, `25` ready, `0` needs visual review.
   Keywords: 回动, 回位, 还原, 下一拍, 衔接
   Representative videos:
   - 这属于为了下一拍更好衔接的步法，也是使用率最高的 [ready/primary] https://www.douyin.com/video/7229889111706848544
   - 并不是说一定要一步回位。而是体现向左回动，左脚的重要性 [ready/primary] https://www.douyin.com/video/7059589039694957864
   - 1 白鞋白胶布2低重心步法回动3低重心步法训练，这是我自创训练 [ready/primary] https://www.douyin.com/video/7085169366005714217
-- **交叉步、并步与垫步**: `19` videos, `19` ready, `0` needs visual review.
+- **交叉步、并步与垫步**: `21` videos, `21` ready, `0` needs visual review.
   Keywords: 交叉步, 并步, 垫步, 马来步
   Representative videos:
   - 初学用并步or交叉步？实战步法不是你想的那样 [ready/primary] https://www.bilibili.com/video/BV1oH4y1n7s7/
+  - 简配版马来步 比较适合业余球友，应对来球比较快的时候 ，可以用这种马来步 [ready/primary] https://www.douyin.com/video/7710196826179664762
   - 发个老库存，垫步和并步都接双脚起跳的合适步法 [ready/primary] https://www.douyin.com/video/7064753436809514281
-  - 头顶区马来步和倒退步启动细节！让步法快人一步的秘诀 [ready/primary] https://www.bilibili.com/video/BV1Sy421q76d/
-- **低重心与被动救球**: `5` videos, `5` ready, `0` needs visual review.
+- **低重心与被动救球**: `6` videos, `6` ready, `0` needs visual review.
   Keywords: 低重心, 被动步法, 救球, 跑动不到位
   Representative videos:
   - 1 白鞋白胶布2低重心步法回动3低重心步法训练，这是我自创训练 [ready/primary] https://www.douyin.com/video/7085169366005714217
+  - 高低重心转换 高转低最好不要小跳启动 [ready/primary] https://www.douyin.com/video/7707670868080454321
   - 后场就是刻意练的被动步法，不是不积极，主要练回动的节奏感 [ready/primary] https://www.douyin.com/video/7280727710740139264
-  - 大家练习的时候注意安全，一定多看两遍，发球机是艾迪宝 [ready/primary] https://www.douyin.com/video/7275536378321014051
 - **场区移动**: `6` videos, `6` ready, `0` needs visual review.
   Keywords: 前后步法, 网前步法, 后场步法, 正手区步法, 反手区步法
   Representative videos:
@@ -190,7 +190,7 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
 
 放松传导、身体旋转、内外旋、击球空间与挥拍路径。
 
-- Matched videos: `380`
+- Matched videos: `385`
 
 - **放松、传导与爆发**: `53` videos, `53` ready, `0` needs visual review.
   Keywords: 放松发力, 力量传导, 爆发, 打透, 鞭甩
@@ -198,36 +198,36 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
   - 大发力的杀球是什么感觉？ 杀球爆发力训练方法和原理 偷偷说一下这是VIP课的内容 [ready/primary] https://www.bilibili.com/video/BV18KqWYmEx7/
   - 提升挥速的秘诀是什么？球速、挥速、爆发力、静止框架！ 一次讲清楚 [ready/primary] https://www.bilibili.com/video/BV15e411Q713/
   - 杀球没劲一招解决！如何用3成力打出爆发鞭甩 [ready/primary] https://www.bilibili.com/video/BV1Vm421M7Co/
-- **腰腹、核心与转体**: `61` videos, `61` ready, `0` needs visual review.
+- **腰腹、核心与转体**: `62` videos, `62` ready, `0` needs visual review.
   Keywords: 腰腹, 核心, 转体, 转髋, 身体旋转
   Representative videos:
+  - 腰腹带动 腰腹向前的时候大臂不能动，大臂向前的时候小臂不能动， 就可以做到腰腹带动大臂带动小臂 [ready/primary] https://www.douyin.com/video/7710978810346586105
   - 腰腹发力 手放好位置，感受腰腹发力的方向，只有把方向做对，击球才能有效果 [ready/primary] https://www.douyin.com/video/7494729488699559225
   - 爆改球友 转髋还有问题，不过可以先熟悉动作了，其他的问题可以有了转髋后再微调 [ready/primary] https://www.douyin.com/video/7492357671853526329
-  - 学会腰腹带动后，反而是肩伤的高发期，充分的开肩扩胸架拍可减少受伤的概率 [ready/primary] https://www.douyin.com/video/7057722299855801641
-- **小臂旋转与手腕**: `113` videos, `113` ready, `0` needs visual review.
+- **小臂旋转与手腕**: `114` videos, `114` ready, `0` needs visual review.
   Keywords: 内旋, 外旋, 小臂旋转, 手腕
   Representative videos:
   - 后场发力手腕怎么用？如此这般 终于会用手腕了！羽毛球大发力手腕力传导的方法 [ready/primary] https://www.bilibili.com/video/BV1bF6SYtEGz/
   - 手腕在发力中的正确用法！羽毛球正反手发力手腕技巧 [ready/primary] https://www.bilibili.com/video/BV1DH5uzFEUS/
   - 重杀手腕怎么用？三种后场高球发力模式示范对比！手腕卸力及抡大臂问题 [ready/primary] https://www.bilibili.com/video/BV1rmmdByErr/
-- **击球空间与发力点**: `71` videos, `71` ready, `0` needs visual review.
+- **击球空间与发力点**: `73` videos, `73` ready, `0` needs visual review.
   Keywords: 贴球, 发力空间, 击球点, 高点
   Representative videos:
   - 跳杀怎样有滞空感？最高点击球对吗？滞空详细教学完整版 [ready/primary] https://www.bilibili.com/video/BV1y4421F7KV/
   - 跳杀找不到击球点怎么办？ 找正确的击球点最快的方法！真的绝了 [ready/primary] https://www.bilibili.com/video/BV1DW4y1A7fx/
   - 注意击球点要在起跳的高点击，而不是向上的过程中，45度起跳是更容易的起跳杀球，视频中的侧身跳杀对身体要求更多，腿有伤，大家忽略高度😂 [ready/primary] https://www.douyin.com/video/7055491154288102667
-- **挥拍路径**: `144` videos, `144` ready, `0` needs visual review.
+- **挥拍路径**: `145` videos, `145` ready, `0` needs visual review.
   Keywords: 挥拍路径, 基础挥拍, 随挥, 随摆, 半程, 全程, 大臂
   Representative videos:
   - 甩大臂vs随摆！大臂是如何带动小臂发力的！正确的羽毛球发力核心动作怎么做 [ready/primary] https://www.bilibili.com/video/BV1P4DGYrE8B/
+  - 腰腹带动 腰腹向前的时候大臂不能动，大臂向前的时候小臂不能动， 就可以做到腰腹带动大臂带动小臂 [ready/primary] https://www.douyin.com/video/7710978810346586105
   - 羽毛球杀球怎么杀得快？快杀理论知识+动作示范！P.S抡大臂就不可能快 [ready/primary] https://www.bilibili.com/video/BV1EADqYPEjo/
-  - 不用管身高，网带能卡住大臂就行在哪卡都可以，用网带辅助不依赖大臂挥下去 [ready/primary] https://www.douyin.com/video/7322291358931127592
-- **发力综合待细分**: `29` videos, `29` ready, `0` needs visual review.
+- **发力综合待细分**: `30` videos, `30` ready, `0` needs visual review.
   Keywords: none
   Representative videos:
   - 【羽毛球发力】慢球为什么难接？教你一个练习找到慢球节奏！不用借力一样发力 [ready/primary] https://www.bilibili.com/video/BV1TdHZz2EG3/
+  - 业余反手学不好的原因！都是大实话 90%业余中招 [ready/primary] https://www.bilibili.com/video/BV1nTpb66Eou/
   - 为什么新手不要学闪动发力？不仅是100%学不会的原因！循序渐进！听劝 [ready/primary] https://www.bilibili.com/video/BV1Dg7WzyEyM/
-  - 为什么越使劲越打不出去？ 正手发力关键技巧！并不是绝对力量大就能打的远 [ready/primary] https://www.bilibili.com/video/BV1Zi4y1h7he/
 
 ### 握拍与拍面
 
@@ -270,9 +270,9 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
 
 单双打发球、接发、变化和发接发目的性。
 
-- Matched videos: `47`
+- Matched videos: `48`
 
-- **发小球**: `10` videos, `10` ready, `0` needs visual review.
+- **发小球**: `11` videos, `11` ready, `0` needs visual review.
   Keywords: 发小球, 反手发球, 正手发球
   Representative videos:
   - 正手发小球教学！学会这个就超过90%的业余球友了 [ready/primary] https://www.bilibili.com/video/BV1RD421n7iC/
@@ -307,7 +307,7 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
 
 双打轮转、防守站位、封网和攻防组织。
 
-- Matched videos: `31`
+- Matched videos: `32`
 
 - **轮转与补位**: `7` videos, `7` ready, `0` needs visual review.
   Keywords: 双打轮转, 轮转, 补位, 换位
@@ -315,12 +315,12 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
   - 双打网前一蹲起不来了怎么办？ 正确的双打轮转技巧！轮转是有信号的，看看有哪些信号 [ready/primary] https://www.bilibili.com/video/BV1GN4y1H7co/
   - 史上最细双打轮转教学！神秘网红客串 [ready/primary] https://www.bilibili.com/video/BV1U1421973Z/
   - 双打实战轮转 无论训练时有多么默契，实战中都会有配合失误，那实战看的就是两个人的容错够不够 [ready/primary] https://www.douyin.com/video/7614167503938610417
-- **双打防守站位**: `3` videos, `3` ready, `0` needs visual review.
+- **双打防守站位**: `4` videos, `4` ready, `0` needs visual review.
   Keywords: 双打防守, 防守站位, 平行站位, 护边
   Representative videos:
+  - 双打防守规则 提前规划好，能大大提高防守质量 [ready/primary] https://www.douyin.com/video/7702858487433628793
   - 双打防守思路 你总会遇到你挑不起来的进攻 [ready/primary] https://www.douyin.com/video/7621243051541587889
   - 双打防守进阶 外旋是大臂带动小臂的必然动作，用手指发力也可以，但是非常考验力量 [ready/primary] https://www.douyin.com/video/7414339897990843663
-  - 训练的时候没有带麦，只能配音了，单双打都要有护边意识 [ready/primary] https://www.douyin.com/video/7122277769202896163
 - **封网与后杀前封**: `4` videos, `4` ready, `0` needs visual review.
   Keywords: 封网, 后杀前封, 前封后杀, 抢网
   Representative videos:
@@ -350,7 +350,7 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
 
 单打线路、落点、节奏、攻防转换与目的性。
 
-- Matched videos: `35`
+- Matched videos: `36`
 
 - **线路与落点选择**: `7` videos, `7` ready, `0` needs visual review.
   Keywords: 单打线路, 落点选择, 直线还是斜线, 四方球, 调动
@@ -374,7 +374,7 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
   - 单打防守反击 [ready/primary] https://www.douyin.com/video/7602766054809333617
   - 吊球和刹球要相互配合使用，拉扯对手防守的站位，一味的强攻很容易被防反 [ready/primary] https://www.douyin.com/video/7115241358255803683
   - 杀球瞄准 杀球瞄准 卢迦彧的杀球不是那种很重的，所以落点上就尤为重要，比赛中非常容易被防守反击!中间涉及到了张指导的肖像权，已经经过了前辈本人的同意! [ready/primary] https://www.douyin.com/video/7659348110628345210
-- **单打综合待细分**: `20` videos, `20` ready, `0` needs visual review.
+- **单打综合待细分**: `21` videos, `21` ready, `0` needs visual review.
   Keywords: none
   Representative videos:
   - 减少失误 一个球总失误，除了动作不熟练，还有可能是人的节奏和球速不匹配，因为节奏陌生而产生的失误 [ready/primary] https://www.douyin.com/video/7630800123594285305
@@ -385,9 +385,9 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
 
 与动作能力直接相关的球拍、球线和参数选择，不包含商品推广。
 
-- Matched videos: `70`
+- Matched videos: `71`
 
-- **球拍选择与重量**: `66` videos, `66` ready, `0` needs visual review.
+- **球拍选择与重量**: `67` videos, `67` ready, `0` needs visual review.
   Keywords: 选择球拍, 球拍重量, 重量球拍, 拍重, 球拍
   Representative videos:
   - 解读新手为何爱打3u球拍？球拍重量与发力的关系！听劝 新手想快速学会发力 选5u就对了 [ready/primary] https://www.bilibili.com/video/BV1VejRziExt/
@@ -406,7 +406,7 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
 
 训练设计、动作纠错、实战复盘、恢复与体能。
 
-- Matched videos: `117`
+- Matched videos: `118`
 
 - **专项训练方法**: `22` videos, `22` ready, `0` needs visual review.
   Keywords: 多球训练, 训练方法, 练习方法, 分解练习, 专项训练
@@ -430,7 +430,7 @@ Use this index to orient retrieval and answer structure. It is a topic map, not 
   - 如何快速恢复对抗能力 觉得训练的时候实在不行了，就可以直接最后一个项目了 [ready/primary] https://www.douyin.com/video/7432633273060314408
   - 职业运动员上网因为身体能力强，大部分采用跨步，但是依然每局还是能见到垫步的出现 [ready/primary] https://www.douyin.com/video/7099644893269839144
   - 业余跳杀教学！握拍和站位起跳纠错！练跳杀要先练体能啊 [ready/primary] https://www.bilibili.com/video/BV136c5zjEUE/
-- **教学与训练综合待细分**: `71` videos, `71` ready, `0` needs visual review.
+- **教学与训练综合待细分**: `72` videos, `72` ready, `0` needs visual review.
   Keywords: none
   Representative videos:
   - 假动作可以不用，但是不能不会哦，要不拿什么耍帅😂，喜欢的留言直播间带走 [ready/primary] https://www.douyin.com/video/7061422431386324264

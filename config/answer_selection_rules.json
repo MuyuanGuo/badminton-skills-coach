@@ -123,7 +123,7 @@
   "cross_evidence_transfer_axes": ["technique_variant", "stroke_side", "pressure_state", "tactical_phase"],
   "query_actor_clause_separators": ["，", ",", "。", "；", ";", "！", "!", "？", "?"],
   "incoming_source_markers": ["对手", "对方", "对面", "陪练", "发球机"],
-  "incoming_destination_prefixes": ["推到", "推向", "压到", "压向", "杀到", "杀向", "吊到", "打到", "发到", "送到", "落到", "贴着"],
+  "incoming_destination_prefixes": ["推到", "推向", "推去", "压到", "压向", "杀到", "杀向", "吊到", "打到", "发到", "送到", "落到", "贴着"],
   "incoming_destination_window_chars": 16,
   "incoming_player_symptom_markers": ["总在", "总是", "常在", "有时", "球只", "我回", "我挡", "我接"],
   "generic_incoming_response_implications": [
@@ -584,7 +584,7 @@
       "values": {
         "forecourt": ["网前", "前场"],
         "midcourt": ["中场", "中前场", "中腰"],
-        "rearcourt": ["后场", "底线"],
+        "rearcourt": ["后场", "底线", "两个后角"],
         "fullcourt": ["全场", "四方球", "六点步法"]
       },
       "partner_query_value_additions": {

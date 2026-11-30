@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from douyin_pipeline import classify_video, load_classification_rules
+from douyin_pipeline import REVIEW_RESOLUTIONS, classify_video, load_classification_rules
 from reclassify_douyin_catalog import effective_decision, migrate_catalog
 
 
@@ -11,6 +11,16 @@ class ClassificationMigrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rules = load_classification_rules()
+
+    def discovery_resolution(self, resolution="keep"):
+        status, decision = REVIEW_RESOLUTIONS[resolution]
+        return {
+            "video_id": "123456789012345678",
+            "status": status,
+            "decision": decision,
+            "resolved_at": "2026-11-29T19:42:27+00:00",
+            "resolution_note": "离线转写后的内容分类说明",
+        }
 
     def test_classification_records_rule_version_and_hash(self):
         result = classify_video(
@@ -75,9 +85,81 @@ class ClassificationMigrationTests(unittest.TestCase):
             automatic,
             True,
             review={"review_status": "not_teaching"},
+            discovery_review=self.discovery_resolution(),
         )
         self.assertEqual(decision, "排除：非教学")
         self.assertEqual(action, "preserve_reviewed_exclusion")
+
+    def test_resolved_discovery_remains_kept_before_first_knowledge_build(self):
+        resolved = self.discovery_resolution()
+        video = {
+            "video_id": resolved["video_id"],
+            "title": "简配版马来步 #羽毛球教学",
+        }
+        previous_filtered = {"videos": [
+            {**video, "decision": resolved["decision"]},
+        ]}
+        queue = {"items": [{
+            "video_id": resolved["video_id"],
+            "status": "transcribed",
+            "retrieval_cohort": "automatic_expansion",
+        }]}
+        discovery = {"items": [resolved]}
+        first = migrate_catalog(
+            {"videos": [video]}, previous_filtered, queue, {}, {}, self.rules,
+            discovery=discovery,
+        )
+        ledger, filtered, updated_queue, report = first
+        item = ledger["videos"][0]
+        self.assertEqual(item["automatic_decision"], "待复核：仅通用教学标签")
+        self.assertEqual(item["decision"], "保留：教学")
+        self.assertEqual(item["decision_reason"], resolved["resolution_note"])
+        self.assertEqual(item["migration_action"], "manual_review_keep")
+        self.assertEqual(filtered["videos"], [item])
+        queued = updated_queue["items"][0]
+        self.assertEqual(queued["status"], "transcribed")
+        self.assertEqual(queued["retrieval_cohort"], "automatic_expansion")
+        self.assertEqual(queued["classification_decision"], "保留：教学")
+        self.assertEqual(migrate_catalog(
+            {"videos": [video]}, filtered, updated_queue, {}, {}, self.rules,
+            previous_ledger=ledger, previous_report=report, discovery=discovery,
+        ), first)
+
+    def test_resolved_discovery_exclusions_survive_current_teaching_rule(self):
+        automatic = {"decision": "保留：教学", "decision_reason": "规则识别教学"}
+        for resolution in ("exclude-ad", "exclude-non-teaching"):
+            with self.subTest(resolution=resolution):
+                resolved = self.discovery_resolution(resolution)
+                self.assertEqual(effective_decision(
+                    automatic, False, discovery_review=resolved,
+                ), (
+                    resolved["decision"], resolved["resolution_note"],
+                    f"manual_review_{resolution.replace('-', '_')}",
+                ))
+
+    def test_resolved_keep_cannot_override_ad_or_configured_exclusion(self):
+        for decision, manual in (
+            ("排除：广告/器材推广", False), ("排除：非教学", True),
+        ):
+            with self.subTest(decision=decision):
+                automatic = {"decision": decision, "decision_reason": "现行排除决定"}
+                self.assertEqual(effective_decision(
+                    automatic, True, discovery_review=self.discovery_resolution(),
+                    manual_exclusion=manual,
+                ), (decision, "现行排除决定", "accept_current_rules"))
+
+    def test_unresolved_discovery_metadata_is_not_an_explicit_decision(self):
+        automatic = {
+            "decision": "待复核：仅通用教学标签", "decision_reason": "自动分类待审核",
+        }
+        resolved = self.discovery_resolution()
+        for discovery in (
+            {**resolved, "resolved_at": None},
+            {**resolved, "status": "review_pending"},
+        ):
+            self.assertEqual(effective_decision(
+                automatic, False, discovery_review=discovery,
+            ), (automatic["decision"], automatic["decision_reason"], "accept_current_rules"))
 
     def test_reclassification_is_idempotent_when_facts_do_not_change(self):
         index = {

@@ -6,6 +6,8 @@ from collections import Counter
 from pathlib import Path
 
 from douyin_pipeline import (
+    DISCOVERY_STATE_PATH,
+    REVIEW_RESOLUTIONS,
     classify_video,
     commit_json_transaction,
     compute_status_counts,
@@ -42,7 +44,10 @@ def has_transcript_teaching_evidence(record):
     }
 
 
-def effective_decision(automatic, was_kept, knowledge_record=None, review=None):
+def effective_decision(
+    automatic, was_kept, knowledge_record=None, review=None, *,
+    discovery_review=None, manual_exclusion=False,
+):
     decision = automatic["decision"]
     reason = automatic["decision_reason"]
     action = "accept_current_rules"
@@ -56,6 +61,22 @@ def effective_decision(automatic, was_kept, knowledge_record=None, review=None):
         return "排除：非教学", "既有用户复核确认教学价值不足", "preserve_reviewed_exclusion"
     if review_status == "needs_correction":
         return "待复核：历史分类漂移", "既有复核要求修正", "preserve_review_queue"
+
+    if manual_exclusion:
+        return decision, reason, action
+    if discovery_review and discovery_review.get("resolved_at"):
+        for resolution, (status, resolved_decision) in REVIEW_RESOLUTIONS.items():
+            if (discovery_review.get("status"), discovery_review.get("decision")) != (
+                status, resolved_decision
+            ):
+                continue
+            if resolution == "keep" and decision == "排除：广告/器材推广":
+                return decision, reason, action
+            return (
+                resolved_decision,
+                discovery_review.get("resolution_note") or "人工复核决定",
+                f"manual_review_{resolution.replace('-', '_')}",
+            )
 
     evidence_backed = has_transcript_teaching_evidence(knowledge_record)
     if not was_kept:
@@ -106,6 +127,8 @@ def migrate_catalog(
     rules,
     previous_ledger=None,
     previous_report=None,
+    *,
+    discovery=None,
 ):
     migrated_at = now_iso()
     previous_kept = {
@@ -123,6 +146,9 @@ def migrate_catalog(
         str(item["video_id"]): item
         for item in (previous_ledger or {}).get("videos", [])
     }
+    discovery_by_id = {
+        str(item["video_id"]): item for item in (discovery or {}).get("items", [])
+    }
     ledger_items = []
     drift = []
     for video in index["videos"]:
@@ -138,6 +164,8 @@ def migrate_catalog(
             video_id in previous_kept,
             knowledge_by_id.get(video_id),
             reviews_by_id.get(video_id),
+            discovery_review=discovery_by_id.get(video_id),
+            manual_exclusion=video["video_id"] in rules.get("manual_exclusions", {}),
         )
         item = {
             **automatic,
@@ -265,6 +293,7 @@ def main():
         rules,
         load_json(LEDGER_PATH) if LEDGER_PATH.exists() else None,
         load_json(REPORT_PATH) if REPORT_PATH.exists() else None,
+        discovery=load_json(DISCOVERY_STATE_PATH) if DISCOVERY_STATE_PATH.exists() else None,
     )
     ledger, filtered, queue, report = payloads
     report_path = args.report if args.report.is_absolute() else ROOT / args.report

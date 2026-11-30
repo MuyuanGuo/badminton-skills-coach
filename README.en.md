@@ -32,7 +32,7 @@ This branch collects unreleased data, runtime, and engineering changes on top of
 
 - One answer-ready corpus now combines processed Douyin and Bilibili teaching material across strokes, full-court movement, singles and doubles tactics, net skills, serve/receive, equipment, and practice.
 - Titles and keywords recall candidates but cannot prove a technical claim. Source, transcript, evidence-quality, and duplicate gates decide whether a video may answer.
-- 784 primary sources lead. 175 bounded supplemental sources may fill a concept, condition, drill, or equipment gap only through matched timestamp windows.
+- 800 primary sources lead. 176 bounded supplemental sources may fill a concept, condition, drill, or equipment gap only through matched timestamp windows.
 - “One to three videos” is a per-claim evidence cap, not a three-video answer cap. Materially different subquestions or scenario branches may expose more sources; simple answers are never padded with duplicates.
 - Local feedback stays on the user's machine by default and affects personalization only after confirmation. Public feedback requires separate sanitization, consent, source verification, and regression tests.
 - The model reads a compact answer packet while the complete context remains authoritative for final audit; canonical JSON SHA-256 binds the two.
@@ -53,11 +53,11 @@ This branch collects unreleased data, runtime, and engineering changes on top of
 
 | Metric | Current baseline |
 | --- | ---: |
-| Processed public videos | 1248 |
-| Bilibili full source catalog | 767: 599 answer-ready, 168 policy-excluded or quality-isolated, 0 pending |
-| Ready teaching videos | 959 |
-| Primary / bounded supplemental evidence | 784 / 175 |
-| Transcript-backed evidence | 766 |
+| Processed public videos | 1267 |
+| Bilibili full source catalog | 771: 603 answer-ready, 168 policy-excluded or quality-isolated, 0 pending |
+| Ready teaching videos | 976 |
+| Primary / bounded supplemental evidence | 800 / 176 |
+| Transcript-backed evidence | 783 |
 | Bounded timestamp-window evidence | 174 |
 | Reviewed visual-summary fallbacks | 19 |
 | Maintainer-reviewed answer cases | 57/57 |
@@ -67,7 +67,7 @@ This branch collects unreleased data, runtime, and engineering changes on top of
 | Current-runtime reproducible release answers | 20/20 |
 | Promoted public feedback signals | 0 |
 
-All 7,754 transcript evidence items have timestamps. These figures describe the controlled corpus and evaluation set; they do not claim that every possible natural-language question has already been tested.
+All 7,923 transcript evidence items have timestamps. These figures describe the controlled corpus and evaluation set; they do not claim that every possible natural-language question has already been tested.
 
 ## Install
 

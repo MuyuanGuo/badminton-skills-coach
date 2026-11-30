@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import hashlib
 import json
 import copy
 import os
@@ -7,6 +8,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+from build_topic_index import load_taxonomy, video_score, video_text_fields
 from evidence_admission import infer_evidence_roles
 from project_artifacts import atomic_write_text
 
@@ -267,7 +269,7 @@ def filter_segments_by_time_ranges(segments, ranges):
 
 def topic_terms(item, rules):
     metadata = " ".join(
-        [clean_title(item.get("title", "")), item.get("category", ""), item.get("tags", "")]
+        [clean_title(item.get("title", "")), item.get("category") or "", item.get("tags") or ""]
     )
     matched = []
     for group in rules["evidence"]["topic_term_groups"]:
@@ -564,6 +566,38 @@ def portable_transcript_reference(transcript_path, transcript_root):
     return str(Path("data/transcripts/douyin") / relative)
 
 
+def category_for_uncategorized_video(record):
+    """Give ready evidence a valid topic-index route without changing admission."""
+    taxonomy = load_taxonomy()
+    source_categories = taxonomy["fallback_by_source_category"]
+    explicit_category = (record.get("teaching_note") or {}).get("category")
+    if explicit_category in source_categories:
+        return explicit_category
+
+    # Reuse the topic index's title, context and exclusion rules. A passing
+    # transcript-only match is insufficient to infer a primary category.
+    text_fields = video_text_fields(record)
+    foreground_topics = set()
+    for category in taxonomy["categories"]:
+        for rule in category["subtopics"]:
+            score, hits = video_score(
+                text_fields, rule, taxonomy["field_weights"], taxonomy["default_minimum_score"]
+            )
+            if score and hits["title"]:
+                foreground_topics.add(category["name"])
+    matching_categories = {
+        category for category, fallback in source_categories.items()
+        if fallback.split("/", 1)[0] in foreground_topics
+    }
+    if len(matching_categories) == 1:
+        return matching_categories.pop()
+
+    classified_tags = source_categories.keys() & set(record["tags"])
+    if len(classified_tags) == 1:
+        return classified_tags.pop()
+    return "训练与纠错"  # Existing 教学与训练综合待细分 route.
+
+
 def build_record(
     item,
     transcript_path,
@@ -607,7 +641,7 @@ def build_record(
         "clip_end_seconds": None,
         "title": clean_title(item["title"]),
         "url": item["url"],
-        "category": item["category"],
+        "category": item.get("category") or "",
         "tags": item["tags"].split("；") if item["tags"] else [],
         "duration_seconds": round(transcript.get("duration") or 0, 1),
         "processing_status": initial_status,
@@ -659,6 +693,12 @@ def build_record(
         record.get("retrieval_title") or record.get("title"),
         record.get("teaching_note"),
     )
+    if (
+        record["processing_status"] == "ready"
+        and not classification_decision.startswith("排除")
+        and not record["category"].strip()
+    ):
+        record["category"] = category_for_uncategorized_video(record)
     record["metadata_title_trust"] = (
         "reviewed"
         if record.get("review_status") == "approved" or is_curated
@@ -695,6 +735,7 @@ def build_knowledge(
     rules,
     *,
     transcript_root=TRANSCRIPT_ROOT,
+    reviewed_transcripts=None,
 ):
     curated = {item["video_id"]: item for item in curated_data["videos"]}
     review_annotations = {
@@ -711,7 +752,12 @@ def build_knowledge(
         if not transcript_path:
             missing_transcripts.append(item["video_id"])
             continue
-        transcript = json.loads(transcript_path.read_text(encoding="utf-8"))
+        contents = transcript_path.read_bytes()
+        if reviewed_transcripts is not None and item.get("classification_decision") == "保留：教学":
+            expected_hash = reviewed_transcripts.get(item["video_id"])
+            if hashlib.sha256(contents).hexdigest() != expected_hash:
+                raise ValueError(f"Douyin transcript differs from the reviewed bytes for {item['video_id']}")
+        transcript = json.loads(contents.decode("utf-8"))
         records.append(
             build_record(
                 item,
@@ -837,23 +883,13 @@ def merge_bilibili_knowledge(douyin, bilibili):
     return merged
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--transcript-cache-dir",
-        type=Path,
-        default=(
-            Path(os.environ[DOUYIN_TRANSCRIPT_CACHE_ENV]).expanduser()
-            if os.environ.get(DOUYIN_TRANSCRIPT_CACHE_ENV)
-            else TRANSCRIPT_ROOT
-        ),
-        help=(
-            "Readable Douyin transcript root "
-            f"(default: {DOUYIN_TRANSCRIPT_CACHE_ENV} or repository data)"
-        ),
-    )
-    args = parser.parse_args()
-    transcript_root = args.transcript_cache_dir.resolve()
+def default_transcript_root():
+    configured = os.environ.get(DOUYIN_TRANSCRIPT_CACHE_ENV)
+    return Path(configured).expanduser() if configured else TRANSCRIPT_ROOT
+
+
+def build_project_knowledge(transcript_root, *, reviewed_transcripts=None):
+    transcript_root = transcript_root.resolve()
     queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
     curated_data = json.loads(CURATED_PATH.read_text(encoding="utf-8"))
     review_annotations_data = (
@@ -865,20 +901,24 @@ def main():
     transcripts = {
         path.stem: path for path in transcript_root.rglob("*.json")
     }
-    output = build_knowledge(
+    return build_knowledge(
         queue,
         curated_data,
         review_annotations_data,
         transcripts,
         rules,
         transcript_root=transcript_root,
+        reviewed_transcripts=reviewed_transcripts,
     )
+
+
+def write_project_knowledge(douyin):
     bilibili = (
         json.loads(BILIBILI_KNOWLEDGE_PATH.read_text(encoding="utf-8"))
         if BILIBILI_KNOWLEDGE_PATH.exists()
         else None
     )
-    output = merge_bilibili_knowledge(output, bilibili)
+    output = merge_bilibili_knowledge(douyin, bilibili)
     existing = (
         json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
         if OUTPUT_PATH.exists()
@@ -902,6 +942,21 @@ def main():
             ensure_ascii=False,
         )
     )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--transcript-cache-dir",
+        type=Path,
+        default=default_transcript_root(),
+        help=(
+            "Readable Douyin transcript root "
+            f"(default: {DOUYIN_TRANSCRIPT_CACHE_ENV} or repository data)"
+        ),
+    )
+    args = parser.parse_args()
+    write_project_knowledge(build_project_knowledge(args.transcript_cache_dir))
 
 
 if __name__ == "__main__":

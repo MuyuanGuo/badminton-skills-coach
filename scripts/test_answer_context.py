@@ -25,6 +25,26 @@ class AnswerContextTests(unittest.TestCase):
         cls.context_module = cls.module.load_context_module()
         cls.selection_rules = cls.context_module.load_selection_rules()
 
+    def test_quoted_source_title_does_not_supply_an_implicit_tactical_phase(self):
+        title = "双打被推底线怎么接？后场两点被动抽球教学！"
+        question = "搭档发高后对手平推两个底线，双打后场到底该站前还是站后接？"
+        scenarios = (
+            (f"《{title}》里，{question}", True),
+            (f"《其他视频》里，{question}", False),
+            (f"《{title}》里，{question.replace('后场', '后场防守')}", False),
+            (f"《{title}》里，{question.replace('后场', '后场进攻')}", False),
+            (f"《{title}》", False),
+            (question, False),
+        )
+        for query, expected in scenarios:
+            with self.subTest(query=query):
+                self.assertEqual(
+                    self.context_module.quoted_title_adds_tactical_phase(
+                        self.search_module, query, title, self.selection_rules
+                    ),
+                    expected,
+                )
+
     def test_retrieval_query_budget_preserves_required_units_and_hard_limit(self):
         original = "原始问题"
         units = [f"必要问题{i}" for i in range(30)]

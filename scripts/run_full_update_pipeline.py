@@ -8,6 +8,12 @@ import sys
 import tempfile
 from pathlib import Path
 
+from build_bilibili_incremental import write_incremental_knowledge
+from build_douyin_knowledge import (
+    build_project_knowledge as build_douyin_project_knowledge,
+    default_transcript_root as default_douyin_transcript_root,
+    write_project_knowledge as write_douyin_project_knowledge,
+)
 from build_update_impact_report import (
     DEFAULT_OUTPUT as IMPACT_REPORT_PATH,
     snapshot as impact_snapshot,
@@ -17,6 +23,7 @@ from bilibili_pipeline import (
     PIPELINE_LOCK_OWNER_ENV,
     acquire_bilibili_pipeline_lock,
 )
+from check_release_metadata import PROJECT_BUILD_MANIFEST, require_formal_release_build
 from project_artifacts import (
     SKILL_REFERENCE_PATHS,
     artifact_rollback_guard,
@@ -70,11 +77,8 @@ def run(command, *, env=None):
     return subprocess.run(normalized, cwd=ROOT, check=True, env=env)
 
 
-def build_commands(*, rebuild_bilibili=True):
+def build_commands(*, rebuild_bilibili=True, incremental_bilibili=False):
     commands = [
-        [sys.executable, "scripts/refresh_bilibili_recovery_records.py"],
-        [sys.executable, "scripts/migrate_bilibili_evidence_admission.py"],
-        [sys.executable, "scripts/build_douyin_knowledge.py"],
         [sys.executable, "scripts/build_topic_index.py"],
         [sys.executable, "scripts/build_retrieval_index.py"],
         [sys.executable, "scripts/build_runtime_store.py"],
@@ -84,11 +88,14 @@ def build_commands(*, rebuild_bilibili=True):
         [sys.executable, "scripts/build_answer_quality_review_queue.py"],
         [sys.executable, "scripts/build_reviewed_evidence_signals.py"],
     ]
-    if rebuild_bilibili:
-        commands.insert(
-            0,
-            [sys.executable, "scripts/build_bilibili_knowledge.py"],
-        )
+    if not incremental_bilibili:
+        commands[:0] = [
+            [sys.executable, "scripts/refresh_bilibili_recovery_records.py"],
+            [sys.executable, "scripts/migrate_bilibili_evidence_admission.py"],
+            [sys.executable, "scripts/build_douyin_knowledge.py"],
+        ]
+        if rebuild_bilibili:
+            commands.insert(0, [sys.executable, "scripts/build_bilibili_knowledge.py"])
     return commands
 
 
@@ -142,15 +149,44 @@ def release_metadata_commands():
     ]
 
 
-def rebuild_and_validate(*, rebuild_bilibili=True):
-    if not rebuild_bilibili:
+def verify_incremental_review(path):
+    from transcript_text_review import require_review_release
+
+    return require_review_release(ROOT, path)
+
+
+def build_reviewed_incremental_knowledge(review):
+    reviewed = review["reviewed_native_transcript_sha256"]
+    douyin = build_douyin_project_knowledge(
+        default_douyin_transcript_root(), reviewed_transcripts=reviewed["douyin"]
+    )
+    write_incremental_knowledge(
+        ROOT,
+        douyin=douyin,
+        review_fingerprint=review["review_fingerprint"],
+        reviewed_transcripts=reviewed["bilibili"],
+    )
+    write_douyin_project_knowledge(douyin)
+
+
+def rebuild_and_validate(*, rebuild_bilibili=True, bilibili_incremental_review=None):
+    incremental = bilibili_incremental_review is not None
+    if not rebuild_bilibili and not incremental:
         # A Douyin-only update may reuse the committed Bilibili knowledge
         # artifact, but only after its policy partition and release coverage
         # have been checked. Full rebuilds retain the stricter raw-source gate.
         validate_bilibili_release_completeness()
+        current_manifest = json.loads((ROOT / "data/knowledge/build_manifest.json").read_bytes())
+        if "bilibili_build" in current_manifest:
+            raise ValueError("An audited incremental build must be updated with a new sealed review manifest")
     before = impact_snapshot()
     with artifact_rollback_guard(UPDATE_ARTIFACT_PATHS):
-        for command in build_commands(rebuild_bilibili=rebuild_bilibili):
+        if incremental:
+            review = verify_incremental_review(bilibili_incremental_review)
+            build_reviewed_incremental_knowledge(review)
+        for command in build_commands(
+            rebuild_bilibili=rebuild_bilibili, incremental_bilibili=incremental
+        ):
             run(command)
         changed_references = sync_skill_references()
         print(
@@ -183,7 +219,7 @@ def rebuild_and_validate(*, rebuild_bilibili=True):
             env=test_environment,
         )
         raw_transcript_sources = (
-            None if rebuild_bilibili else ("douyin_video",)
+            None if rebuild_bilibili and not incremental else ("douyin_video",)
         )
         for command in validation_commands(
             raw_transcript_sources=raw_transcript_sources
@@ -246,6 +282,11 @@ def rebuild_and_validate(*, rebuild_bilibili=True):
                     "--write",
                 ]
             )
+        if incremental:
+            validate_bilibili_release_completeness()
+            verified = verify_incremental_review(bilibili_incremental_review)
+            if verified["review_fingerprint"] != review["review_fingerprint"]:
+                raise ValueError("Transcript review changed during the incremental build")
         impact = write_impact_report(before, impact_snapshot())
         print(json.dumps({"update_impact": impact}, ensure_ascii=False))
     return changed_references
@@ -321,20 +362,19 @@ def validate_bilibili_release_completeness(root=None):
 def write_validation_receipt(path):
     validate_bilibili_release_completeness()
     manifest = json.loads(
-        (ROOT / "data/knowledge/build_manifest.json").read_text(
-            encoding="utf-8"
-        )
+        (ROOT / PROJECT_BUILD_MANIFEST).read_text(encoding="utf-8")
     )
+    require_formal_release_build(manifest)
     build_id = str(manifest.get("build_id") or "")
     if not re.fullmatch(r"[0-9a-f]{64}", build_id):
         raise ValueError("Validated build manifest has no valid build_id")
+    receipt = {"schema_version": 1, "build_id": build_id}
+    if "bilibili_build" in manifest:
+        receipt["bilibili_build"] = manifest["bilibili_build"]
     atomic_write_text(
         Path(path),
         json.dumps(
-            {
-                "schema_version": 1,
-                "build_id": build_id,
-            },
+            receipt,
             ensure_ascii=False,
             sort_keys=True,
         )
@@ -374,7 +414,17 @@ def _main():
     parser.add_argument(
         "--validation-receipt",
         type=Path,
-        help="Write the validated build ID after the complete rebuild succeeds",
+        help="Write the build ID after the selected build passes validation",
+    )
+    parser.add_argument(
+        "--bilibili-incremental",
+        action="store_true",
+        help="Reuse the pinned Bilibili baseline and validate reviewed native additions",
+    )
+    parser.add_argument(
+        "--review-manifest",
+        type=Path,
+        help="Sealed whole-corpus transcript-review manifest for --bilibili-incremental",
     )
     args = parser.parse_args()
     if args.push and not args.commit:
@@ -383,6 +433,10 @@ def _main():
         parser.error("--video-id requires --auto-download")
     if args.batch and args.validation_receipt:
         parser.error("--validation-receipt requires a complete rebuild")
+    if args.bilibili_incremental != (args.review_manifest is not None):
+        parser.error("--bilibili-incremental and --review-manifest are required together")
+    if args.batch and args.bilibili_incremental:
+        parser.error("--bilibili-incremental cannot be combined with --batch")
     if args.snapshot:
         command = [
             sys.executable,
@@ -410,7 +464,7 @@ def _main():
             command.append("--push")
         run(command)
     else:
-        rebuild_and_validate()
+        rebuild_and_validate(bilibili_incremental_review=args.review_manifest)
         if args.validation_receipt:
             write_validation_receipt(args.validation_receipt)
 

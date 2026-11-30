@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import sys
+from itertools import chain, groupby
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -12,8 +13,10 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from diagnostic_contract import reviewed_right_hand_face_side_match
 from token_budget import estimate_json_tokens as estimate_packet_tokens
 from feedback import build_feedback_hint
+from transcript_evidence_review import window_cautions
 
 
 ANSWER_PACKET_SCHEMA_VERSION = 8
@@ -143,6 +146,7 @@ def video_display_guidance(video, claim_evidence_map):
             candidate_windows.append(window)
     candidate_windows.sort(
         key=lambda item: (
+            -int(bool(item.get("reviewed_primary"))),
             -technical_focus_score(item),
             -int(bool(item.get("exact_query_match"))),
             -float(item.get("query_ngram_coverage") or 0),
@@ -230,6 +234,18 @@ def enforce_answer_packet_budget(packet):
         "claim_evidence_fallback",
         "hybrid_reviewed_atoms_and_claim_evidence",
     }:
+        required_windows = {
+            window_id
+            for item in chain(
+                packet["answer_plan"].get("selected_evidence_atoms", []),
+                (
+                    item
+                    for claim in packet.get("claim_evidence_map", [])
+                    for item in claim.get("evidence", [])
+                ),
+            )
+            for window_id in item.get("window_ids", [])
+        }
         while (
             encoded_packet_size(packet) > ANSWER_PACKET_TARGET_BYTES
             or estimate_packet_tokens(packet) > ANSWER_PACKET_TARGET_TOKENS
@@ -242,7 +258,16 @@ def enforce_answer_packet_budget(packet):
                 window_ids = video.get("window_ids", [])
                 if len(window_ids) <= 1:
                     continue
-                window_id = window_ids[-1]
+                window_id = next(
+                    (
+                        item
+                        for item in reversed(window_ids)
+                        if item not in required_windows
+                    ),
+                    None,
+                )
+                if window_id is None:
+                    continue
                 removable.append(
                     (
                         encoded_packet_size(windows.get(window_id, {})),
@@ -253,7 +278,7 @@ def enforce_answer_packet_budget(packet):
             if not removable:
                 break
             _, video_index, window_id = max(removable)
-            packet["selected_videos"][video_index]["window_ids"].pop()
+            packet["selected_videos"][video_index]["window_ids"].remove(window_id)
             packet.get("evidence_windows", {}).pop(window_id, None)
     size = encoded_packet_size(packet)
     tokens = estimate_packet_tokens(packet)
@@ -359,10 +384,13 @@ def atom_claim_matches(atom, claim, inferred_target_claim=None):
     )
     return normalized_claim_text(claim.get("text")) in normalized_accepted or (
         claim.get("kind") == "question_unit"
-        and any(
-            normalized_claim_text(candidate) in normalized_accepted
-            for candidate in inferred_candidates
-            if candidate
+        and (
+            reviewed_right_hand_face_side_match(atom, claim.get("text"))
+            or any(
+                normalized_claim_text(candidate) in normalized_accepted
+                for candidate in inferred_candidates
+                if candidate
+            )
         )
     )
 
@@ -374,12 +402,51 @@ def atom_window_is_reviewed(atom, selected_video):
             *selected_video.get("teaching_note", {}).get("evidence", []),
             *selected_video.get("transcript_evidence", []),
             *selected_video.get("bounded_note_evidence", []),
+            *selected_video.get("verified_transcript_windows", []),
         ]
     }
     return all(
         (window.get("timestamp"), window.get("text")) in available
         for window in atom.get("evidence_windows", [])
     )
+
+
+def question_evidence_strength(item):
+    support = item.get("window_support", {})
+    return (
+        support.get("reviewed_evidence_source", False),
+        support.get("rank", 0),
+        item.get("directness"),
+    )
+
+
+def compound_question_evidence_order(claim, evidence, selected_by_id):
+    """Prefer a supported focused window within an otherwise equal rank."""
+
+    def uses_focused_window(item):
+        if (
+            item.get("scope") != "exact_query_unit_scope_only"
+            or item.get("directness") not in {"direct", "scoped"}
+        ):
+            return False
+        source = selected_by_id.get(item["evidence_id"], {})
+        focused = source.get("transcript_evidence_by_query_unit", {}).get(
+            claim.get("text")
+        )
+        return bool(
+            focused
+            and any(
+                (window["timestamp"], window["text"])
+                == (focused["timestamp"], focused["text"])
+                for window in item.get("claim_windows", [])
+            )
+        )
+
+    return [
+        item
+        for _, group in groupby(evidence, question_evidence_strength)
+        for item in sorted(group, key=uses_focused_window, reverse=True)
+    ]
 
 
 def build_closed_answer_plan(context, atoms):
@@ -420,6 +487,8 @@ def build_closed_answer_plan(context, atoms):
             ):
                 continue
             if not atom_window_is_reviewed(atom, selected_by_id[evidence_id]):
+                if any("source_seconds" in window for window in atom["evidence_windows"]):
+                    continue
                 raise ValueError(
                     f"reviewed evidence atom {atom['atom_id']} has a stale evidence window"
                 )
@@ -520,9 +589,15 @@ def build_closed_answer_plan(context, atoms):
     for directive in directives:
         if directive["mode"] != "compose_from_claim_scoped_source":
             continue
+        claim = claims_by_id[directive["claim_id"]]
+        evidence = claim.get("evidence", [])
+        if claim.get("kind") == "question_unit":
+            evidence = compound_question_evidence_order(
+                claim, evidence, selected_by_id
+            )
         directive["evidence_labels"] = [
             item.get("label") or item.get("video_label")
-            for item in claims_by_id[directive["claim_id"]].get("evidence", [])
+            for item in evidence
             if item.get("label") or item.get("video_label")
         ][:source_limit]
     return {
@@ -706,12 +781,11 @@ def compact_video(
             if key not in seen:
                 windows.append(dict(window))
                 seen.add(key)
-    if not include_fallback_windows:
-        for window in claim_windows:
-            key = (window["timestamp"], window["text"])
-            if key not in seen:
-                windows.append(dict(window))
-                seen.add(key)
+    for window in claim_windows:
+        key = (window["timestamp"], window["text"])
+        if key not in seen:
+            windows.append(dict(window))
+            seen.add(key)
     if include_fallback_windows:
         transcript_windows = [
             *video.get("transcript_evidence", []),
@@ -752,15 +826,6 @@ def compact_video(
             )
         )
         for source_window in note_windows[:2]:
-            if len(windows) >= FALLBACK_WINDOW_LIMIT:
-                break
-            timestamp = source_window.get("timestamp")
-            text = source_window.get("text")
-            key = (timestamp, text)
-            if timestamp and text and key not in seen:
-                windows.append({"timestamp": timestamp, "text": text})
-                seen.add(key)
-        for source_window in claim_windows:
             if len(windows) >= FALLBACK_WINDOW_LIMIT:
                 break
             timestamp = source_window.get("timestamp")
@@ -844,6 +909,9 @@ def compact_video(
     if matched_cluster_ids:
         compact["content_cluster_ids"] = matched_cluster_ids
     for window in windows:
+        cautions = window_cautions(window, video.get("transcript_evidence_cautions", ()))
+        if cautions:
+            window["transcript_cautions"] = cautions
         window["window_id"] = "W" + hashlib.sha256(
             (
                 f"{video['evidence_id']}\0"
@@ -873,6 +941,8 @@ def normalized_evidence_windows(videos):
                 "timestamp": window["timestamp"],
                 "text": window["text"],
             }
+            if window.get("transcript_cautions"):
+                windows[window_id]["transcript_cautions"] = window["transcript_cautions"]
             window_ids.append(window_id)
         normalized["window_ids"] = window_ids
         normalized_videos.append(normalized)

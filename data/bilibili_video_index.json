@@ -2,7 +2,7 @@
   "version": 1,
   "platform": "bilibili",
   "profile_id": "1423436652",
-  "updated_at": "2026-07-28T05:38:24.783529+00:00",
+  "updated_at": "2026-11-29T18:32:17.450000+00:00",
   "videos": [
     {
       "video_id": "bilibili:BV111421t7s3",
@@ -104,7 +104,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV11NwMebEQk",
@@ -1799,7 +1799,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV16hQ4BqENy",
@@ -1826,7 +1826,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV16u4m1N7VP",
@@ -3038,6 +3038,37 @@
       "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
     },
     {
+      "video_id": "bilibili:BV1ADeA6vEMY",
+      "bvid": "BV1ADeA6vEMY",
+      "url": "https://www.bilibili.com/video/BV1ADeA6vEMY/",
+      "title": "反手过渡球教学！小吉祥物冰吸乐乐上线了！羽毛球反手直线斜线丝滑过渡！",
+      "card_text": "反手过渡球教学！小吉祥物冰吸乐乐上线了！羽毛球反手直线斜线丝滑过渡！",
+      "tags": [],
+      "source_platform": "bilibili",
+      "uploader_profile_id": "1423436652",
+      "published_at_text": "9月17日",
+      "duration_text": "541 seconds",
+      "profile_page": null,
+      "collection_memberships": [
+        {
+          "name": "合集·反手发力",
+          "url": "https://space.bilibili.com/1423436652/lists/1815203?type=season"
+        }
+      ],
+      "discovery_evidence": {
+        "owner_id": 1423436652,
+        "collection_id": 1815203,
+        "cid": 41949005815,
+        "episode_id": 222667131,
+        "verified_by": "https://api.bilibili.com/x/web-interface/view?bvid=BV1ADeA6vEMY",
+        "response_sha256": "eb397a2dfddf11fab3e7be4417a2f81bf6631f1052834678265e6ff074fd3118",
+        "pubdate": "2026-09-17T04:05:00+00:00",
+        "duration_seconds": 541
+      },
+      "first_seen_at": "2026-11-29T18:32:17.450000+00:00",
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
+    },
+    {
       "video_id": "bilibili:BV1AG411X7FR",
       "bvid": "BV1AG411X7FR",
       "url": "https://www.bilibili.com/video/BV1AG411X7FR/",
@@ -3197,7 +3228,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1AoHhzwEu7",
@@ -6578,7 +6609,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1KqkeB5E5p",
@@ -6794,7 +6825,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1Li421R74W",
@@ -6848,7 +6879,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1LnzzY3EdV",
@@ -6956,7 +6987,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1MH1PY5Eqq",
@@ -7064,7 +7095,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1MZ421T7Lr",
@@ -8444,7 +8475,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1RfBrBqEUU",
@@ -10322,7 +10353,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1X19QYrEJe",
@@ -10376,7 +10407,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1X9qbBbETX",
@@ -10917,6 +10948,37 @@
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
       "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+    },
+    {
+      "video_id": "bilibili:BV1YDaW6MEbF",
+      "bvid": "BV1YDaW6MEbF",
+      "url": "https://www.bilibili.com/video/BV1YDaW6MEbF/",
+      "title": "双打被推底线怎么接？后场两点被动抽球教学！被动哦！业余超实用的回球技术",
+      "card_text": "双打被推底线怎么接？后场两点被动抽球教学！被动哦！业余超实用的回球技术",
+      "tags": [],
+      "source_platform": "bilibili",
+      "uploader_profile_id": "1423436652",
+      "published_at_text": "10月1日",
+      "duration_text": "1149 seconds",
+      "profile_page": null,
+      "collection_memberships": [
+        {
+          "name": "合集·双打战术套路和防守",
+          "url": "https://space.bilibili.com/1423436652/lists/1815219?type=season"
+        }
+      ],
+      "discovery_evidence": {
+        "owner_id": 1423436652,
+        "collection_id": 1815219,
+        "cid": 42313057856,
+        "episode_id": 224991032,
+        "verified_by": "https://api.bilibili.com/x/web-interface/view?bvid=BV1YDaW6MEbF",
+        "response_sha256": "2d06d94f3a0e1c56db430b30520b4b37716d795fb476fdc3655041da5c6b5b20",
+        "pubdate": "2026-10-01T11:44:00+00:00",
+        "duration_seconds": 1149
+      },
+      "first_seen_at": "2026-11-29T18:32:17.450000+00:00",
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1YR5EzbEv9",
@@ -13139,7 +13201,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1dh4y1S7W4",
@@ -13862,7 +13924,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1gSLEzdEFN",
@@ -15953,6 +16015,37 @@
       "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
     },
     {
+      "video_id": "bilibili:BV1nTpb66Eou",
+      "bvid": "BV1nTpb66Eou",
+      "url": "https://www.bilibili.com/video/BV1nTpb66Eou/",
+      "title": "业余反手学不好的原因！都是大实话 90%业余中招！",
+      "card_text": "业余反手学不好的原因！都是大实话 90%业余中招！",
+      "tags": [],
+      "source_platform": "bilibili",
+      "uploader_profile_id": "1423436652",
+      "published_at_text": "10月10日",
+      "duration_text": "236 seconds",
+      "profile_page": null,
+      "collection_memberships": [
+        {
+          "name": "合集·双打战术套路和防守",
+          "url": "https://space.bilibili.com/1423436652/lists/1815219?type=season"
+        }
+      ],
+      "discovery_evidence": {
+        "owner_id": 1423436652,
+        "collection_id": 1815219,
+        "cid": 42598599880,
+        "episode_id": 226790238,
+        "verified_by": "https://api.bilibili.com/x/web-interface/view?bvid=BV1nTpb66Eou",
+        "response_sha256": "66cc0736f7a7372caa4e12a801c30db1dae45e7bcecacabee82e16439c001006",
+        "pubdate": "2026-10-10T04:05:00+00:00",
+        "duration_seconds": 236
+      },
+      "first_seen_at": "2026-11-29T18:32:17.450000+00:00",
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
+    },
+    {
       "video_id": "bilibili:BV1nUp9zfEZk",
       "bvid": "BV1nUp9zfEZk",
       "url": "https://www.bilibili.com/video/BV1nUp9zfEZk/",
@@ -17774,7 +17867,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1saTTzFE1c",
@@ -18207,6 +18300,37 @@
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
       "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+    },
+    {
+      "video_id": "bilibili:BV1tgho6DE1n",
+      "bvid": "BV1tgho6DE1n",
+      "url": "https://www.bilibili.com/video/BV1tgho6DE1n/",
+      "title": "羽毛球双打重杀教学！成人班学员杀球爆改全过程！适合有基础的业余中高手！全是细节",
+      "card_text": "羽毛球双打重杀教学！成人班学员杀球爆改全过程！适合有基础的业余中高手！全是细节",
+      "tags": [],
+      "source_platform": "bilibili",
+      "uploader_profile_id": "1423436652",
+      "published_at_text": "9月27日",
+      "duration_text": "959 seconds",
+      "profile_page": null,
+      "collection_memberships": [
+        {
+          "name": "合集·正手发力",
+          "url": "https://space.bilibili.com/1423436652/lists/1310095?type=season"
+        }
+      ],
+      "discovery_evidence": {
+        "owner_id": 1423436652,
+        "collection_id": 1310095,
+        "cid": 42225634523,
+        "episode_id": 224435587,
+        "verified_by": "https://api.bilibili.com/x/web-interface/view?bvid=BV1tgho6DE1n",
+        "response_sha256": "7e8f82fe95ef91baddccc4ca49dd7076255b93bbe311514a78f569f6f655afc8",
+        "pubdate": "2026-09-27T05:10:00+00:00",
+        "duration_seconds": 959
+      },
+      "first_seen_at": "2026-11-29T18:32:17.450000+00:00",
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1tki1YBEuL",
@@ -20138,7 +20262,7 @@
         "in_collection_archive": true
       },
       "first_seen_at": "2026-07-28T05:22:53.334000+00:00",
-      "last_seen_at": "2026-07-28T05:22:53.334000+00:00"
+      "last_seen_at": "2026-11-29T18:32:17.450000+00:00"
     },
     {
       "video_id": "bilibili:BV1yjg6zFEhU",

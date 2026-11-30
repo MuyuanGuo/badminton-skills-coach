@@ -265,6 +265,9 @@ def build_manifest_payload():
             "manifest_self_hash_excluded": True,
         },
     }
+    bilibili_build = load_json("data/knowledge/bilibili_knowledge_base.json").get("bilibili_build")
+    if bilibili_build is not None:
+        payload["bilibili_build"] = bilibili_build
     payload["build_id"] = sha256_bytes(canonical_json_bytes(payload))
     return payload
 

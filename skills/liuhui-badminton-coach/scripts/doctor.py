@@ -55,6 +55,7 @@ REQUIRED_SKILL_FILES = [
     "scripts/runtime_store.py",
     "scripts/search_knowledge.py",
     "scripts/token_budget.py",
+    "scripts/transcript_evidence_review.py",
     "scripts/navigate_topics.py",
     "scripts/feedback.py",
     "references/runtime-store.sqlite3",
@@ -71,6 +72,7 @@ REQUIRED_SKILL_FILES = [
     "references/feedback-rules.json",
     "references/feedback-signals.json",
     "references/topic-map.json",
+    "references/transcript-evidence-review.json",
 ]
 DEPENDENCY_CHECK_TIMEOUT_SECONDS = 30
 MODEL_CHECK_TIMEOUT_SECONDS = 60

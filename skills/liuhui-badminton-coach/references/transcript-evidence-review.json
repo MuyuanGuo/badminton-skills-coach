@@ -1,0 +1,8543 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "7053016126262988064": {
+      "evidence_sha256": "648e05f7b4dbafadd960631d316bfd87b93f951c26a81cf52ee20147a5cbdcc3",
+      "hold_ranges_seconds": [
+        [
+          8.87,
+          11.77
+        ]
+      ],
+      "reason": "受伤保证无法从这段口述成立。",
+      "cautions": [
+        {
+          "seconds": [
+            3.87,
+            39.77
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "7054025391601650948": {
+      "evidence_sha256": "b8299b76e19086b83ae366e9073f93aca1a6851aed65773c8e5b985599c4ac3c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            30.16,
+            58.76
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "7061422431386324264": {
+      "evidence_sha256": "40e4d81012deb67fd4222d9b964b056ed30d3410d5da1d47c619fc390a814b0f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.0,
+            13.68
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "7065157571816000809": {
+      "evidence_sha256": "998cfcade5374d6836a33a18da9f1ea8d63ef52d6d6ca5b77670807513085957",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.0,
+            16.05
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7067722128413543680": {
+      "evidence_sha256": "0ad6a64c5537963338fae9aff050d4b549d22e02742abf98fd73cb88616e1f80",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            116.57,
+            148.77
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "7071800926553541922": {
+      "evidence_sha256": "f6d0b681daed6c463a38cbb665e84c4b79d4347e34f1a757f261cc560916012e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            2.67,
+            11.47
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "7072543702161296640": {
+      "evidence_sha256": "ebd557667617b1e0493f5a5bdf7f6c5af472eddaefe4b262a707fe84ca365eff",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            2.26,
+            39.06
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "7080341135545126144": {
+      "evidence_sha256": "399935f4e83d39f0c30dfdaac72f8340563891969912caacc857cbcd2c8a2f78",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.56,
+            3.56
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7087759120761228578": {
+      "evidence_sha256": "930e54c482a53b48e227fb30ed08a789111bac17cc3168c4ee6e083ec844228f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            97.42,
+            120.19
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7090377448017235234": {
+      "evidence_sha256": "ad29a85264dda1d0959a8b4e6c70c2184b696420fecf27cedf4ed6615721e7e9",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            5.46,
+            14.8
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7094813761894223139": {
+      "evidence_sha256": "d34928577d2902c37f591c78325563704cf1f91d0970b456df15d6bb59002a0f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.43,
+            113.72
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7095554075210550528": {
+      "evidence_sha256": "81c29f52c163dbceb98212bf46a731eba280196f2a5dc0dcc459792e7f144b5e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            40.89,
+            45.77
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7098897570482670888": {
+      "evidence_sha256": "fc3249bc422e6899a0040647ce47df39d670c58b870bdc150d814ceb10e77b21",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            62.14,
+            97.74
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "7112628690395106560": {
+      "evidence_sha256": "21b7a3d9fa90d89d169351a9cef516ed19a0dd08053b4cc19aa9a367e6c2c083",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            43.78,
+            110.12
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "7115241358255803683": {
+      "evidence_sha256": "0429da1e4878ed021be1e18415543f0dbb05ed7f43fe34396a6cb2754dc70622",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            18.26,
+            26.24
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7125615679402724623": {
+      "evidence_sha256": "d4d96cebe60cae4c4d1a8bc14151008d6e01d10ddf861615bad7443e2a1bc4bb",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.0,
+            71.79
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7130069152592645411": {
+      "evidence_sha256": "66f9688e0b8c3f242b13375c7762664beedf69fb61e22d7d550122ffb9f9b462",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            32.55,
+            54.79
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            95.06,
+            114.47
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7131178146023427328": {
+      "evidence_sha256": "9a1fc66d283d5603cac85ac876278a923f25e163a501ee85e86c36717ebc5faf",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            25.69,
+            60.3
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "7144168689510649128": {
+      "evidence_sha256": "e05c2beabb89bcaeb4d0eeda176c3ec031f91717f91e4e88caec4d43460cb4be",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            83.36,
+            120.36
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "7151589626031901992": {
+      "evidence_sha256": "fd79246a8295403cc8a521c02d209a05a2577f5a102ee9f9d5629a593d4e5c71",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            15.12,
+            45.86
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7153445193713290511": {
+      "evidence_sha256": "220b99455bdea255544ad90ac795ade78dcee31a2775d593befb4fc86ad5fdf7",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            96.38,
+            111.62
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "7172742523096517927": {
+      "evidence_sha256": "2d944d7a4ccfbd389a06ec574644f52bbdc28291cddc86feb14e2e183993f446",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            27.85,
+            51.85
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7174969770511551756": {
+      "evidence_sha256": "55f409cb5c9d98468b3489b542b1a1d1ef95d0041eb0eeb099cd35a56936d594",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            43.18,
+            69.62
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "7200944470446050599": {
+      "evidence_sha256": "1dcd9fe0f8ec4c837981631695ebb9ccaa06b042aaf1657090b6a38ecff6fc7b",
+      "hold_ranges_seconds": [],
+      "reason": "对练片段的站位与击球序列依赖未还原的现场指代。",
+      "withhold_transcript": true,
+      "cautions": [
+        {
+          "seconds": [
+            5.33,
+            68.82
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7202800263588105510": {
+      "evidence_sha256": "f6db9090afaa2d42898ff0f954358e688652a567a333949e61aec1203dd92c17",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            11.39,
+            48.67
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "7205399670959459623": {
+      "evidence_sha256": "711a0dc9ccaf93b46788f4449ba709c8de14c37dfb3d5f56318a7e491237b04e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.0,
+            120.4
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "7241053732916596026": {
+      "evidence_sha256": "964cf08f2665e3414b34fc7ff5de8eb1b33f7318ffa7aee8e53352713ab251db",
+      "hold_ranges_seconds": [],
+      "reason": "接发假动作表演比赛中没有动作要领证据。",
+      "withhold_transcript": true,
+      "cautions": [
+        {
+          "seconds": [
+            0.0,
+            83.18
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "7254755365995285812": {
+      "evidence_sha256": "7968a5f784dac752185c44009379ad0837064c3bb5aae061927a084c570beecb",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            18.43,
+            46.67
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "7327483273536474408": {
+      "evidence_sha256": "a23ae5b2702e53eb1789227ff40de5d72383406cad4a20da8f5404521a9d4be2",
+      "hold_ranges_seconds": [],
+      "reason": "现场评论未建立花式动作训练先后或效果的文字证据。",
+      "withhold_transcript": true,
+      "cautions": [
+        {
+          "seconds": [
+            4.94,
+            126.94
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7348271667711380770": {
+      "evidence_sha256": "163145cf9dec8300db588d7a6d69857c7f6ca12a17b7426e8970590fe50cc8ac",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            2.54,
+            37.78
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7384641787647872308": {
+      "evidence_sha256": "4ef0e862bb3813721804ada8fcbc4f616842aa911d68b5b90a4c66929b649e8c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            7.22,
+            31.62
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7453420876076240188": {
+      "evidence_sha256": "9cc4f73947bfda6c9cbc0f883ba45ee116529a625ba2c3bea5a804a5490496e5",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            902.29,
+            981.85
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "7488280037955816762": {
+      "evidence_sha256": "cb823b15eb314d5db2141e6bdd913b4fc1b3368256cee1c76cb0a241b8a92453",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            5.52,
+            43.15
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7502895214820085049": {
+      "evidence_sha256": "44d83440d31c425833983c6ece58985d381d2d51ad0ceee5e18957d48cac033c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            43.46,
+            62.46
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "7511934047901846841": {
+      "evidence_sha256": "2f21e7e974e95ba91d7603a4edc45668582c5461452ae25ecce499bc2b2545fb",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            6.36,
+            44.44
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            44.44,
+            78.58
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "7515625891511995706": {
+      "evidence_sha256": "ab92dfc2ed05c893ee88f9000ef8e63b6326ef98c1d060ad7c2c4ab21f8f1125",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            67.75,
+            90.44
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7539394762560113978": {
+      "evidence_sha256": "3ee6a72139e843eff20f533a12e3d61b227004f839ce8b67264546b594f96cb8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            47.63,
+            82.09
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "7552759261840952636": {
+      "evidence_sha256": "e9b0a94b920c242898cd028c45a2d610c8dc1b9e393595f187a43847ca6e6ddb",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            1.1,
+            12.45
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "7567155406117533051": {
+      "evidence_sha256": "2834aee37f751b5f8410f61db43ccdf9a42fe7e7978d3331400c1da234fae573",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            60.11,
+            61.57
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7592181557051310961": {
+      "evidence_sha256": "ca0d37919831c4901b286db7cefb6c4530f77d0d82f4965e72094a44f9dfe0e5",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            26.78,
+            40.06
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "7595804581259641521": {
+      "evidence_sha256": "abb1b996be9aa26b8b9c81a56f03e000d71aaf5bfb85b4306a70e0112a962d5c",
+      "hold_ranges_seconds": [],
+      "reason": "大段对练口令和指代，现有文字与自动摘录不足以说明动作；视频仅供继续定位。",
+      "withhold_transcript": true,
+      "cautions": [
+        {
+          "seconds": [
+            0.98,
+            157.74
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7626127268884067249": {
+      "evidence_sha256": "a84781bd9ac2bf5862f9d812fe7d2ecf60209a17631947fe9c9d762113ba43d2",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            223.47,
+            255.65
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7658231159860261361": {
+      "evidence_sha256": "22c97d63b4204196c57c7605d1261efa6364568111baac43ead2581194102b5c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            37.86,
+            83.85
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "7687174278156506085": {
+      "evidence_sha256": "854c719ff427d25a99e6b4d296438c3bd1a0f909e9112ceae8d2e688eebc405e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            21.71,
+            59.39
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            59.39,
+            107.34
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "7688290769912513765": {
+      "evidence_sha256": "67352ce0bfb114e97dc13749132e1c87b76580d0c635c9f046d5ea391f0c5b78",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            44.41,
+            68.65
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "7695819679189495673": {
+      "evidence_sha256": "2e0a401204b0f440a26f4456875df6274fc0733d1291b002c56c8f8e9b5e5c14",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            34.8,
+            79.64
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            157.75,
+            211.66
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "7697995981703905658": {
+      "evidence_sha256": "524236cb62508c6aa899dc5b94c2e9c035309bf0a9ad26caf1d67a8847f522aa",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            19.5,
+            36.54
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            83.19,
+            97.77
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            110.9,
+            155.87
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "7701751554504832482": {
+      "evidence_sha256": "2666987af143560d97652c21a788475ca8ac669676ee548694d5fcae109474f9",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            11.4,
+            40.46
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            57.86,
+            91.67
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            91.67,
+            106.63
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "7702858487433628793": {
+      "evidence_sha256": "4524f12616c33897f6200d85fca636d411256bb05f0bae92186bdd53212ac271",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            16.46,
+            27.38
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            35.46,
+            69.62
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7704984238512865978": {
+      "evidence_sha256": "5709895c7ecea7adf01631f92565cb8b06f918a5c380e73d28c4bb5ec99e92c8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            12.14,
+            31.36
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            55.48,
+            76.77
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "7707670868080454321": {
+      "evidence_sha256": "726a0a7bff5740496084af30a61669554a150fa411fbf92f778d2797b076d3a6",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            66.39,
+            81.28
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "7708714907688695909": {
+      "evidence_sha256": "ea7e592d470a743db8258283ad6eaedf1ded4ef90001005fc5bd6e16bc30ac28",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            34.5,
+            90.95
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            156.21,
+            178.33
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "7710196826179664762": {
+      "evidence_sha256": "147b5c4308c802579bf120dd0301d43be8b4e967deeebf8024941f593ff4d3d3",
+      "hold_ranges_seconds": [
+        [
+          21.6,
+          27.16
+        ]
+      ],
+      "reason": "左脚发力的细节在断句后不够明确，保留前后的简化技术条件。",
+      "cautions": [
+        {
+          "seconds": [
+            21.6,
+            32.38
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            67.65,
+            91.27
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV11S42197xm": {
+      "evidence_sha256": "3775931d800bc46d11a11022e7c5dc3606f154a3818ba47e1690ee906fcd4bb1",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            57.22,
+            163.92
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV11c411s7Gq": {
+      "evidence_sha256": "aa600eb542a363c1305e23c034ae5e866be98f4340087d0192477e921e1855f4",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            65.31,
+            126.79
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            318.16,
+            336.55
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV11kmPY2Esb": {
+      "evidence_sha256": "6c54506c40a54b06587dbe4a59721aaaac4e28ab1048eecd5a56789236fab23a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            18.54,
+            68.34
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV11w4m167Ui": {
+      "evidence_sha256": "b82c4882b96c09617e44ac8096f131939132aba7110f3f1973b2d1d89c450523",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            54.98,
+            61.9
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            71.74,
+            109.91
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            195.6,
+            206.24
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            284.26,
+            304.06
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV12M4m1m7kv": {
+      "evidence_sha256": "cbfa35db089fdbf3e052d6796bbec5f9a4a1785365b8479afab2696d5a585b22",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            110.27,
+            215.5
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            339.77,
+            402.04
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            485.45,
+            533.0
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            561.82,
+            621.84
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV12V411g7dx": {
+      "evidence_sha256": "621bee1c3f69e399f98c13880fbea80b3facbe1cb05708a8548a49b953b8c725",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            90.9,
+            162.82
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            167.34,
+            235.73
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV12g6EBfEFz": {
+      "evidence_sha256": "9e40f95f9e54b9ad7dda7e5f41d0143d9e9c63bf54f9eb4ec3d84199e074af26",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            94.98,
+            144.84
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            324.93,
+            397.0
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV136c5zjEUE": {
+      "evidence_sha256": "dbae9122e77534ddec21763f74376a19553fca510c06dd7c7aef59088467f530",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            992.32,
+            1118.79
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV13U411S7AM": {
+      "evidence_sha256": "c85aa76143c8d7f8ca9e68c764dd8088d37679497a27f1d16f379b300675ddb4",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            104.7,
+            179.7
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV13bAHe5EKi": {
+      "evidence_sha256": "6898a9b6fe896b1538a77ba64ffc7648c0d6fbb356891bcd8b28650227f9a0b1",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.08,
+            61.78
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            97.13,
+            195.14
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            225.22,
+            299.69
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            549.05,
+            607.8
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            792.79,
+            825.95
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            874.61,
+            967.09
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV13cTMzgE3U": {
+      "evidence_sha256": "dd90eeed2810a7d2bd4475c1ccb9a98f53762855413907303f6892bffd2f3e9f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            157.39,
+            185.74
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            187.94,
+            220.46
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            346.35,
+            364.1
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            414.85,
+            419.45
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV13s421A7JR": {
+      "evidence_sha256": "2ce932b568dd1940873cad0e77c230e55b6a36dbeeca2ba1d5bcd7b77d3c34cf",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            107.49,
+            172.99
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV14UNzzDEk7": {
+      "evidence_sha256": "367c256d27c06cffacf3d6c7bcd782e8cd9020ee90de95ca7cb863e617b25c81",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            16.68,
+            90.54
+          ],
+          "kind": "health"
+        },
+        {
+          "seconds": [
+            95.07,
+            138.59
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV14f1eYhES4": {
+      "evidence_sha256": "ddd2de92f1a126f87bd443783f0d52bb3762fd67d9d0e33b27a70b6538aef043",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            141.55,
+            192.39
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            268.55,
+            311.41
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV14m4y1376B": {
+      "evidence_sha256": "acd63e6dbef01291cf533a7987d5ad127f0afbebf6e99b9de1feb407d86d2873",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            473.38,
+            701.02
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV14p421X7X7": {
+      "evidence_sha256": "fc24df2a5fc56ba71fa9b6490f5c455594c6d226873bcf837cdcefd806848851",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            126.6,
+            205.31
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV15E42137UH": {
+      "evidence_sha256": "cbc883d1c055d6d698cf90a1739c02ded06479355186119584f9935f7f2a293b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            64.72,
+            164.72
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV15LbpzkEH1": {
+      "evidence_sha256": "65d8794815364c286fd335293834667e5f0732cc28e3c7645e84fbd48ecce06f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            49.79,
+            95.8
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            96.44,
+            196.6
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            233.08,
+            355.97
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            534.22,
+            649.65
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            657.0,
+            835.45
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV15TZ5YmEbk": {
+      "evidence_sha256": "cc7c96c04e093f16845ccf699136ea430444292b9a56512eb744636a723ea79b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            106.45,
+            143.42
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV15k4y1G7LM": {
+      "evidence_sha256": "c3f5c37d517f487a488b6f99eb22f02d0b9d3d0f180dbd728bf311ca6e9d5d45",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            128.96,
+            214.68
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            246.12,
+            335.03
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            432.41,
+            482.12
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            677.61,
+            722.83
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV15pBRB6EDk": {
+      "evidence_sha256": "31472abf75c755660d2ff4c08e5b65bd06382bba346eea596ddc741bbc72489e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            210.06,
+            287.04
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            287.04,
+            412.89
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            658.23,
+            808.1
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV16CU5BFEaG": {
+      "evidence_sha256": "8a6cb136f3e880d6873fb418d9c30ea393ba18a84e6795743360df098db7d6b9",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            157.11,
+            214.27
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            330.3,
+            398.29
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            398.81,
+            480.56
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV16G411B7fc": {
+      "evidence_sha256": "976d03208dc08311ab630f32e5703a84316d416959efd9057bf64abf47df303e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            27.79,
+            99.95
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            240.44,
+            285.84
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV16PtzzcEW6": {
+      "evidence_sha256": "61768c377cec0d1c43a87246681fd372c68a116820a3e48807863533db69bd4f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            31.65,
+            65.81
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            273.3,
+            302.78
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV16u4m1N7VP": {
+      "evidence_sha256": "282638bb9f686c0725d6942ac07f3e601f9d929540578fb86ca8c5deb391afa4",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            194.97,
+            265.18
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            265.18,
+            330.6
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1764y1A79d": {
+      "evidence_sha256": "68ea0a16a0c7728a311aa87d4463586578d06137b824dc53939ce1d37cf24081",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            38.54,
+            82.93
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            139.98,
+            173.15
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            324.35,
+            363.26
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            391.22,
+            437.16
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1784y1S7pf": {
+      "evidence_sha256": "ce70a7eaa60ee16a9bc62204674cda4cbcd083016c417d331d010789dffee08d",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            46.41,
+            71.93
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV17TJhzmE18": {
+      "evidence_sha256": "a1dfe1dc117ad5647182367b83e1dcd6a94aa26e726df11f9c1d2fcfd2e2a8f4",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            210.3,
+            339.38
+          ],
+          "kind": "health"
+        },
+        {
+          "seconds": [
+            930.8,
+            1233.1
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV17eAaeDE5i": {
+      "evidence_sha256": "98fb5fb0f2477194d07458f46553094cbc3df39efe1fcf0df408bb042b57b374",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            154.78,
+            201.89
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            542.66,
+            604.07
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            632.82,
+            689.98
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV17om1YEEw1": {
+      "evidence_sha256": "c580e7b02f94facd4fa006a9df2a4734ce71d8141ef9bec4d1a01f92ef30a1a4",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            17.6,
+            73.18
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            276.82,
+            322.5
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            353.22,
+            430.44
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            460.44,
+            575.58
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            839.71,
+            909.61
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            1023.72,
+            1053.73
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV18KqWYmEx7": {
+      "evidence_sha256": "d5af69d95af8c399bc7673b079f2a37c06d7c23efc98a862be6e7ff1bc3ed976",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            156.11,
+            207.61
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            209.25,
+            336.06
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            386.96,
+            469.15
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            470.99,
+            533.76
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV18TmuB4E8D": {
+      "evidence_sha256": "fd3c75c52d6d566f8819f1583087ef4e1a791080653d19a2c490653a2273e1db",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            205.09,
+            509.23
+          ],
+          "kind": "health"
+        },
+        {
+          "seconds": [
+            772.36,
+            1032.59
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV18ZpszFE6v": {
+      "evidence_sha256": "86bf4efd81ecf74b77b53ddf229171a3b936a91c60f97a7964e32e2c6e9b30ab",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            149.39,
+            304.21
+          ],
+          "kind": "health"
+        },
+        {
+          "seconds": [
+            846.62,
+            1040.52
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV18a27B7EhJ": {
+      "evidence_sha256": "5a443c38811b14608b83d69cb8bdd332b29ee1587d47bd18ac45212780b06a2d",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            11.32,
+            30.64
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            81.56,
+            148.59
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            181.63,
+            304.14
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            727.04,
+            781.62
+          ],
+          "kind": "health"
+        },
+        {
+          "seconds": [
+            805.62,
+            885.32
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV192aAz8EJL": {
+      "evidence_sha256": "de88e60c67c340814f57abc72b4c5b63cbbd33e0805ffa7beb6343a3a9230b60",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            113.5,
+            147.59
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            268.86,
+            353.38
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV198CdBHEPF": {
+      "evidence_sha256": "db85577de29ef7e67c4ad58c275e6c1171362047009d8d47d6a134cf7a20e0bc",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            321.03,
+            424.14
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV19C4y1S7z2": {
+      "evidence_sha256": "39aa0921033656c660f48e8892516acfd2f3a06808776c01b1110dbb8b93e772",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            75.5,
+            125.86
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            265.15,
+            298.7
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV19GmKBsEJ8": {
+      "evidence_sha256": "14942178de875041b071eb6d51dfcf582f39a30c33ba85647c1532f8ed45dd14",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            29.22,
+            74.26
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV19Q4y1w7oH": {
+      "evidence_sha256": "120200bbd54a0f9cb8ddb2597c486fb9f1eb0907770d5dbea26eef78f78ad876",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            133.0,
+            262.62
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV19S421Q7Mf": {
+      "evidence_sha256": "ea6153970d09e5be21335c18e4f6700cf402a0269256a12bbfb78aac47c253f6",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            100.55,
+            119.14
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            308.47,
+            350.31
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV19WqPYYEY9": {
+      "evidence_sha256": "f6ddc14994871025e5d9d727927023d14ad29d83087f25bc0e5031ef3dde2d78",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            18.94,
+            66.46
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV19g4y1S75f": {
+      "evidence_sha256": "55e43d705ff0fbd0c5ed518801ce0a39ba2cb14ad46870033eac8a8310abc4c8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.0,
+            25.73
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            74.28,
+            87.14
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            105.46,
+            114.26
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            134.46,
+            166.89
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            187.06,
+            203.46
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV19wXyB5E8G": {
+      "evidence_sha256": "c54b69097d940f1370412b3c1dd7dce2780ac2880cfa0cb025a50e0b1b1a21dc",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            147.36,
+            244.02
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            261.83,
+            280.07
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            445.03,
+            520.89
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            608.32,
+            683.98
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV19x2rYFEBU": {
+      "evidence_sha256": "55c60f25d7ce940426d2c50f473a4b8a5d151a8cf6d71b05ba32192e51d190d0",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            282.5,
+            298.5
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1ADeA6vEMY": {
+      "evidence_sha256": "b1e0e5bee6eb996dab0deb7ed8eb78df3042ad2ef9711ad318ed080943053794",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            360.5,
+            432.59
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1AJQAYEE4T": {
+      "evidence_sha256": "643981e7adcd6b92a642fa30bb3cc10bcd078bbb2bd4a02bbd749f1c416d9f86",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            164.79,
+            232.85
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            444.46,
+            514.36
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            547.85,
+            604.41
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            644.48,
+            750.41
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1AYxZeoEoh": {
+      "evidence_sha256": "d63a4e1888ed2d44b500ef7b2aa4039a016d510026f5e990988e41f8338f8528",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            234.43,
+            284.75
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Ac411q7eJ": {
+      "evidence_sha256": "fb1badbd8fc71de3e6adf96c0dda71ad72c61ff16e4ec084cb6b526d93e847e0",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            80.93,
+            111.45
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            112.45,
+            150.68
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            212.78,
+            267.44
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1AoHhzwEu7": {
+      "evidence_sha256": "edb9ae57f6f0b5c3426bfb760129cab8eb066149529e2372d13d704c6ff2871a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            15.95,
+            32.27
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            64.51,
+            94.69
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            119.86,
+            179.28
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            244.12,
+            268.62
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1Av42127u2": {
+      "evidence_sha256": "9daa994de56806f391a0665474faa426e4ca3a0c70863979cc6c5ebe8b32a043",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            86.54,
+            143.42
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1B5ftBXEx9": {
+      "evidence_sha256": "eab9b5a0d5a52b6a6f0f28ab8bbd09467f9dc769a3484d47520623d14e161902",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            72.62,
+            136.61
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1B99TYtEXv": {
+      "evidence_sha256": "50ec5f508b95dbaf39c3542e4af92c7218041e3c18b088adbf99b25e09abfc0e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.05,
+            45.31
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1B9CrYFETR": {
+      "evidence_sha256": "13f308d133a18fc5a36646418832bec416b77d875a6ed7b486bb4bc498cadc66",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            523.53,
+            759.22
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1BDRCYFEFr": {
+      "evidence_sha256": "064ff66c80d5d6ef1c88cfc6ea87f41c24cbdeac5f864f43dbca778fb023c356",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            46.51,
+            59.87
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1BHPhzVEVb": {
+      "evidence_sha256": "56e37c9670fe3fa8eb436f9ac6be787a0cd16055c40bcac55c4266026fe275af",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            45.95,
+            66.94
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            122.8,
+            182.98
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            184.06,
+            245.35
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1BS411K7t6": {
+      "evidence_sha256": "187554064ad2dfb2997be93291e8f91a50c882bd52950bd2a8c372916f23e48e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            7.99,
+            64.91
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1BV4y1X7Mt": {
+      "evidence_sha256": "75a144e218592151b046a0f27adfac08888a4ee29acf9699485d15074195df10",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            115.84,
+            197.78
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1BYftYcEuX": {
+      "evidence_sha256": "0cbc8eaed4e89b6cf18b129f9af3b72cf19f7ee3b4be8506e7b434cd4740a6a7",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            103.36,
+            173.7
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1Bi421h7b5": {
+      "evidence_sha256": "2793f4b98765545f3b64a81ae99e9c4bfd9f7f92796a67d392b467ddfb85f2de",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            340.84,
+            381.28
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Bi4y1q7eh": {
+      "evidence_sha256": "2eba5ef3f87edfb10fdf6e0eb71135cfd3630173542b5d69b862757237d396db",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            50.24,
+            92.83
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            179.08,
+            210.64
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            422.36,
+            440.36
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1CPWtzoEVT": {
+      "evidence_sha256": "38672e8508c14a64c2a4451a7c1b011dd5fd5d64a10d8a1465002f5d6bfa9142",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            447.59,
+            674.21
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1CaDqYGEis": {
+      "evidence_sha256": "09fe63b5475c1ecd5a3bc5a97de10446ff28e0359962db61a8b5e1705bc9c6a5",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            200.8,
+            486.04
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            413.31,
+            537.92
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1DH4y1277F": {
+      "evidence_sha256": "e42a34ec20e660bd352fdd9dbae41a95a2ba6508f20ab134ec2f150edb0e1436",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            92.29,
+            119.29
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            337.79,
+            359.12
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1DH5uzFEUS": {
+      "evidence_sha256": "df380bf6894c0c258b5f11d7fab70497f940ef0aa641d9c5f56a9ceb9840bab6",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            38.61,
+            134.11
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1DSNFz2Ets": {
+      "evidence_sha256": "c3cc2aecaa83542d30b61955d1dd534c17d7e0489e6033d7ff0426231b549454",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            134.07,
+            217.64
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            324.71,
+            376.46
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            1096.09,
+            1185.91
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            1316.01,
+            1400.14
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            1572.74,
+            1666.29
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            1723.05,
+            1779.29
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            1859.49,
+            1948.93
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1DT42167Ba": {
+      "evidence_sha256": "f65cddce874407fd99b18494b92660ac81f38f1cc544843134cecc9790c977f3",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            6.08,
+            50.2
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1DZ421J7AY": {
+      "evidence_sha256": "638fb9be7267a781fa42c26c32afd959bdac605d71f55a464b4985d8379b1efb",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            74.41,
+            89.63
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            134.11,
+            146.07
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            160.79,
+            177.25
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            202.7,
+            229.98
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1DkNzzRENF": {
+      "evidence_sha256": "3dac441bc3bf183980b30352d91d3d54aa9f2ca57041dfdf5f98215b3d3bf845",
+      "hold_ranges_seconds": [
+        [
+          748.93,
+          750.53
+        ]
+      ],
+      "reason": "疼痛保证无法从这段口述成立。",
+      "cautions": [
+        {
+          "seconds": [
+            415.97,
+            821.66
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Dr421T7FE": {
+      "evidence_sha256": "056449993c13906765068c413c6f8978c95b32c57a7bba4db8d6b5aad467bdab",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            74.12,
+            131.2
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            155.58,
+            180.71
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            197.58,
+            233.06
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1EJfCBvEfr": {
+      "evidence_sha256": "868e2bbd5057337bac5309a322c8b211236be6ce594f334eb53def002c7af015",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            21.16,
+            33.36
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            40.88,
+            50.7
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            153.73,
+            170.58
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            176.46,
+            195.06
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            228.57,
+            242.95
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Eb421J7E8": {
+      "evidence_sha256": "4cf4f71f7bfa48305355e92bc561d02ccf80d76da53ff38912cabf1940ff3f52",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            60.02,
+            94.28
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            152.76,
+            224.14
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            351.3,
+            385.7
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1EcsbeAEmR": {
+      "evidence_sha256": "6936a1c6b2fffd9c0b2ab576d4b2b65f4b1390c08e6c5f7c81e5c5a52cda7d1d",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            319.27,
+            363.47
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1EjsizyEEz": {
+      "evidence_sha256": "b4ecf95a8d60d56ec3b00d9ab622ce578be83db93dd3c4ca4f312d63d607d2f9",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            968.2,
+            1229.7
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Em4y1g7D7": {
+      "evidence_sha256": "0dce6c690c01e4ed9ce5741ac40d5be92162eb1c82838035adad887283e9bc87",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            269.9,
+            301.38
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1EwsbeaEmo": {
+      "evidence_sha256": "0247ceb5cbb054cd482a0e49591f4e52b37da62dadb01d1fea03bc54c9b6f552",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            270.22,
+            306.94
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1FC4y1i7kz": {
+      "evidence_sha256": "fbc977e9f1ce6eb928ec75e8a29fe96b14164c007b78def174d410ffdeaf97cb",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            28.71,
+            49.62
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            68.22,
+            91.52
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            210.99,
+            242.38
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            285.46,
+            322.69
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            351.79,
+            386.54
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            474.85,
+            530.18
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1FQwLe3EYV": {
+      "evidence_sha256": "4a6f11bb19fd357a6da4ee6dbf138ae6aec268df3ea05d9d463d1b97189ca38b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            49.94,
+            315.32
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            606.9,
+            786.0
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            1298.75,
+            1511.4
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1G8CFYvEKE": {
+      "evidence_sha256": "b7027a07f00da1b619b4957fa3be83a8b78ba071216de2739e3e003a371f5f20",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            106.83,
+            122.53
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            122.53,
+            156.84
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            173.19,
+            177.31
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            179.42,
+            215.59
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            251.25,
+            281.12
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            339.55,
+            342.51
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            344.03,
+            351.2
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            385.68,
+            399.01
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            589.99,
+            597.99
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            707.5,
+            712.02
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1GF4m1E7jn": {
+      "evidence_sha256": "490104b9b0f308083372c36ff647ef77397ab2d1c1b20d83fc1845d17db373e7",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            47.5,
+            80.14
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            97.71,
+            145.17
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            192.63,
+            236.57
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            240.67,
+            269.83
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            290.27,
+            321.67
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1GKpceMExM": {
+      "evidence_sha256": "725b4661881b4a6ab564a7abdeb21d7b0eaa5f0488fe604089f626ba05556e19",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            408.45,
+            426.37
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1GN4y1H7co": {
+      "evidence_sha256": "642c525b2df25e60be0e2ed9fa7ebc8119141e5b4cc2f0837cbfec94de5b7112",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            4.04,
+            19.41
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            102.99,
+            113.03
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            135.34,
+            138.94
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            176.14,
+            201.59
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            201.59,
+            224.91
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            254.99,
+            257.99
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1GZ5Ez4EwJ": {
+      "evidence_sha256": "5ca8e47f237a1d5ae1a7bea254a64aa75b51ef1e7bad46b77ea980c686d8b8f5",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            106.95,
+            149.99
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            362.6,
+            417.34
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1GZFTzoEfu": {
+      "evidence_sha256": "3737af4526abb2188b44bb46e1ec3f8ab3c72f6deeb1237e535d03c5723a3aa2",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            16.36,
+            58.51
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1GeyrB7Esa": {
+      "evidence_sha256": "df5556ae9c0caef0d0d59ca9421b160901d2cf29a1f622e16d865ed144ea5615",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            286.42,
+            335.78
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1Gs421u7zw": {
+      "evidence_sha256": "c65b7db6ffdff802f2a775c1ae7f70461feb417b879fb681d9190971411c5897",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            101.1,
+            116.7
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            147.86,
+            204.96
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1GtNoeSEJk": {
+      "evidence_sha256": "db7fd04466bb58ff891e949890046eba17b005a69601489df43780a201d02200",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            89.66,
+            134.14
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            148.34,
+            216.52
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            295.42,
+            358.19
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1Hz4y1A7XQ": {
+      "evidence_sha256": "098abe5a0f8b3ac352874958155c6aad4156f8c555e22bb60750a67e2f9b98e1",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            80.42,
+            97.86
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            97.86,
+            115.54
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            221.96,
+            238.92
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1JP411y7j8": {
+      "evidence_sha256": "7f73f5faeb7a39e6ec372780a006f45c78f56f7fe4ed119cc0f4e49ff5a2849e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            28.86,
+            43.86
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            98.45,
+            130.61
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            329.97,
+            347.09
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1JSS1BnEsV": {
+      "evidence_sha256": "3ffbf0c0f60d912cb82d8a6a0d8473dc94cee9f438f55d509fa58a39588d7b01",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            110.43,
+            167.1
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            401.33,
+            488.94
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            498.46,
+            529.7
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            661.24,
+            718.35
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            1041.46,
+            1175.93
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1JT421k7gY": {
+      "evidence_sha256": "b094d207997d34d8e9e78bb4b711ff1fb2a3c672f899ac1806b6b27fff81d81e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            76.68,
+            137.74
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            205.26,
+            228.52
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            336.96,
+            365.52
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Jf421Q7K7": {
+      "evidence_sha256": "f045c2509a809cb7d5902a083c8e431f59bb7ac8e7209d8a85853b734b1acd65",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            247.59,
+            314.47
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            365.76,
+            404.05
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1Ji4y1r7zJ": {
+      "evidence_sha256": "1af5905d6cc85de9a921524dc21858d60d31da762fc5dc8f4e378f0b3e83ae92",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            32.26,
+            67.16
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            92.88,
+            132.15
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            152.46,
+            167.46
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            170.54,
+            212.6
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            251.39,
+            291.12
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            326.33,
+            347.31
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            349.91,
+            380.58
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            389.5,
+            396.82
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            398.58,
+            420.87
+          ],
+          "kind": "health"
+        },
+        {
+          "seconds": [
+            492.1,
+            521.08
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1JmeGzBESv": {
+      "evidence_sha256": "5cd58ede7f490d9ffb332bfc0c0b5d543dc620f8ccebca5701a426eb7a5bcc8f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            110.69,
+            185.88
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1K34y1g7fv": {
+      "evidence_sha256": "eccd8a2fc3e0abe3b7afc06e7b6fe8ab2c6fbeb8e00a63f175be1ad4118b0d02",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            43.33,
+            116.26
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            131.93,
+            149.13
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            149.93,
+            168.73
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            214.69,
+            258.91
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            270.59,
+            289.17
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1K4jgzYEox": {
+      "evidence_sha256": "2aed359c48333390ca33522de2768b28a5223fa580e9c1a880565e7b0eafbe0a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            610.39,
+            683.43
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1K7421f7wD": {
+      "evidence_sha256": "9f3259bbb10e3a3e4d7b2427d92c43d5d47a60deef2b87aa4241fc73e8222441",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            140.49,
+            172.35
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            172.35,
+            227.41
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            251.58,
+            316.09
+          ],
+          "kind": "health"
+        },
+        {
+          "seconds": [
+            317.13,
+            391.55
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1KPNxz5Epc": {
+      "evidence_sha256": "559c6df03e584856eda0b6674a5a2de687c06a74d6d69657d83954af9fabf974",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            747.34,
+            974.06
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1KhEwz1Efg": {
+      "evidence_sha256": "75555bfab49b33b2eac26e2a303ea69cb12c5ced8bb288faa29a5b231085f71a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            58.98,
+            122.82
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1KqkeB5E5p": {
+      "evidence_sha256": "10174c776c334908663c6242c941837b65a409354d19ef51c3609d73256f53c4",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            105.46,
+            192.98
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1LCaAzYE3U": {
+      "evidence_sha256": "cbd6d8d247ada9d7c95c2e4ddd76b79514eb39172abbaec57bc4dfa0c564a9b9",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            29.56,
+            54.2
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1LSUVYoEhr": {
+      "evidence_sha256": "2b7cfd6ebc3dcd56a56e40e75d45ec9dfc4c0ab0b015fe7273342ae0d2bcae9c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            111.51,
+            152.52
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            182.74,
+            206.74
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            270.34,
+            275.74
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            280.58,
+            283.94
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1LfQxB8EQV": {
+      "evidence_sha256": "2cbfa955a0b71f4780b2359329007389115bdfc136915a349d9ba783a4fc30e5",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            12.48,
+            45.24
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Li421R74W": {
+      "evidence_sha256": "2b164cc07cd1dde0cb6f9d2d864fce181430790e45b328601c362bf0d71e462d",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            96.0,
+            147.44
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            147.44,
+            216.5
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1LkGR6jEC4": {
+      "evidence_sha256": "b6e76cc7f6f59d3a32f231591749090948297560c6c2ea312a77929081aba319",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            706.36,
+            797.52
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1LnzzY3EdV": {
+      "evidence_sha256": "85e73c55e0b191f19a4e2f865fc44484a831c8ea8a4868e36652b917d5a8d9f7",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            92.63,
+            117.89
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            138.82,
+            160.34
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Ls421T79c": {
+      "evidence_sha256": "bbfabc936f79f25563237c47cd1cc65d02994b88e7e6fbec2f8c85f7122378a3",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            51.13,
+            73.09
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            142.82,
+            183.46
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            191.63,
+            216.4
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            249.78,
+            312.64
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1M7ojBNEXv": {
+      "evidence_sha256": "0acb4dfec1aeadefbb394e120e67a8be7541b2e53f8f692752acf54b9c70758a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            528.02,
+            682.51
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1MRSZBvEce": {
+      "evidence_sha256": "ce037b1f5e8497b473b2199d5ec06b75583b9406a7f6f58d1e88c63e0324d642",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            148.89,
+            243.37
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            336.41,
+            429.68
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            430.68,
+            521.18
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            779.78,
+            927.36
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1Mj411R7fb": {
+      "evidence_sha256": "e9f49a3d42d83d5e2c7087523ba27742ec46ce4f44823ed87b4388d3fa4f721a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            16.0,
+            111.46
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Mm411d7Ji": {
+      "evidence_sha256": "66dffbd658d958f056f517af7cc0b66176594d520b477ec64cdbaaa85b85ad54",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            31.76,
+            94.8
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            136.53,
+            231.17
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            336.98,
+            406.62
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1MmypBRE8F": {
+      "evidence_sha256": "7f89ba5c8483efee08474d7988248d6080fbdd7511c6a5edee4304c5359ce293",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            710.94,
+            812.02
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            864.87,
+            989.6
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Mu411T7bE": {
+      "evidence_sha256": "9dca546b6e57bca11da7dde3266c1b625d2191a40ee792876799681c65b6629f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            56.1,
+            102.93
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            224.46,
+            261.06
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            284.02,
+            301.86
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            342.24,
+            362.15
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1MwbFeCE67": {
+      "evidence_sha256": "1b109344c984addf45228823d4d3ebda47dd5f308cbc5285fa6687abea02ab47",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            31.2,
+            48.8
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Mx421m7DQ": {
+      "evidence_sha256": "15812b1a9d67ce71110b125c8036e848caee6044538ff310f3719c31b6a6c058",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            61.18,
+            91.59
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            202.94,
+            241.62
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            242.62,
+            264.62
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1N3wuz9E81": {
+      "evidence_sha256": "dadeac243cef845ca7c2efa415eeb59e5f0191b73c44dfee22b9c7a7f816dc1b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            140.18,
+            221.7
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1NN411m7sh": {
+      "evidence_sha256": "4d9bbd6ee5ea1d97ab56b3eeb2800fbcba63ff31bd34ad15509cceef07f95e08",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            34.66,
+            140.06
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1NiX9YYEYg": {
+      "evidence_sha256": "4602351f0141f37efd19df9b58f5427dd72ddb8739c38895f67d926559a66910",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            71.06,
+            105.16
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            133.22,
+            145.54
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            298.64,
+            325.8
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1Nr4y1R7Rq": {
+      "evidence_sha256": "cc00d1bce817cbda3783033ed3276f9e55513f2123feab90b341e585556d6fc0",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            82.78,
+            133.27
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1NwrrBtEdY": {
+      "evidence_sha256": "a593d13ac8f32991f91de1caba1f0fffd63490f877467b38fc8e27d1e845b4c6",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            439.03,
+            583.14
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1P4DGYrE8B": {
+      "evidence_sha256": "5dc6c019bc38b86dc1877bc94f3fcde4170044b6822ec30a3ffd0430e7335043",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.27,
+            12.94
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            131.28,
+            152.24
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            171.96,
+            192.16
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            388.87,
+            410.62
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            435.67,
+            462.05
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            462.41,
+            466.85
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1PcqPYJErm": {
+      "evidence_sha256": "aca1c7922301fd1cd6d7a558a4ad7865245d5fb03ece29450592032958f021e8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            214.01,
+            256.12
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1Pi4y1B7NB": {
+      "evidence_sha256": "ada32c6b6df73f3e68ab8c911031a649fdde1d9501839a3b31a5c1a12a2de173",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            202.96,
+            267.16
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1PuCVY4EvH": {
+      "evidence_sha256": "645598403f6a57df737bf31c881ccfefeda3561272c7ec06874088c64874c6a2",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            154.85,
+            180.89
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            225.61,
+            259.73
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1Q2d8YEEcg": {
+      "evidence_sha256": "e13d71138890279c884cb74239d277380d29b0a39bf8a02c0b2cc9a87d019103",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            326.48,
+            410.55
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1QB4y1Z73X": {
+      "evidence_sha256": "d605693b9512dd677743303d2669f5391e036da594b10ac6f006249097e10acf",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            53.61,
+            78.8
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            186.13,
+            220.86
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            235.95,
+            262.78
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1QC4y1R7jp": {
+      "evidence_sha256": "5084741ac113b75e09fd526234ca8576b6b90e027a91432e204c451cbedfe4e8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            71.58,
+            95.82
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            194.98,
+            236.6
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            262.26,
+            274.51
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            278.51,
+            302.01
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1QP411x7Vd": {
+      "evidence_sha256": "4011e239d32bbe878973adcf0c7c56153e1636cf8842ece8732c285f88bee880",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            211.26,
+            231.94
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1QY6qBdEBt": {
+      "evidence_sha256": "2c4d06b6fe3000be84831c258fac633db884eb3d297db861bdca3e8b5f95b1a0",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            114.74,
+            179.8
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            435.59,
+            502.85
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            531.58,
+            609.26
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            811.34,
+            897.95
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            969.74,
+            1012.46
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1Qf421d7Qs": {
+      "evidence_sha256": "e333ac1cc62031d96264b02883ad77d546e25ef2bc79d785889db5f45df7bf0e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            31.42,
+            41.28
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            160.74,
+            206.62
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            287.66,
+            313.66
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Qi4y1H7gt": {
+      "evidence_sha256": "e7795181c5f4146869e064d92f1e42c117a649c4084c6dd165c9dffda7313fc3",
+      "hold_ranges_seconds": [
+        [
+          186.3,
+          190.2
+        ]
+      ],
+      "reason": "侧身位的否定串与后段斜棱、宽面和两窄边对照不一致。",
+      "cautions": [
+        {
+          "seconds": [
+            149.66,
+            196.98
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            288.66,
+            439.66
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1R2421w7DX": {
+      "evidence_sha256": "e114fdeb2400fb1c1c0811ccbcfa90c570695febdde6c9f03c3d07fb244db0e6",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            311.83,
+            372.19
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1RD421n7iC": {
+      "evidence_sha256": "f63be467808d74a875b2694059a824e9d6a35badaa4258c23c1a5a4ebee14eaf",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            205.67,
+            240.65
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            247.45,
+            263.37
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            274.76,
+            303.15
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1RKCdYbEP4": {
+      "evidence_sha256": "e3bcd55f12ecd29193d85a36bcde071c7fe030dc1a43e097cf341c8b0aeaf9f9",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            152.97,
+            232.65
+          ],
+          "kind": "health"
+        },
+        {
+          "seconds": [
+            236.89,
+            364.37
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Ra7BzoEpM": {
+      "evidence_sha256": "14b01a0c4dff6b18a574461aad9914c1a9ca856cc6de0fc4028c8be2e8422cec",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            136.47,
+            279.18
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            324.85,
+            399.22
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            429.66,
+            532.34
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            564.98,
+            640.78
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            814.51,
+            978.48
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Rc6GYwEe5": {
+      "evidence_sha256": "c5a1869830a2218f46a88e518ac1d5eea9963769dc9d867e4fe59eafa5f96e48",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            153.26,
+            211.26
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            259.6,
+            393.86
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            504.48,
+            579.16
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            658.44,
+            751.29
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1ReEd6wE1V": {
+      "evidence_sha256": "b5344d121233d300c8bc640d71f3e442445d44cd6b3b28f29a63321106b81c3f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            24.82,
+            79.49
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Rx421m7rQ": {
+      "evidence_sha256": "822ba29f04802bc9dacbfefef511c89ab0c7706864378f3cc0b6d07cd317492a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            359.86,
+            369.58
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Rx4y197Aq": {
+      "evidence_sha256": "ec781472297c00e66c8a0ab0c4eb942bb8aae8319329aeb1fe20b0e4b1e40439",
+      "hold_ranges_seconds": [
+        [
+          196.58,
+          201.86
+        ]
+      ],
+      "reason": "这一句否定和后续明确的半侧身教学矛盾，保留后段说明。",
+      "cautions": [
+        {
+          "seconds": [
+            101.54,
+            175.13
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            175.13,
+            245.3
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1Rx4y1B7u1": {
+      "evidence_sha256": "5d84e683e1625357170973293e061a628898223d3c0f82be54dbe21d80f94811",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            4.46,
+            87.92
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1S1vkBsEab": {
+      "evidence_sha256": "f50b11545b3f26953abc4478a3110ebebbea32bb3c1edcbbf515a44a36008187",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            930.3,
+            1136.11
+          ],
+          "kind": "health"
+        },
+        {
+          "seconds": [
+            1232.03,
+            1318.04
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1SEbrzpE2k": {
+      "evidence_sha256": "ea59a22c0ab5c5e16f87953dbe86d1fe6d79215f0af1319139c6170c25899ba8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            50.19,
+            60.87
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            256.99,
+            278.16
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1SK411v7FG": {
+      "evidence_sha256": "8a17eb748c2b75edf48c8c49adaa3d370d0fe27c326977be616e527a4ab9830a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            271.13,
+            301.72
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1SRqDYZEa3": {
+      "evidence_sha256": "69a229b91a5b42770db9c7248edcf15ca69ab622d36f14dfbea7893ea9055751",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            727.48,
+            883.47
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            1023.51,
+            1105.39
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1SU411U7fd": {
+      "evidence_sha256": "e0565f2271d5ef9e649645d508a49a218f9277c635e2547207e4b2c84b52949e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            58.98,
+            95.9
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1SWQoY5Env": {
+      "evidence_sha256": "55d5fd6d80a94db4820659065d8dd08df7dfb6d409b5de0d7527d3107809bb0c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            154.03,
+            177.95
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            264.94,
+            289.94
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            289.94,
+            316.74
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1Se411Y775": {
+      "evidence_sha256": "f5221e162be2eb059c25c6287487c7c7e82dec1b7f98902ef84ba7af1587d722",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            132.93,
+            167.76
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            185.7,
+            224.42
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Sy421q76d": {
+      "evidence_sha256": "4da5c4c24b8e67d838aaf1e288a82fa99ccee38a5bae2de1cb5d18489fbb1815",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            110.34,
+            122.82
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            247.17,
+            283.49
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1TdHZz2EG3": {
+      "evidence_sha256": "7cb3052e37873c0517b7b079163e4559391fbd644e65557371bd23ebc79022e3",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            124.48,
+            159.76
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1TvHVzpEuU": {
+      "evidence_sha256": "90c7fb381583ff27b5d8c244f85848f87c126429f4420aec19766cadefd26e0e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            183.25,
+            268.33
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            401.67,
+            462.63
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            464.13,
+            512.37
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            542.76,
+            622.66
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1UBt3zPEQX": {
+      "evidence_sha256": "3549d2d0a77290c2cebdecacd4ade37b5ee413e6c621ee09e6866d3fa53c25d0",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            37.79,
+            129.46
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1UZRqYcEVH": {
+      "evidence_sha256": "bb09bb96728656c8a628c3a6e8a8b4e1c66c60f5a7461988768a67492c2c9577",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            313.34,
+            449.54
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1Uz421m7w2": {
+      "evidence_sha256": "58bb4f092424557c34bf7b72f3f492b8e916cd472d584b8cc633beb4de1f6d03",
+      "hold_ranges_seconds": [
+        [
+          311.75,
+          315.67
+        ],
+        [
+          519.92,
+          523.16
+        ],
+        [
+          549.72,
+          550.96
+        ],
+        [
+          576.4,
+          579.52
+        ]
+      ],
+      "reason": "移除被本人纠正的内旋口误和个别伤痛断言，保留外旋和正手内旋各自的说明。",
+      "cautions": [
+        {
+          "seconds": [
+            305.75,
+            365.56
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            489.56,
+            580.88
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1V76uY9EzF": {
+      "evidence_sha256": "a9e215fd80132ae2291a2199a648c06250242566fdb886636071aaf234c999b1",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            188.46,
+            274.46
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1V84y1Z7eJ": {
+      "evidence_sha256": "34c3e11c8bd65666bb37d9da57163448b6edbedc74cdc94548847e16549121f5",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            67.61,
+            129.83
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            129.93,
+            173.57
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1VfEszRECd": {
+      "evidence_sha256": "ccfc3f43086d30e9d58367724e55b5b6a26e082ec544dc281b5b16e6cb925d9a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            64.31,
+            133.66
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            162.26,
+            202.74
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1Vi421r7gW": {
+      "evidence_sha256": "1300e67912a70cac804af1d44504d7622cf4fc4ef28a65f435f59f6cc8e71f2b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            118.99,
+            133.47
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            197.51,
+            247.55
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            248.91,
+            287.42
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Vm421M7Co": {
+      "evidence_sha256": "30564650cbf2b4c16e65c6951db9c6c5661d41b27cbbadf167ce5f74fb6a7842",
+      "hold_ranges_seconds": [
+        [
+          552.16,
+          553.16
+        ]
+      ],
+      "reason": "涉及手腕损伤的夸张比方不作动作证据。",
+      "cautions": [
+        {
+          "seconds": [
+            304.85,
+            433.66
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            469.74,
+            567.2
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Vm4y1Y7as": {
+      "evidence_sha256": "7b12c6e0bff7cd664905885b9567b0b2824a4c2a2e2807d30d1929a23a38cfa1",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            522.31,
+            554.77
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1VpDnYjEPU": {
+      "evidence_sha256": "208906946da7cac6f2c5275e52fc735743fb8bb56de4652c22341e1574980f12",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.0,
+            4.78
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            121.44,
+            141.12
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            183.99,
+            202.15
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1W14qzhEtA": {
+      "evidence_sha256": "9849aa79300f04cab67575d011aba237b5a12ae9e7d5c1c2dc68d3802540de89",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            260.89,
+            295.68
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1W94y1a73a": {
+      "evidence_sha256": "c5b08c70625164913cc2c87262ceb0a22c188e98155815d05a2d16c93884046b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            84.92,
+            127.82
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            182.56,
+            211.2
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1WM4m1173q": {
+      "evidence_sha256": "d0376fe01f8bfb217ff91ae48c3cd12a19ccd1742e7b061cdcf54850c1159e87",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            420.74,
+            556.82
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1X19QYrEJe": {
+      "evidence_sha256": "23d1943801cc2953b1dcdf43811d395e8a9567e6bfb7c9471d263b74be014194",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            247.49,
+            463.7
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            1151.08,
+            1189.35
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1X4SfBkEAp": {
+      "evidence_sha256": "84751e71b96f6705934af81153561f36be06a2914e2724f132e70aca71201aa2",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            174.07,
+            381.98
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Xc411k7fC": {
+      "evidence_sha256": "f6ed47a6a11bcefe92e33450ab2ffb433efa3ef74108fc946b2d5724a196eb4e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            58.33,
+            88.73
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            156.12,
+            222.51
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            247.51,
+            300.95
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            438.89,
+            497.15
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Xfe9z3Env": {
+      "evidence_sha256": "07514a496acbb1ff7582de58ad020aa6eb3d27c2ec8915ea30442d86bfda77e5",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            131.03,
+            186.89
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1Xh4y1r7gc": {
+      "evidence_sha256": "368eb04d7fddb5b2a0dbb423df7682c5297b7fcccd4469f2e1d8e4c111c201a5",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            119.81,
+            131.45
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1XmaAzfE6E": {
+      "evidence_sha256": "516c46445bb98afe5ef287dac89ec5ab9fda9d69e6e645bbb711ce9ad0a987b8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            1015.6,
+            1092.33
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Xo4Mz8EcJ": {
+      "evidence_sha256": "81ca1afd7f2179df0b04974cd43aa78f6ca24e3f853e05a349efc439c0636571",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            126.51,
+            205.04
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            208.6,
+            256.98
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            337.96,
+            434.38
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            447.52,
+            531.63
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            582.15,
+            629.35
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            662.35,
+            755.83
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Xoe9zkEVT": {
+      "evidence_sha256": "7acd682e78dd0d36068f2a997b9d3b790357f1dd7d1ba209e5f5e653284938fc",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            79.5,
+            315.78
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1Y5kMY9ELd": {
+      "evidence_sha256": "b184694da0bb56188f58c6b41f684f04edb35de762a9c048dee05b8168af5626",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            34.14,
+            62.5
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            65.5,
+            85.38
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            97.14,
+            131.07
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            134.67,
+            144.87
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            210.98,
+            236.32
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            236.32,
+            241.64
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            243.2,
+            267.68
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            279.43,
+            318.79
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            337.83,
+            341.83
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            341.83,
+            367.18
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            373.14,
+            387.3
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            390.58,
+            411.1
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            479.92,
+            489.64
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1YDaW6MEbF": {
+      "evidence_sha256": "839b0b0dce15220e146c7cc2f2561fa7c9a221aee1ede54f5fd37f4a0fb27ad9",
+      "hold_ranges_seconds": [
+        [
+          334.53,
+          368.02
+        ],
+        [
+          1031.32,
+          1063.15
+        ]
+      ],
+      "cautions": [
+        {
+          "seconds": [
+            527.82,
+            665.73
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            962.16,
+            1106.64
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1YR5EzbEv9": {
+      "evidence_sha256": "02abe9494993b36f29a10495e2494d031d57d7a7e6fedd1e911c006d8d826538",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            242.64,
+            316.92
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1YVkMYsERR": {
+      "evidence_sha256": "349a1bf2352dd0cc46a4bbdea7c5c1fdc0a56faa4c55c670d1958ceee0a5ace6",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            140.43,
+            173.83
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Yf421f7rT": {
+      "evidence_sha256": "be605957617b6ce263fd634ed86f41065e07c48f951acf4c62987fb831fa54e3",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            318.33,
+            394.99
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1YiNbezEEP": {
+      "evidence_sha256": "8d1e6c1bd8839fbd32115ee4de324746ff31ac8512ada38d2dbd9b4e4ac352ba",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            92.62,
+            201.28
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            265.93,
+            327.03
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1Ym42157sK": {
+      "evidence_sha256": "2ea8d3ec6403bc6fb0ea925542d4723fa24652aafff0b22fb0d93aeb282cea8a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            16.62,
+            57.98
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1YmxkewE96": {
+      "evidence_sha256": "63ed2d0d0f5707e1647f8db41356323fa3f73af4542af3967b30e14101210b45",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            284.0,
+            315.2
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Yu411A7hu": {
+      "evidence_sha256": "f37da502b3f1c6b05a284a83d181bd29fa445eaebfc3186d6559707713661cfc",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            173.15,
+            226.208776
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1Yx4y1f7Fe": {
+      "evidence_sha256": "2ca672cfa10e06966c3cfa7b719ab4a3855e5b26dc6310dbae989920cf762d85",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            235.58,
+            403.69
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1Yz421y7aa": {
+      "evidence_sha256": "df3cfb915fed0211d1876e90805d78d6f6e96bf64c1e391640ec21635cf406ee",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            126.09,
+            206.4
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1ZD421g7x9": {
+      "evidence_sha256": "41c6d865d8be695b330c0a1def881ec29b1ded6245b1d2e474ba09623010c9bd",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            374.84,
+            504.66
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1ZHhRzyE16": {
+      "evidence_sha256": "8148ea41e09769d93fa8e56721365927daf701767e49493bab0749c7e0e8089c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            236.87,
+            378.35
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1Zh4y1H7pn": {
+      "evidence_sha256": "721381ff9d78f28ed4ecaaa9d0cb09f9388f26dd8afa62c8c9990dc9d67025f8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            110.77,
+            237.64
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1Zi4y1h7he": {
+      "evidence_sha256": "5c122f62bcd75203287a3330890a45853499eb9d96a157e1f95057f6166305a2",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            83.29,
+            131.94
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            331.66,
+            411.32
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            454.04,
+            491.12
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1ZiK6zrE3x": {
+      "evidence_sha256": "53c063d9abc9cc7bf33189198aeaa2c952b96cabd50d46cc40648d6fd34b5d6b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            457.08,
+            653.61
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1ZuBQYGEN9": {
+      "evidence_sha256": "7ec0701d8ac72caab353bd8afcaaafba3617ed7d1a6ca2a61bdd1a2b9acf2193",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            67.34,
+            94.0
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1Zx2wYdEHs": {
+      "evidence_sha256": "eed8e2464315ef971d6fe30d0f3de5ed3a25b73b3b742326f5cf241dd7100c57",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            37.86,
+            74.89
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            152.85,
+            215.33
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            426.73,
+            501.24
+          ],
+          "kind": "health"
+        },
+        {
+          "seconds": [
+            645.66,
+            679.1
+          ],
+          "kind": "health"
+        },
+        {
+          "seconds": [
+            725.78,
+            758.96
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1Zx2wYdEsV": {
+      "evidence_sha256": "ebb22d2b14c2acb39181d34eb09b55816d49fec037f149b6acf813a81366922a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            70.07,
+            101.99
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1Zy411v7pY": {
+      "evidence_sha256": "f587578d953501a3332f598dcb6771ea1e3cf7e444dbcea21581640e19efb19d",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            164.62,
+            226.34
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1Zy421i7nu": {
+      "evidence_sha256": "9696b8dc0d802478cffd0600e8afa97e7f3440b36a9fd486ac2a704940e34ef8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            209.22,
+            316.84
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1a6421Z7LE": {
+      "evidence_sha256": "27c44191858d7f1a150859e7d4f72a442b9e130c1fe165e341fcc370ee37a4ec",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            47.38,
+            95.2
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1a64y1P76h": {
+      "evidence_sha256": "08386e61b81003a896cf47083d490bed959ac5b4c4a443cb1be57fa824c05783",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            112.06,
+            174.12
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1aE4m197wS": {
+      "evidence_sha256": "508fc8235bb6c0631603c8564c9b536ce167af93d1f2ae1228d6ffdb5ec998ac",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            189.64,
+            272.28
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            357.49,
+            388.21
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1aF4m1T76k": {
+      "evidence_sha256": "d245d8ea4664a518af8e375f956276c501b5b1bf7b195f794725bb398746cf24",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            286.86,
+            322.22
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1ai421d7ns": {
+      "evidence_sha256": "968fe48a906e37cfdeddda6dcaa8f52a297bf48bae7bd6aa5a0466ed2babb5cb",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            43.32,
+            61.68
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1ai421v7Yt": {
+      "evidence_sha256": "5d1f79c46e04b0720befb748ca96158fca838602350ffe698e6b16bd384bd5fc",
+      "hold_ranges_seconds": [
+        [
+          191.99,
+          194.75
+        ]
+      ],
+      "reason": "成功率百分之百是反问前的夸张，保留随后的失误与适用性分析。",
+      "cautions": [
+        {
+          "seconds": [
+            153.79,
+            183.31
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            187.43,
+            224.35
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1amcTztES5": {
+      "evidence_sha256": "40fbc7aacc699f6154d9f0cfe82882c961731252bd0fa7c68db2a5b28d24f4a8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            767.58,
+            979.26
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1aw411179M": {
+      "evidence_sha256": "460c8888ce8bc47917c64d039387f320e5c77b38e37a5eb1bcb9a487a4814a19",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            715.74,
+            812.74
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1ayeozEEWJ": {
+      "evidence_sha256": "6dac6f772b7835d81f6ae38c4d839609be9d4a63b7f37dfba3fdb3e26fc61420",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            509.83,
+            672.36
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            1518.07,
+            1832.24
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1az421U7kk": {
+      "evidence_sha256": "ae03799d7a889e496af5a95a6bd9462010c1dd3607e9f9f8b24f545383febfee",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            59.37,
+            133.83
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1bMCjBPEAV": {
+      "evidence_sha256": "38d77e146badee3caa4e9fecf247f5d4d633b780894585d2a9848744445d74cd",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            106.9,
+            145.54
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            186.47,
+            243.26
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            265.86,
+            322.0
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            333.34,
+            446.98
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            584.17,
+            644.54
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1bPRJY5Eni": {
+      "evidence_sha256": "92e78e6e29960bf22bc95fcc2351fd5f7a64ff03cc383fb934d10568b4f88369",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            272.49,
+            363.57
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1bS421X7HA": {
+      "evidence_sha256": "1b05c78dcaa5c1c3d23eb93225f61d8e0a22c445edbef12689f910545db31866",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            530.46,
+            576.4
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1bZRqYcEN7": {
+      "evidence_sha256": "e223103233117874f7baf1b203dde4adc9d90b88964632838571f48263b33258",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            63.03,
+            73.03
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            80.44,
+            86.4
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            162.52,
+            195.71
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            232.08,
+            266.04
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            266.04,
+            281.73
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            365.05,
+            366.61
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            458.48,
+            465.2
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            482.69,
+            483.17
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            598.2,
+            622.48
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            683.52,
+            684.64
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            715.08,
+            744.4
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            780.82,
+            797.93
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1bcKoz6EoB": {
+      "evidence_sha256": "f871eedf4fd39d587c109f54d610c9fb96b0317b5f4fa936c5714f377b9e8b49",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            100.43,
+            132.07
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            170.0,
+            232.02
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1by411B7VL": {
+      "evidence_sha256": "0e2affae2d6f4f4c713f92c0adfeee26d4d06f01396d9fcfc83b96b9b7b256e0",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            206.96,
+            258.33
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            258.33,
+            295.51
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1by411Y7QH": {
+      "evidence_sha256": "809ac70afc96e67f2c3ea66413dda36e822258fc4c039dab60c741169ffc6998",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            318.43,
+            368.58
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            591.03,
+            641.27
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1c2XCBxE62": {
+      "evidence_sha256": "cc996e4b9b8c0bf66aa3d97fd9c5b6a80b076dda937b9400e54880ca9259d35a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            401.44,
+            437.56
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1cD421V7Qw": {
+      "evidence_sha256": "c14dc3f1bdd53aa4163355bf8dff56114ed897c6db5559f121942df43d31f891",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            113.37,
+            165.98
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1cM4m1Y7f3": {
+      "evidence_sha256": "a6e944dd9aeebe8ce71f1cd6f554149b34579ffcb44ad2fcb3d9f581fd19edf2",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            311.28,
+            361.7
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1cT8gzWEST": {
+      "evidence_sha256": "de8e990071983edaf11c9fed6bcab278d1b346f8bd4f4586b725a5c664c4f04e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            141.95,
+            194.27
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1cXSNY2EKP": {
+      "evidence_sha256": "90e686275f26c53e59adf8a26c7edde783a41492d2bee972cfdbd474d843ce9e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            50.5,
+            84.41
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            110.98,
+            136.88
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            208.22,
+            223.22
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            416.79,
+            424.46
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1cYsfeXEab": {
+      "evidence_sha256": "7502808a493434097b6bbe2d951597cb16f30697085ca78f3d5842c29b76016d",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            161.38,
+            237.98
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            360.81,
+            424.22
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1cgnnzfEz3": {
+      "evidence_sha256": "0758c71c693b8d802ef32abd7c1e87b1b44f07bc79a9ba60435ee14fbc43db81",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            170.62,
+            206.22
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1crFTzBEK7": {
+      "evidence_sha256": "309f168cde30ddfbd463e1db88dab2a5554c87dc9db7bdac080f3ec9f7335a28",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            189.6,
+            229.4
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1cv421C7pD": {
+      "evidence_sha256": "07b2e241fb2ae1cbdc2b944535047ad6cc982e5a7ac2398fe7c6afe8bfba578a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            121.9,
+            203.35
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1d7Y7z6Ecu": {
+      "evidence_sha256": "b0460fd87495120d68e328b875579efceaf00a7e04f34ffceeaef7e3d59e0c68",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            226.34,
+            293.21
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            386.0,
+            415.08
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1dDxZeLEaH": {
+      "evidence_sha256": "b1c69d4e14eb7045027420c62262f84469d020e0b64a38b6cf33b3ed717b8f28",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            201.66,
+            250.1
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1dKc2eEEqL": {
+      "evidence_sha256": "2ff619448fa046f987143b31b6c7367ee90c004c4c90b1075e063f706c257e81",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            60.03,
+            95.13
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1dfQxBbEsP": {
+      "evidence_sha256": "669e97073c260433c309917e3ac2e10c7dad787e680d075d262974c59d71a060",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            150.82,
+            206.46
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1dh4y1S7W4": {
+      "evidence_sha256": "e350248fdbda289e02e076674adcb2dda5571e86680b421357f928bdb0f39ea1",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            108.5,
+            148.02
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            232.09,
+            289.76
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1di421S7L3": {
+      "evidence_sha256": "0a11270669c062ed04ae3c64bc854dc9561074405fe26d43149bab5de3695b81",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            418.08,
+            511.34
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1du4y1B7wa": {
+      "evidence_sha256": "2c24ac86ab0d3988b6caf09feaf9930f8f2ab653f9975875985deaa7baac5703",
+      "hold_ranges_seconds": [
+        [
+          60.0,
+          65.0
+        ]
+      ],
+      "reason": "自动摘要只保留了反问，漏掉随后否定；保留其他压抽说明。",
+      "cautions": [
+        {
+          "seconds": [
+            60.98,
+            100.72
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1dy421b7Ru": {
+      "evidence_sha256": "c676005685571e1e75781dc6920a6c2aa8cbfb86c4252b75bd5aa80c45eee242",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            180.22,
+            234.19
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1e4421S76x": {
+      "evidence_sha256": "461a92467581ce37d210b6984b7133b1b64c9bb60e02122fa79375e30b467b18",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            22.79,
+            122.61
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1e76uY9Eeb": {
+      "evidence_sha256": "380bbccc98a3518819b92be7569859986636661819fcb4d4ae813134d8bf322c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            218.18,
+            258.82
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1eH4y1Y7si": {
+      "evidence_sha256": "1a1d272e4a3998f2133902b881b73babcf788b19251d2ee55f3efb72abb212be",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.72,
+            103.02
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            362.26,
+            470.2
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1eqUPBWEk1": {
+      "evidence_sha256": "6ea60f5b804b67b4573a6559270badc35f3bc91c6c4bdf6d665cabafc99a13fa",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            59.88,
+            112.11
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1er4y1o7Ry": {
+      "evidence_sha256": "d613275eb7986432da7123ab98f0fc8e2d5b93c6aaf2e200fa2f95a07d660bfa",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            233.19,
+            361.18
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1ez421i7pX": {
+      "evidence_sha256": "7961f7c8587004735a624958d67c3ec8fbefb4cacd73de29b9ee3399bd9e870f",
+      "hold_ranges_seconds": [
+        [
+          240.07,
+          241.47
+        ]
+      ],
+      "reason": "涉及手腕损伤的夸张引语不作动作证据。",
+      "cautions": [
+        {
+          "seconds": [
+            70.34,
+            79.82
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            85.18,
+            102.72
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            237.55,
+            250.31
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1f38gzSEyL": {
+      "evidence_sha256": "94367ecdfc8d50bd3f98330e53fd8f6df87a37f864248eaa061c38b66c58bf65",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            230.36,
+            300.24
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1fJdZY6EMy": {
+      "evidence_sha256": "500c653ca935c11886a7f25f1aae732cac19cdaed4928e63a786a788ce27ff93",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.0,
+            63.8
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1fLnnzsEr5": {
+      "evidence_sha256": "8b0e6a7ee7635c8d1ef85c702bf088515eda08c91c67bfa4a2fe22e97675386d",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            160.01,
+            180.41
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            204.93,
+            249.06
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1faFoe7EXF": {
+      "evidence_sha256": "fd00c4476988b8f15f5555eb7d6c7cd27cb310e4ff1118ece7bc8e18879fed49",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            238.43,
+            274.84
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            392.57,
+            441.93
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1fi421673F": {
+      "evidence_sha256": "33090af943c82c1cb405d8f892f0a398ce4a13c0261211292c6b1d8d78a0384f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            359.34,
+            414.18
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1ft421A73A": {
+      "evidence_sha256": "ef1f2bb0696e75fd0a0ac54ed78404e6359b6c51447d6ae8b99f18292ece587a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            20.98,
+            64.42
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            201.1,
+            272.24
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1g2LEzZErN": {
+      "evidence_sha256": "a9e651e7645e659eedcbfe17404cf9cdafcbc0f0fe57d95811fc0c3ef2669266",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            213.51,
+            246.11
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            576.46,
+            696.98
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1g6421u77h": {
+      "evidence_sha256": "e7a6755ff807cda55a004a1458eba76a8d6b62d6f27a5ac5d50bdb7e4f1b0510",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            200.64,
+            311.08
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1gGojBBEQD": {
+      "evidence_sha256": "ff0b44bb4ae8af0388f25d66aed7c150426b4c6e3f1ce292177d2eb49cd780f9",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            91.1,
+            176.83
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            378.7,
+            423.79
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1hQ4y177QA": {
+      "evidence_sha256": "86c089b7aaf8af71e663052a7b39eec6e4bb107d48292b10b735b0e5b00d3740",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            146.16,
+            263.18
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1hXyBBqExF": {
+      "evidence_sha256": "3e4e2f1cf232af65b7805783e286563d03034db1deff222c8b2e851257bf1fcb",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            189.36,
+            279.28
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1hZpszFEGw": {
+      "evidence_sha256": "f67bbae0f4287b03a5fecaec285c64911caf2352e4b95f046bfd8c19ddf2f038",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            159.78,
+            209.18
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1heK8zPE3G": {
+      "evidence_sha256": "b5d4c99c89ddf302e2c0313f25bb072e46f69fdd2e105daa0b29e064e671b436",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            179.54,
+            292.61
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1hrc5zyESG": {
+      "evidence_sha256": "a7ee51adfa4a633ce0d6fbfa7e385b6fdcc9cdaacb5901856ca3e97bb7eb6614",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            330.94,
+            392.57
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1i3rPYjE6V": {
+      "evidence_sha256": "7c28da394b6a2d8ed88899a47d4dadd39080bb7877dec0ba0dc7bd3a5b3bc245",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            140.64,
+            173.11
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1iDBKY2EKG": {
+      "evidence_sha256": "27db7faa5ac4de9dab405380a83a9804222760e795a739ccbd2cadb9a5d30421",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            396.06,
+            438.34
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            609.59,
+            637.47
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1iK421h75i": {
+      "evidence_sha256": "b2dc2057e81afcde8a73822978d730d73b7f635c4c24e90623a28da94c17ccee",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            8.65,
+            114.51
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1iKE3zXEMG": {
+      "evidence_sha256": "678873e1a59ccd40abfe49f69532cdec222b8239d942f4db0676d274630692e9",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            264.0,
+            326.36
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1iN411x78r": {
+      "evidence_sha256": "398143f76a1e8679673f9ff6af2081f67ba801ba18355c48767b1f22ad54b7f8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            32.7,
+            49.26
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            281.24,
+            294.24
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1iX2wBmEex": {
+      "evidence_sha256": "065f38013467f70d1de5524ac12a2312a154e946903c972cd97cbff7473bd465",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            65.63,
+            91.63
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1ip4y1R7p9": {
+      "evidence_sha256": "b5f7c2d4c87ae3acbeb5ae8fdacf8eab3497b2ac81c3650ae34b8949eba39193",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            35.5,
+            85.56
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1iz421B7X8": {
+      "evidence_sha256": "79a032e7ba1d3979a04194dea3fede4418e331d6eefa96ae0b79c4fba7b3941a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            118.63,
+            186.46
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1jC411J7ni": {
+      "evidence_sha256": "73d901a45da78d83c8fff60cad082b076e5267a7f5ba469150017ab534ac05ab",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            31.82,
+            78.3
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1jGJhz5EwL": {
+      "evidence_sha256": "43077e8a1573bf6eaf006c2a9d7c5594993e4b69991ebfe4c7ae293af5048be1",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            308.82,
+            380.88
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1jHsiz3EtD": {
+      "evidence_sha256": "d1070d5f7fe2f54f4a41d1f6af9d4dd2368001f1153c462c8caec60e0b4624b9",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            284.68,
+            324.16
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            500.65,
+            590.58
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1jJ4m1b7Wm": {
+      "evidence_sha256": "8361fbd528f276fc30d59cd85b50ec235bbfaed6fc775f1618e0bb9a5ef6104b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            92.85,
+            142.75
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1jL411Y7Bd": {
+      "evidence_sha256": "7d13b25facbddd4431d6673de61e30816d174538e0a366c253619bf7534af423",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            97.81,
+            210.22
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1jN411Y7Am": {
+      "evidence_sha256": "fee5c36ac2f021fbbfe377f7733a04db8e72aec2baa6de964e3826144325c8e0",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            57.71,
+            76.39
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1jSCsBuEER": {
+      "evidence_sha256": "afff498d43c7609075460299c0e3f25b933d553877ae28e578e55db5f2b81b94",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            229.21,
+            264.84
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1jbZbYfE9t": {
+      "evidence_sha256": "6bda17b68c8be7a7934a10144438fc6bace07414f3afd2517d6ad0b7587d4fbd",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            307.58,
+            384.75
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1jdeGzAEtL": {
+      "evidence_sha256": "4a705aaf97867e67d63f39a683247fd6c41c86661f1004b5a6f29a05bd35e91b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            53.09,
+            100.62
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            261.98,
+            302.42
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1jhEvz9EjL": {
+      "evidence_sha256": "97d15af16cc86fa7c212c37dd639a0ffdab727050e5188d067c37c7eaa3db520",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            217.56,
+            502.57
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1jjwmesEHs": {
+      "evidence_sha256": "36cc7ffa5a7607ccdb6669d69ff622bc008fccf1453996da599f63e81e84499d",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            447.69,
+            514.44
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            532.02,
+            596.72
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1ju411b7kh": {
+      "evidence_sha256": "d5da8f2c5bf85c6da766266e95b309bed699eda504fbd02b8b687ed9b0c7b225",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            85.11,
+            196.21
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            196.21,
+            303.2
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1jw4m1a74Q": {
+      "evidence_sha256": "b59bf5dfd77b781b53925672a137831dcf74f77adaeca8f762870f34c0377f32",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            159.62,
+            232.29
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1jz421i73z": {
+      "evidence_sha256": "ee60b45fd929a897654d66c0017bd863c2d7050bdb47768d1a5fe224474072ad",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            121.46,
+            187.97
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            397.33,
+            418.57
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1k8411D7Ts": {
+      "evidence_sha256": "d240df05bb9ea8bcc1c113d0788d395d95f03386f2e11d263151059efbeaf947",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            40.58,
+            80.34
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            98.18,
+            145.18
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1kVdZY1EwG": {
+      "evidence_sha256": "0ffaa2af3ebb9b94541da730424f7ec2a37799c87940761f90b68f55d4c40014",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            239.21,
+            335.68
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            755.44,
+            845.19
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1kVq8B1E8R": {
+      "evidence_sha256": "57aec712767208ad5c5794fb4cf8eeaba42574eb729aa0b7c98dc132f7259142",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            457.03,
+            493.54
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1kc2UY8ELQ": {
+      "evidence_sha256": "f9a6c7fd013f2ff1a687b427c870ab9c7063258a880dc1cba0e9ac5db15d5409",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            198.98,
+            280.32
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            407.18,
+            499.59
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1keSEB1Ew9": {
+      "evidence_sha256": "1081309c22877f7d823f83e223f95f8853988c9d9dd6dcd84c9fb5b08d6c6ac3",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            471.18,
+            516.83
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1kftBzeEDc": {
+      "evidence_sha256": "b7a20e9637d881fbe55ed90dd733479a2359c410d116993b66f2c5505f97a87e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            265.57,
+            297.84
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1kj411a7yC": {
+      "evidence_sha256": "2ad5b6ac325b0f69ecc992bbcc036d978d883cac0ccb1567bf41b93c67c01ace",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            57.43,
+            98.38
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            107.17,
+            131.69
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1knWszEEV5": {
+      "evidence_sha256": "11ad7846b085fde7cda33046e9e542e9c4bdd466febdb7cadd9e687f84de2828",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            106.12,
+            130.36
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1ks421w7Cj": {
+      "evidence_sha256": "a6657e2fef30952e8ad9eee849a9f34a0aa9f8ec44366d31f47e4570a286ff2a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            42.55,
+            139.09
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1kxBeYiEBJ": {
+      "evidence_sha256": "13b23d9e1ba0a9edc4c8527bcdec8943f8682c1c989aebd4dcba4d52c9e69c24",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            177.1,
+            245.39
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1kz421i7cj": {
+      "evidence_sha256": "dd0e28af3219dc8e0b16430c856edb51571707b5e75b8d5248bbbfdf44a1bda1",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            144.05,
+            256.23
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            342.74,
+            399.62
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1mL411Q7QA": {
+      "evidence_sha256": "ed34e6d50bb0fd03bd69ebabd3f2a36c5eab3809df0cc362b856e3a0a284be69",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            2.32,
+            32.64
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            69.69,
+            118.69
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1mS421X7sN": {
+      "evidence_sha256": "b8d7e8ccfc864602e53dc388ca6046434e0b048f1a152cf55e9678332965268e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            174.41,
+            205.72
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1mZ1eYcERc": {
+      "evidence_sha256": "a59bdf71d6855485eaedcde361a0cd021dcbb8bc5924cb2ea2346f71d606ea01",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            1.62,
+            14.62
+          ],
+          "kind": "health"
+        },
+        {
+          "seconds": [
+            47.18,
+            75.49
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1mudzYvE2K": {
+      "evidence_sha256": "5e2eb37f245098573f924c88bdc5f8bcf71001398ade2d119ffd78ddae9591f7",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            4.87,
+            9.47
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1n8SxBaE4M": {
+      "evidence_sha256": "a819159b3ce7e605ed17b5e861cc8c27eb3ac54eff2c0fd78b585d3a28b18d00",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            236.6,
+            299.18
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1nGnnztEmA": {
+      "evidence_sha256": "2b5515c444dd257a8acc43136760f32f9f57e0a11593f3c173fe8c2dbd4c9390",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            165.08,
+            214.36
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1nJLUzZEyK": {
+      "evidence_sha256": "e36bfbfb162b68e22b21de743c08ce58a809ffbe1322aa3dea8620e4add9c6b9",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            13.6,
+            50.6
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            533.83,
+            610.24
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1nKu2zMEai": {
+      "evidence_sha256": "814d9c0d42142b82d86e626e58998fcada694177068b228c34f61fb19af1a18f",
+      "hold_ranges_seconds": [
+        [
+          574.5,
+          575.78
+        ]
+      ],
+      "reason": "受伤保证无法从这段口述成立。",
+      "cautions": [
+        {
+          "seconds": [
+            568.38,
+            575.78
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1nMSZYtET7": {
+      "evidence_sha256": "13d2ce4ea4bc311fc9b79c4e92e46290ad1eea5bc58cff6fa3b70136a2035be3",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            42.0,
+            73.92
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1nTpb66Eou": {
+      "evidence_sha256": "26594a6b437313ede21dd5ceb7671388f64e2869ba9fcebc2dd0e4fa5eda416a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            93.64,
+            137.68
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1nWQAY1E5M": {
+      "evidence_sha256": "39fa3c0c911ecadbbe052fefd833c774f9a7e653928ea46953284eeb3a714df2",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            124.22,
+            161.62
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1neBsY3EUb": {
+      "evidence_sha256": "f030f41e0d64ec5111f1435a457f1f30fe986e236e21d4d535c3d5f1a3057e20",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            70.2,
+            128.63
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1ngnnzfEBD": {
+      "evidence_sha256": "d209fb83ad655c630912ae1af6d08e5b1bc134ac014cb6cd37eddfe4882b444c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            98.36,
+            180.03
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            180.43,
+            303.62
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1ni421k7VR": {
+      "evidence_sha256": "5cbfdee266071bbbf4ddddaacedbcda2687c0bfd3ea236ea216f05b0000f5c5d",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.91,
+            14.91
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            31.79,
+            63.67
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1nvsfeHENA": {
+      "evidence_sha256": "2153cb0245ee41a3d0ec1335fcdd6f35101bc2edb185807f25822004713aa7c2",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            155.32,
+            295.03
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            420.1,
+            543.27
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1o2ERz5EEw": {
+      "evidence_sha256": "c6f7b0ab7abcba1aa2ae3b57a4d8c4291a28e8d0454863a63f3024b25cc28de3",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            251.64,
+            292.8
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            773.75,
+            884.11
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1oC4y1i7Bk": {
+      "evidence_sha256": "4c6e62591a90999266f58e9e43df18627b492dd8ceee5aa12509d4234b540ec2",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            235.42,
+            288.75
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1oH4y1n7s7": {
+      "evidence_sha256": "836519d35781f2b5958e084369418a911e7dff0b608cd61e98e24a8552064a79",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            22.23,
+            37.72
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1oNsbebEgo": {
+      "evidence_sha256": "b2f08cb2e2ee3d35c718d6ecbe2adff761d0f5a333db6fa753e8ad82bc751482",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            191.92,
+            222.84
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            465.13,
+            506.65
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1om42137Yy": {
+      "evidence_sha256": "77e0fd12e1da08047fb466818f1a8d4e52c027dd4f7c003fc89a6322794890cf",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            222.34,
+            297.95
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1ow4m1r7X8": {
+      "evidence_sha256": "13f5c1e310e30fd33f433153b6ed65f93a8b19964b6038f0328cfac26088974c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            16.27,
+            82.58
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            113.54,
+            168.3
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1ox5Qz4EaA": {
+      "evidence_sha256": "cc12996e7738a263cb8e6b8d0a5aa134e9641cbba7b8a962c67d6a729db63d90",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            137.42,
+            169.97
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1p34y1V7qa": {
+      "evidence_sha256": "27814b84d56d062ff64d22e6a0db724d5afa6d61ed2ccf36798eeacf0d227467",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            285.31,
+            332.99
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1pAzzYQERY": {
+      "evidence_sha256": "368211df4ef5333de3daa10aa4ef181317551e489a555a286346e37bdd6572b1",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            16.29,
+            68.15
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1pD421j7TP": {
+      "evidence_sha256": "006fdb6f4b1323eb1e5c2da45c7e3db4b0c3a98d91ed253f878ba8df87754059",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            107.32,
+            225.03
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1pgv4BPEdm": {
+      "evidence_sha256": "88b4f93ee442d35df887a60f6d0eb042ca897fd0fe6d0076cccf49d208f0b451",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            67.4,
+            83.14
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1pmARzSEpc": {
+      "evidence_sha256": "98e8639bce197b0bea4a747161a6d9c626b1a0a0e7ae724a4c79ac8e2e74310e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            70.58,
+            91.17
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            109.17,
+            167.42
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1px4y147uG": {
+      "evidence_sha256": "fe532917143ec0942dbdfdcad57a3a3fad4638be796477cecd03716cbb06dc08",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            271.02,
+            323.5
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            323.5,
+            393.28
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1px4y1s7gL": {
+      "evidence_sha256": "9b1a8861f99018f89dbc4b9b681bb0959d5d6ecdcb3e89867be04247425ef2da",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            29.77,
+            53.49
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1q4jRz3EpS": {
+      "evidence_sha256": "5d65e88d61069947bc0f0c36145c3df12a5cdb1919390f673cea82873b557f4a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            237.31,
+            272.89
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            609.16,
+            662.33
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1qP411s7YC": {
+      "evidence_sha256": "1470d78159f7d72d2c253e543d9dafec29786ab5548dee49cf9dc3b3da2a991a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            54.39,
+            335.78
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1qZ421u7C6": {
+      "evidence_sha256": "46b57a67dc350fb30a4ffafc3b50f117bc246adbaca9f94125be83a2608c0a6f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            189.42,
+            253.34
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1qe411B73P": {
+      "evidence_sha256": "58f702a44a7f8f29609caef957e221b5ed1f0fdab121fc316bbc548d54b6fc15",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            130.25,
+            171.75
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1qnYyzpEdf": {
+      "evidence_sha256": "7d115f7b609c9eea4a712cf750352eb7e7e3f4cbf9e745d3e86395a4586e5628",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            582.62,
+            719.49
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1qnrnB9EQR": {
+      "evidence_sha256": "581b6cbebfe26a1e2f673ad4a9646c62d32e21c635796fff3cc0f447278174fe",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            44.98,
+            74.26
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1qw4m1r7QD": {
+      "evidence_sha256": "3a16649e664fbf992ccd9c833b9b21109a5edf6f324ccc8156be6132b276bff1",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            78.55,
+            115.87
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            294.2,
+            381.46
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            458.54,
+            501.18
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1qyPrzMEbb": {
+      "evidence_sha256": "2feca753a5ed42daa4ba54c0a251dcecaf01ba36b92970e2bc6f59e5c57b2044",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            172.62,
+            260.62
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1r2ppeJEZ1": {
+      "evidence_sha256": "8d18cd680f636e0bd749d1a4e099ddadd1c7a1aac4816330eca151d8eacaf7ec",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            96.07,
+            167.31
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1r94y1z7js": {
+      "evidence_sha256": "6b7aec5c8b1f3f592fc096424e14a6cd0d46b471bb510a2b732327c4eaa4279a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            213.6,
+            271.38
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            301.45,
+            379.77
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1ra4y1q75Z": {
+      "evidence_sha256": "3edd15b2eb249a4c4ece3e97ec6314068987a67e8c9dbd0080ed0d5576632604",
+      "hold_ranges_seconds": [
+        [
+          289.32,
+          294.68
+        ]
+      ],
+      "reason": "原词不连贯，与大臂越多、爆发越差的明确说明冲突。",
+      "cautions": [
+        {
+          "seconds": [
+            17.82,
+            92.86
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            243.57,
+            307.86
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1racHesEPm": {
+      "evidence_sha256": "0a457896612d010432f750a9f7b014a3d5b0552e21fbc0c74a527cb5fdd2e435",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            523.07,
+            592.99
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1rc41147r3": {
+      "evidence_sha256": "1d2a3f09dbfe2df4d34147f95e4e87608712c71535dbdf53b0698307ccd15831",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            92.2,
+            113.66
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1rmmdByErr": {
+      "evidence_sha256": "c543377640926322deaa4955f1c9d2dc349bbbb93757dbe20b2a09536c491f58",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            16.68,
+            39.76
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            39.76,
+            90.32
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1rp421d7om": {
+      "evidence_sha256": "12e8bfa449b8cea5ef948738399162d7ea6c15d9640aeace5f07f5d599e8e356",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            30.34,
+            89.5
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            171.46,
+            231.8
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1rurkYwE8x": {
+      "evidence_sha256": "041dcfc0788dd4a116f7cbe99acd2e6bc9480a0ff851e4e3b4c893edd53a818a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            163.76,
+            251.57
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            425.7,
+            505.6
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1rvG4z4Eau": {
+      "evidence_sha256": "d9269ee64b5b3e6245517f4e5e8de7278b93b2845c7a3455b60240d9a0c5ab25",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            109.6,
+            162.07
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1s6p9zNEzj": {
+      "evidence_sha256": "9126ef0d73b9392911714dcbbc6c0084f6af34ad0c14fe6e29af539f83e46547",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            302.43,
+            361.39
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1s86SB7EDk": {
+      "evidence_sha256": "35f21d09d068d2a1e9424b5fabd43b028f52244b126c381756c8951f41dcfe9b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            8.62,
+            63.05
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            71.37,
+            126.48
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1sBkeBCE6d": {
+      "evidence_sha256": "7f9c9108abc635685734ecb754cab2bbcfc829110da3aa8385717c1517109fc6",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            151.23,
+            257.59
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1sJ4m1x7x9": {
+      "evidence_sha256": "28a4983349fc0c551cde5ec455ce74ed02a01a9494c6d8870d9a359355a0baa0",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.5,
+            77.72
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1saTTzFE1c": {
+      "evidence_sha256": "76a86ddf7504203547f648d140589267546e702dfbb620cd22748594d19bce22",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            130.75,
+            159.18
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1sc42zpExC": {
+      "evidence_sha256": "f69d188020897e63d816e8068149a35cafc7d200059721b28ec09f4ea6d8c19c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            251.84,
+            301.5
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1snZcYhEoN": {
+      "evidence_sha256": "18424f2a50961615956cc71be24ef4ff23d00541a631d26331fd4773b6dc7ce4",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            1541.78,
+            1570.14
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1su4m1F7PS": {
+      "evidence_sha256": "21073a65a1c6ff5a8748c3487f48ce8a842088b14f21f36048e79e068061baec",
+      "hold_ranges_seconds": [
+        [
+          28.3,
+          32.82
+        ]
+      ],
+      "reason": "两步是否能到的前后否定不稳，保留随后的步幅对照。",
+      "cautions": [
+        {
+          "seconds": [
+            25.66,
+            47.46
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            123.71,
+            154.16
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1szHVzSELW": {
+      "evidence_sha256": "a13968dd612f2140d0fdcef9447ba363b5deba8b7f7c155deca5d83aa40715d6",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            89.87,
+            121.03
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1szc8eQEVS": {
+      "evidence_sha256": "2cb698e1442e3a7577529f3a91f7ba74142435008bfa5226bc2c50b0b211c876",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            288.68,
+            327.62
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1tC4y1C77U": {
+      "evidence_sha256": "0fb78bc462c054ac5d8e17bc49c5f4cc51dd38f11d28e592cdb2f1038e9df8bb",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            186.03,
+            236.9
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1tDrUYtE46": {
+      "evidence_sha256": "d55296a1ed16c22280ff13d4e084f8471eb08fd9a7a30ca7c773e13ef8719946",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            867.46,
+            955.38
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1tGwezFEMm": {
+      "evidence_sha256": "a5361dd5983c199d397a88d7e6860af5d7f82e7b361ab0536382fb0bbf77145a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            29.72,
+            57.06
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            102.9,
+            148.29
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1tGwezFENf": {
+      "evidence_sha256": "38389015ea10e5933c1e7f80601fac2cb665b9b901abaf9cd696b088516f8e74",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            52.68,
+            67.2
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            137.54,
+            147.93
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            329.68,
+            347.29
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1tSXnYyEmY": {
+      "evidence_sha256": "43887b6e9b8cceb6ce59ea002041e185def7965b6812f749eb66ecb04e8113df",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            166.58,
+            227.48
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1tVpceYEaB": {
+      "evidence_sha256": "0cd4aeedfb58bd634026051ebe5f7dc65935b383a431b7e463fe61e3bf0e04ad",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            164.51,
+            247.56
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1tgho6DE1n": {
+      "evidence_sha256": "2f80505872c3ff8aeacc98de0efcf9b889fc7dbf9b1ecfd363fb289554e37708",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            522.82,
+            589.48
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1tki1YBEuL": {
+      "evidence_sha256": "28cace543a4fee9433147f2f47654704f8481b53f6a135824bcf447a421b864a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            155.7,
+            219.48
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1tm2WBhErd": {
+      "evidence_sha256": "25db40e4ae9dd383fdf107a19580d54d82dac5c63e595d7509b9da5e6e73d61a",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            34.99,
+            67.63
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            409.96,
+            538.74
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1u34qeLEwd": {
+      "evidence_sha256": "310274f29e426302559346d510b280159ee0d623977d5dc937ba995c252dcad5",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            216.78,
+            282.94
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1uBvfBNEV4": {
+      "evidence_sha256": "6364db242f76b2bbb5b88d313158aae78cf958a3c0ac7ee4e51fb54e91bc197f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            41.82,
+            75.65
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1uD421E7Uk": {
+      "evidence_sha256": "b8a4398f0532e2d127cb3ce89a8be9ed30548e6ac5bd8868b2fc16352c12fc10",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            57.96,
+            125.9
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            598.72,
+            653.58
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1uULEz4E9M": {
+      "evidence_sha256": "d7752b7d0543f00ac721e51c480eceb81635fae4616d4257eb70fd208ca6553c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            365.97,
+            474.07
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            494.48,
+            601.1
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1uhQLYbEw5": {
+      "evidence_sha256": "e718f4fe8b94ff8421d1d9077b26a2ddf35467f49959b6fc989026baa6102342",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            33.01,
+            84.32
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            91.6,
+            107.28
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1uk4y1n7BG": {
+      "evidence_sha256": "d701f5bfd233885b141e5fc86eb1a1b87d27417725a6b108c524e1cb9078b227",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            5.39,
+            49.31
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1up421D7NG": {
+      "evidence_sha256": "d325f16b4a38f6302c3d4104045b6787e256224bef8d2715f44f81f4fcc8f788",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            153.39,
+            195.91
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1up421D7WJ": {
+      "evidence_sha256": "c188314b767caa9782d3a44a3920881896d5a4dc607663a7947eb61de96b28fd",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            18.49,
+            38.89
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            179.67,
+            251.47
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1upjgzKELr": {
+      "evidence_sha256": "243f9670d596dfd32118e08996dd05f42b6bd548ce1e98481ee096ae5f1238cd",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            439.07,
+            546.06
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1uqtGe5Enw": {
+      "evidence_sha256": "e2c777c73e95a895efb47b489d716c17ad5ac636c6202c622bc6a2ed2bee48e3",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            68.77,
+            142.92
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1v142197Vt": {
+      "evidence_sha256": "73e358537a7905fdbc451e57fad44db9210537488a3a339f579e9775ecf64bbb",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            233.38,
+            272.72
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1v6ZaBtEKt": {
+      "evidence_sha256": "6d5a9b2316c8f77bab803f809075a2de6115be219f7ffdfad8526b7e76289f16",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            631.0,
+            718.24
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1v6ZaBtEue": {
+      "evidence_sha256": "74cc68cc155136a3b0bb97be5020ac48b3dc59cbd5061e1867dad4e9aec7660d",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            139.78,
+            177.1
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1vCcTzcEPE": {
+      "evidence_sha256": "5ddff26cf0fa1ace1c3685989177231596932420b65d90a38690b922ccfe8dd3",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            352.31,
+            402.31
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1vFXyB1EjD": {
+      "evidence_sha256": "7b56cf295fee14d7684a548dd402a464dbe339e85c40f53a53c0f4170276bae2",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            105.95,
+            145.65
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            147.49,
+            193.44
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1vc411k7aS": {
+      "evidence_sha256": "39500a62dc408bfbe2fe472a5f74460416419131beacdbeae52679ba2414b2c0",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            42.11,
+            104.3
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            244.93,
+            303.46
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1vecUz7E23": {
+      "evidence_sha256": "0fb314e61f3447bf5203895b6a70ae147b9bee209dd786463bd82cd9b1313b9b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            38.4,
+            54.1
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            219.61,
+            243.97
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            365.48,
+            373.48
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1vx4y1A71t": {
+      "evidence_sha256": "086483c89ece7bc756a52066de5d122d809cef33f67754667a2d7246bf7f06ea",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            123.6,
+            203.2
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1vx4y1e7Kp": {
+      "evidence_sha256": "5ebe2595fb3b9078f08f1b989734ce0b1333e9b133be65bc707b7872d8ae21bf",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            1.81,
+            23.83
+          ],
+          "kind": "scope"
+        },
+        {
+          "seconds": [
+            80.85,
+            154.45
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1w1421t7r5": {
+      "evidence_sha256": "ab37c5e8512ce5a48ae640199591c06cb4b442607eb81d2e57429c20407904b5",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            361.87,
+            453.47
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            653.57,
+            700.28
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            802.52,
+            837.16
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1wEzoYvEBN": {
+      "evidence_sha256": "b9a72bd3bc651bc39e33a2a23d721578238b0e6499cd39f0821b4125f4df1742",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            86.21,
+            186.34
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            337.48,
+            425.43
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1wG4JeDEtk": {
+      "evidence_sha256": "aa75f2778f2dc8163964758125a6c99f780134cf2380c27ea092483b441bebb3",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            86.46,
+            145.02
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1wM4m167jX": {
+      "evidence_sha256": "d14f310f93a7a88decffa825f45851b3e913c461487b635f5a1398bad061a79f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            82.45,
+            108.53
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1wNMQznEF2": {
+      "evidence_sha256": "93cb207cc8f071407a92549482fd4046c1c64c38d7b908ad0ecfc4c510286523",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            129.73,
+            236.95
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1wZqrBLET2": {
+      "evidence_sha256": "013ad5ec0877d15f5b7379d7c8657b320ca481388157fdb733c5b717b790a71f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            206.01,
+            298.14
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1wi421Q7Ax": {
+      "evidence_sha256": "6d9ae740ad2bbb0aed1d126a9f86cad6a570e3582ad6cc76aff3c8fd27063a7f",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            160.0,
+            206.52
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1wm411m7Uf": {
+      "evidence_sha256": "bb68793c87e558b0cfc000cef11dbd09fbc02804bcf183b990e715c82eecec7e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            85.14,
+            146.0
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1wn32z1Ezk": {
+      "evidence_sha256": "3c33e0d02c151d0b8e622cde6e4b17f2f722927c45d93e6b947aba21f54539fa",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            153.03,
+            196.64
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1wzisB8E7k": {
+      "evidence_sha256": "ec9b87e3697be565717b1820de5a34c051c2825e706eea5c483e8ceaaa7aeb88",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            219.17,
+            325.47
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1xQNzzUE4d": {
+      "evidence_sha256": "62a44f22d4cee67728c8da3c94741244a38d5c11787358ac8e12027fb1005f05",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            310.67,
+            405.96
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            567.08,
+            650.16
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1xRyWY8EDW": {
+      "evidence_sha256": "abddc6bef6779158158a363f9a1715851dee5fcdad2c2474aae9e2c0fc3a21bf",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            54.7,
+            108.51
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1xZU6B1Eoh": {
+      "evidence_sha256": "cbfcf46dc60521bba98251afe01e6383591c7f9bceb2e5ce8f36e82b36bc08d7",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            297.62,
+            324.7
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            527.24,
+            555.42
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1xdLEzQERY": {
+      "evidence_sha256": "0e6e47461db80f5e6297122fb6fd5da460972bfd5d95b515b471f78cc2506388",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            262.42,
+            340.3
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            625.16,
+            650.69
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1xj411W7Yz": {
+      "evidence_sha256": "4f59962304df62768f3b6df5e6665e1afcbea66d4d6c2767b7d20373ce56795c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            237.8,
+            291.28
+          ],
+          "kind": "sequence"
+        }
+      ]
+    },
+    "bilibili:BV1xr421s7aa": {
+      "evidence_sha256": "a73923d70f0c37d42f8194ab0ba51d86cd04ac97d642ee2820c43f4cf189a46d",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            2.77,
+            79.1
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            194.29,
+            269.65
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1xs421T74Y": {
+      "evidence_sha256": "4fbc123b485ffec8576e71790653e4ad14068aea45fad91b41ca41005f1779f8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            592.84,
+            651.54
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1xy4beSEqm": {
+      "evidence_sha256": "0cf2339412e80840f3b1021464983639c6008b4cb6be1fc7a10001a14231c3b6",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            1025.32,
+            1124.44
+          ],
+          "kind": "health"
+        }
+      ]
+    },
+    "bilibili:BV1xybQzLEZV": {
+      "evidence_sha256": "66d65537729dc7d6fe17f215c69c1920b9db381a33e9c5d41eea8edca17c3a04",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            144.34,
+            162.34
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1xz4y1M7Lx": {
+      "evidence_sha256": "1dcc59ea833eaba22895d6b0d74ac07f51d45647d0cf06ce1ab951eb02907f76",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            82.11,
+            109.51
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            112.91,
+            122.51
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            152.9,
+            172.38
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            172.38,
+            197.78
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            291.8,
+            335.61
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1y4421F7KV": {
+      "evidence_sha256": "5c685058dbfc0ebda13bcbeb97dba8976eb6faefedcb24cd2ae42affde3491af",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            303.14,
+            382.0
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1yS1AYKE54": {
+      "evidence_sha256": "bcc21879d5c8dd1b17bfab93fab114afa40b296fe3359adcc1be3567bda5382b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            92.58,
+            209.02
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            783.25,
+            853.66
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1yb4y1P7d1": {
+      "evidence_sha256": "64615844974dc0dfc17df8bb6ec4ea7d4f6117eb4a10a5b5a73d121087b174a8",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            103.82,
+            181.45
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1yiR9BfEpb": {
+      "evidence_sha256": "4a369476578d11d5c58aedae7df4725e21bc5030d145deab3a41571cc48c4a7c",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            610.05,
+            641.62
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1yjg6zFEhU": {
+      "evidence_sha256": "dcd95d750e13c27414da51eb6196c2898955a155a13a53651ced12e79c49411b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            9.19,
+            32.43
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1z22wBQEwd": {
+      "evidence_sha256": "4c868729add7285cd132dc9ba53770c57871680ee56d892e9312805899b92fcf",
+      "hold_ranges_seconds": [
+        [
+          656.5,
+          662.14
+        ]
+      ],
+      "reason": "比例句与后面速度、力量取舍相抵触，保留明确的折中说明。",
+      "cautions": [
+        {
+          "seconds": [
+            6.0,
+            144.94
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            162.22,
+            298.12
+          ],
+          "kind": "sequence"
+        },
+        {
+          "seconds": [
+            638.92,
+            696.14
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1z4421S776": {
+      "evidence_sha256": "a46b60b3608b4223a461bd873e0e717ef3a0c179cee837e6874bff9f318fc56e",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            173.34,
+            211.9
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1zFi1B2Enj": {
+      "evidence_sha256": "3c7c03ebda18a5efdaa025011c4d6103798fdc7f460336927fd0cf3e363ed9f5",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            225.95,
+            319.15
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            358.23,
+            432.1
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            659.51,
+            690.34
+          ],
+          "kind": "visual"
+        },
+        {
+          "seconds": [
+            730.38,
+            790.14
+          ],
+          "kind": "wording"
+        },
+        {
+          "seconds": [
+            805.68,
+            847.74
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1zLStYgE6i": {
+      "evidence_sha256": "0c525942442f6f0026e45ea6b1aac15671ef2aca507e92dca2a484748ffdbfe7",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            494.11,
+            541.21
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            1175.27,
+            1226.35
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1zNmJBqEBq": {
+      "evidence_sha256": "35f21d09d068d2a1e9424b5fabd43b028f52244b126c381756c8951f41dcfe9b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            8.62,
+            63.05
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1zT4y1W7Ef": {
+      "evidence_sha256": "1b2b207728237f25f4aa62a10d4cf30922981d46965dcf6af830ba6b7085a8a4",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            143.55,
+            204.69
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            205.61,
+            265.43
+          ],
+          "kind": "wording"
+        }
+      ]
+    },
+    "bilibili:BV1zZ421j7oL": {
+      "evidence_sha256": "007ef648186248c5637da78c7e334ca94c51e2bd7600aca22533f63a1e7b0359",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            1.62,
+            37.42
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            99.81,
+            147.01
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1zZ421y7yt": {
+      "evidence_sha256": "4ee91271bf1670c48772f6d2b2532805b351ba5f7a9956073b6d978017f5b386",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            14.99,
+            67.28
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1zbwezEELW": {
+      "evidence_sha256": "e5cdaaf332a16f45e5acfc96d12ec9b645d2e7d8f80969652f60520610756f6b",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            60.0,
+            189.96
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            625.62,
+            672.34
+          ],
+          "kind": "scope"
+        }
+      ]
+    },
+    "bilibili:BV1zkTTzpE2q": {
+      "evidence_sha256": "7fdaa36542d0509036b92460f5f78e7fe40bf801d80fdd813ae6945878989153",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            0.82,
+            8.42
+          ],
+          "kind": "detail"
+        }
+      ]
+    },
+    "bilibili:BV1znhRzjEEY": {
+      "evidence_sha256": "eb03708536416281542c7ee51edd3654d88140cf4309e9f0df2f2b8a9770dba2",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            28.53,
+            118.14
+          ],
+          "kind": "visual"
+        }
+      ]
+    },
+    "bilibili:BV1zs4uz3Edj": {
+      "evidence_sha256": "881893f86b770f8d652b75ceef8916a58d5ca2c1afa163c72c969f9a726ab6e1",
+      "hold_ranges_seconds": [],
+      "cautions": [
+        {
+          "seconds": [
+            4.08,
+            57.24
+          ],
+          "kind": "detail"
+        },
+        {
+          "seconds": [
+            102.77,
+            152.38
+          ],
+          "kind": "visual"
+        }
+      ]
+    }
+  },
+  "review_fingerprint": "772ca01a73f007f472db5df293b118e017c1e1ae119e495196f28d03ab8dad49"
+}

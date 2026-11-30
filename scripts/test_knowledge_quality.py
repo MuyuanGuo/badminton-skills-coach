@@ -15,6 +15,8 @@ from build_douyin_knowledge import (
     reconcile_updated_at,
 )
 from build_retrieval_index import build_index
+from build_topic_index import build_index as build_topic_index
+from build_topic_index import load_taxonomy
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +39,40 @@ def transcript(text, language="zh", probability=1.0, segment_count=5):
 
 
 class KnowledgeQualityTests(unittest.TestCase):
+    def test_ready_douyin_with_blank_category_stays_in_topic_index(self):
+        video_id = "123456789012345678"
+        item = {
+            "video_id": video_id,
+            "title": "简配版马来步",
+            "url": f"https://www.douyin.com/video/{video_id}",
+            "category": "",
+            "tags": "训练与纠错",
+            "classification_decision": "保留：教学",
+        }
+        path = ROOT / "data" / "transcripts" / "douyin" / f"{video_id}.json"
+        raw = transcript("先等对方做好准备，然后再说。")
+        curated = {video_id: {"topic": "动作说明"}}
+
+        def built(**overrides):
+            return build_record({**item, **overrides}, path, raw, curated, {}, RULES)
+
+        self.assertEqual(built()["category"], "步法与移动")
+        self.assertEqual(built(category="网前技术")["category"], "网前技术")
+        excluded = built(classification_decision="排除：非教学")
+        self.assertEqual(excluded["processing_status"], "not_teaching")
+        self.assertEqual(excluded["category"], "")
+
+        unknown = built(title="课堂片段", tags="", category=None)
+        self.assertEqual(unknown["category"], "训练与纠错")
+        self.assertEqual(unknown["evidence_roles"], ["context"])
+        taxonomy = load_taxonomy()
+        taxonomy.pop("reviewed_video_topic_overrides")
+        taxonomy.pop("reviewed_video_topic_replacements")
+        index = build_topic_index({"videos": [unknown]}, taxonomy)
+        self.assertEqual(index["assigned_video_count"], 1)
+        self.assertEqual(index["fallback_assigned_video_count"], 1)
+        self.assertEqual(index["unassigned_video_ids"], [])
+
     def test_external_douyin_cache_keeps_portable_transcript_reference(self):
         video_id = "123456789012345678"
         with tempfile.TemporaryDirectory() as directory:

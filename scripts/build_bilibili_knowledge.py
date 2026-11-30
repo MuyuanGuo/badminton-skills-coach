@@ -1119,8 +1119,11 @@ def build_record(
     return record
 
 
-def load_valid_queue_transcript(item, transcript_path):
-    transcript = json.loads(transcript_path.read_text(encoding="utf-8"))
+def load_valid_queue_transcript(item, transcript_path, *, reviewed_sha256=None):
+    contents = transcript_path.read_bytes()
+    if reviewed_sha256 is not None and hashlib.sha256(contents).hexdigest() != reviewed_sha256:
+        raise ValueError(f"Bilibili transcript differs from the reviewed bytes for {item['video_id']}")
+    transcript = json.loads(contents.decode("utf-8"))
     media_path = item.get("media_path")
     source_media = ROOT / media_path if media_path else None
     if source_media is not None and not source_media.exists():
@@ -1232,6 +1235,11 @@ def build_knowledge(
     douyin_knowledge,
 ):
     duplicate_index = build_douyin_shingle_index(douyin_knowledge)
+    records = build_queue_records(queue, transcripts, rules, duplicate_index)
+    return knowledge_payload(records, queue, rules)
+
+
+def build_queue_records(queue, transcripts, rules, duplicate_index, *, reviewed_transcripts=None):
     records = []
     missing = []
     for item in sorted(queue["items"], key=lambda value: value["video_id"]):
@@ -1248,9 +1256,13 @@ def build_knowledge(
             transcript_paths = [Path(transcript_paths)]
         transcript = None
         transcript_path = None
+        reviewed_kwargs = (
+            {"reviewed_sha256": reviewed_transcripts[item["video_id"]]}
+            if reviewed_transcripts is not None else {}
+        )
         for candidate in transcript_paths:
             try:
-                transcript = load_valid_queue_transcript(item, candidate)
+                transcript = load_valid_queue_transcript(item, candidate, **reviewed_kwargs)
             except OSError:
                 continue
             transcript_path = candidate
@@ -1275,6 +1287,10 @@ def build_knowledge(
             )
     if missing:
         raise SystemExit("Missing Bilibili transcripts: " + ", ".join(missing))
+    return records
+
+
+def knowledge_payload(records, queue, rules):
     status_counts = Counter(item["processing_status"] for item in records)
     return {
         "version": 1,

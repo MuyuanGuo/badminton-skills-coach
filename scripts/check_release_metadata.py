@@ -13,6 +13,19 @@ PROJECT_RULES = Path("config/feedback_rules.json")
 SKILL_RULES = Path(
     "skills/liuhui-badminton-coach/references/feedback-rules.json"
 )
+PROJECT_BUILD_MANIFEST = Path("data/knowledge/build_manifest.json")
+BUILD_MANIFESTS = (
+    PROJECT_BUILD_MANIFEST,
+    SKILL_RULES.with_name("build-manifest.json"),
+)
+
+
+def require_formal_release_build(manifest):
+    if (
+        (manifest.get("bilibili_build") or {}).get("local_candidate") is True
+        or manifest.get("release_channel") == "local_transcript_quality_preview"
+    ):
+        raise ValueError("A local candidate build cannot be used for formal release")
 
 
 def validate_release_metadata(tag, root=ROOT):
@@ -32,6 +45,9 @@ def validate_release_metadata(tag, root=ROOT):
         project.get("stable_version"),
     } != {version}:
         raise ValueError("Release tag does not match the configured stable version")
+    for path in BUILD_MANIFESTS:
+        manifest = json.loads((root / path).read_text(encoding="utf-8"))
+        require_formal_release_build(manifest)
     return {
         "tag": tag,
         "version": version,

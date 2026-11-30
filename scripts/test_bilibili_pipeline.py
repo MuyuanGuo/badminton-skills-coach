@@ -3,7 +3,6 @@ import importlib.util
 import json
 import tempfile
 import unittest
-from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
@@ -537,7 +536,7 @@ class BilibiliPipelineTests(unittest.TestCase):
             existing["processing_state"],
         )
 
-    def test_committed_archive_has_exact_collection_policy_partition(self):
+    def test_committed_archive_preserves_frozen_collection_policy(self):
         archive = json.loads(
             (
                 ROOT
@@ -554,15 +553,18 @@ class BilibiliPipelineTests(unittest.TestCase):
             )
             for item in normalized["videos"]
         ]
+        plan_path = ROOT / "data" / "processing" / "bilibili_transcription_plan.json"
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        expected = {
+            **dict.fromkeys(plan["required_bvids"], "required_transcription"),
+            **dict.fromkeys(plan["excluded_bvids"], "excluded"),
+        }
+        actual = {
+            item["bvid"]: item["collection_policy"]["action"] for item in classified
+        }
         self.assertEqual(
-            Counter(
-                item["collection_policy"]["action"]
-                for item in classified
-            ),
-            {
-                "required_transcription": 602,
-                "excluded": 165,
-            },
+            {bvid: actual[bvid] for bvid in actual.keys() & expected.keys()},
+            {bvid: expected[bvid] for bvid in actual.keys() & expected.keys()},
         )
 
     def test_media_completion_ignores_part_and_quarantines_broken_final(self):

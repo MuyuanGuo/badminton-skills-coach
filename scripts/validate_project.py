@@ -11,6 +11,7 @@ from evaluate_answer_quality import validate_registry as validate_answer_quality
 from evaluate_answer_packet import load_case_registry as load_answer_packet_case_registry
 from build_evidence_graph import build_graph as build_expected_evidence_graph
 from build_manifest import manifest_bytes
+from bilibili_catalog_validation import validate_archived_plan, validate_current_catalog
 from bilibili_pipeline import load_rules as load_bilibili_rules
 from douyin_pipeline import QUEUE_STATUSES, load_classification_rules, validate_queue_statuses
 from media_assets import load_media_policy
@@ -129,6 +130,7 @@ json_paths = [
     "skills/liuhui-badminton-coach/references/reviewed-evidence-atoms.json",
     "skills/liuhui-badminton-coach/references/reviewed-evidence-signals.json",
     "skills/liuhui-badminton-coach/references/topic-map.json",
+    "skills/liuhui-badminton-coach/references/transcript-evidence-review.json",
 ]
 for relative_path in json_paths:
     path = ROOT / relative_path
@@ -172,7 +174,9 @@ for relative_path, collection_key in [
         raise SystemExit(f"Bilibili artifact has wrong platform: {relative_path}")
     if not isinstance(payload.get(collection_key), list):
         raise SystemExit(f"Bilibili artifact has invalid records: {relative_path}")
-bilibili_rules = load_bilibili_rules()
+bilibili_index = json.loads(
+    (ROOT / "data" / "bilibili_video_index.json").read_text(encoding="utf-8")
+)
 bilibili_ledger = json.loads(
     (ROOT / "data" / "bilibili_classification_ledger.json").read_text(
         encoding="utf-8"
@@ -191,100 +195,22 @@ bilibili_plan = json.loads(
         / "bilibili_transcription_plan.json"
     ).read_text(encoding="utf-8")
 )
-eligible_bilibili_ids = {
-    item["bvid"]
-    for item in bilibili_ledger["videos"]
-    if item.get("knowledge_admission_eligible")
-}
-if any(
-    item.get("classification_rules_hash")
-    != bilibili_rules["_identity"]["sha256"]
-    or item.get("classification_rules_version")
-    != bilibili_rules["_identity"]["version"]
-    for item in bilibili_ledger["videos"]
-):
-    raise SystemExit("Bilibili ledger contains stale classification metadata")
-collection_policy_counts = Counter(
-    (item.get("collection_policy") or {}).get("action")
-    for item in bilibili_ledger["videos"]
-    if not item.get("missing_since")
-)
-if collection_policy_counts != {
-    "required_transcription": 602,
-    "excluded": 165,
-}:
-    raise SystemExit(
-        "Bilibili collection policy partition is stale or incomplete: "
-        f"{dict(collection_policy_counts)}"
+try:
+    archived_bilibili_plan = validate_archived_plan(
+        bilibili_plan,
+        ROOT / "data" / "snapshots" / "bilibili_profile_full_archive.json",
+        bilibili_source,
     )
-required_bilibili_ids = {
-    item["bvid"]
-    for item in bilibili_ledger["videos"]
-    if item.get("decision") == "required_transcription_policy"
-}
-excluded_bilibili_ids = {
-    item["bvid"]
-    for item in bilibili_ledger["videos"]
-    if item.get("decision") == "excluded_transcription_policy"
-}
-if (
-    bilibili_plan.get("counts")
-    != {
-        "archive": 767,
-        "required": 602,
-        "excluded": 165,
-        "baseline_completed": 67,
-        "pending": 535,
-    }
-    or set(bilibili_plan.get("required_bvids") or [])
-    != required_bilibili_ids
-    or set(bilibili_plan.get("excluded_bvids") or [])
-    != excluded_bilibili_ids
-    or set(bilibili_plan.get("baseline_completed_bvids") or [])
-    & set(bilibili_plan.get("pending_bvids") or [])
-    or (
-        set(bilibili_plan.get("baseline_completed_bvids") or [])
-        | set(bilibili_plan.get("pending_bvids") or [])
+    eligible_bilibili_ids = validate_current_catalog(
+        bilibili_index,
+        bilibili_ledger,
+        bilibili_review,
+        rules=load_bilibili_rules(),
+        source=bilibili_source,
+        archived_plan=archived_bilibili_plan,
     )
-    != required_bilibili_ids
-    or bilibili_plan.get("set_sha256")
-    != {
-        "required": "368babeea2f674a3c5112b663fe459c44348f26dc1058b221d5958a669f7712b",
-        "excluded": "8425c4dbc2255a3a96a1f92fd565fec424946ddd78f30585803f90b2d4112863",
-        "baseline_completed": "b42b08214ba7a79785ae6aadb697ef9dd9b22ae6ef6604b9612f97a7fc330ae3",
-        "pending": "ed0d6587024b602e699b27c5d2bb6fdf2e5b8b80064b70f42c08e34cd1634593",
-    }
-):
-    raise SystemExit("Bilibili transcription plan is stale or inconsistent")
-if any(
-    item.get("transcription_required") != (
-        (item.get("collection_policy") or {}).get("action")
-        == "required_transcription"
-    )
-    for item in bilibili_ledger["videos"]
-    if not item.get("missing_since")
-):
-    raise SystemExit("Bilibili transcription policy flags are inconsistent")
-if eligible_bilibili_ids & {
-    item["bvid"] for item in bilibili_review["items"]
-}:
-    raise SystemExit("Verified Bilibili evidence remains in the origin review queue")
-expected_bilibili_review_ids = {
-    item["bvid"]
-    for item in bilibili_ledger["videos"]
-    if item.get("decision")
-    in {
-        "candidate_liuhui_teaching",
-        "review_pending",
-    }
-    and not item.get("knowledge_admission_eligible")
-}
-if {
-    item["bvid"] for item in bilibili_review["items"]
-} != expected_bilibili_review_ids:
-    raise SystemExit(
-        "Bilibili origin review queue does not match unconfirmed videos"
-    )
+except ValueError as error:
+    raise SystemExit(str(error)) from error
 if not (ROOT / "scripts" / "apply_answer_quality_review_notes.py").exists():
     raise SystemExit("Answer quality review application script is missing")
 for runtime_file in [
@@ -473,10 +399,14 @@ bilibili_queue = json.loads(
     (ROOT / "data" / "processing" / "bilibili_queue.json").read_text(encoding="utf-8")
 )
 validate_queue_statuses(bilibili_queue["items"])
-if {item["video_id"] for item in bilibili_queue["items"]} != eligible_bilibili_ids:
+bilibili_queue_ids = [item["video_id"] for item in bilibili_queue["items"]]
+if (
+    len(set(bilibili_queue_ids)) != len(bilibili_queue_ids)
+    or set(bilibili_queue_ids) != eligible_bilibili_ids
+):
     raise SystemExit("Bilibili processing queue does not match verified candidates")
-if sum(bilibili_queue.get("counts", {}).values()) != len(bilibili_queue["items"]):
-    raise SystemExit("Bilibili queue counts do not sum to the queue length")
+if bilibili_queue.get("counts") != Counter(item["status"] for item in bilibili_queue["items"]):
+    raise SystemExit("Bilibili queue counts do not match its processing records")
 for item in bilibili_queue["items"]:
     if item.get("platform") != "bilibili":
         raise SystemExit(f"Bilibili queue item has wrong platform: {item['video_id']}")

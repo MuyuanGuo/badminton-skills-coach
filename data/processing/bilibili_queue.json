@@ -1,9 +1,9 @@
 {
   "version": 1,
   "platform": "bilibili",
-  "updated_at": "2026-08-01T17:35:13.774710+00:00",
+  "updated_at": "2026-11-29T19:25:24.633139+00:00",
   "counts": {
-    "transcribed": 602
+    "transcribed": 606
   },
   "items": [
     {
@@ -6800,6 +6800,79 @@
       "transcription_isolated_at": null,
       "last_attempt_at": "2026-07-29T01:56:32.921977+00:00",
       "media_validated_at": "2026-07-29T01:56:42.355068+00:00"
+    },
+    {
+      "platform": "bilibili",
+      "video_id": "BV1ADeA6vEMY",
+      "evidence_id": "bilibili:BV1ADeA6vEMY",
+      "url": "https://www.bilibili.com/video/BV1ADeA6vEMY/",
+      "title": "反手过渡球教学！小吉祥物冰吸乐乐上线了！羽毛球反手直线斜线丝滑过渡！",
+      "description": "反手过渡球教学！小吉祥物冰吸乐乐上线了！直线斜线丝滑过渡！",
+      "category": "",
+      "tags": "上B站看播客；体育；反手过渡斜线；反手过渡球教学；反手过渡直线；羽毛球教学",
+      "status": "transcribed",
+      "classification_decision": "保留：用户确认合集",
+      "classification_reason": "用户确认合集该B站视频必须转写并进入知识存储",
+      "classification_rules_version": 3,
+      "classification_rules_hash": "4f7f09a6e62a58e4f26a2cc60d04f42192008d7c1aac3c48ac1ec1d5b9dbe32b",
+      "origin_verification": {
+        "status": "verified_collection_policy",
+        "verification_tier": "user_confirmed_collection_policy",
+        "methods": [
+          "verified_uploader_profile",
+          "user_confirmed_collection_policy"
+        ],
+        "verified_at": "2026-11-29T18:49:10.924242+00:00",
+        "signals": {
+          "video_id_matches": true,
+          "uploader_profile_matches": true,
+          "canonical_url_matches": true,
+          "publisher_text_names_liuhui": false,
+          "dedicated_origin_tag": false,
+          "duration_valid": true
+        },
+        "source_metadata": {
+          "uploader": "大G羽毛球",
+          "uploader_id": "1423436652",
+          "title": "反手过渡球教学！小吉祥物冰吸乐乐上线了！羽毛球反手直线斜线丝滑过渡！",
+          "description": "反手过渡球教学！小吉祥物冰吸乐乐上线了！直线斜线丝滑过渡！",
+          "tags": [
+            "上B站看播客",
+            "体育",
+            "反手过渡斜线",
+            "反手过渡球教学",
+            "反手过渡直线",
+            "羽毛球教学"
+          ],
+          "duration_seconds": 540.77,
+          "upload_date": "20260917"
+        }
+      },
+      "media_path": null,
+      "media_validation_version": 2,
+      "media_duration_seconds": 540.77,
+      "media_codec": "aac",
+      "media_sample_rate": 44100,
+      "media_packet_count": 23289,
+      "media_decoded_frame_count": 23289,
+      "media_decoded_samples": 23847936,
+      "media_bytes": 5557620,
+      "media_sha256": "010c2d51b85ec594634602a33cdde42bdc69aba35daa658f23ffedbaeea279da",
+      "duration_seconds": 540.77,
+      "attempts": 0,
+      "error": null,
+      "error_stage": null,
+      "downloaded_at": "2026-11-29T18:49:15.667850+00:00",
+      "transcript_model": "medium",
+      "transcript_language": "zh",
+      "transcript_source_sha256": "010c2d51b85ec594634602a33cdde42bdc69aba35daa658f23ffedbaeea279da",
+      "transcript_source_bytes": 5557620,
+      "transcript_text_characters": 2158,
+      "transcription_retry_attempts": 0,
+      "transcription_retryable": false,
+      "transcription_isolated_at": null,
+      "last_attempt_at": "2026-11-29T19:25:24.567656+00:00",
+      "media_validated_at": "2026-11-29T19:25:24.568216+00:00"
     },
     {
       "platform": "bilibili",
@@ -23709,6 +23782,77 @@
     },
     {
       "platform": "bilibili",
+      "video_id": "BV1YDaW6MEbF",
+      "evidence_id": "bilibili:BV1YDaW6MEbF",
+      "url": "https://www.bilibili.com/video/BV1YDaW6MEbF/",
+      "title": "双打被推底线怎么接？后场两点被动抽球教学！被动哦！业余超实用的回球技术",
+      "description": "双打被推底线怎么接？后场两点被动抽球教学！被动哦！业余超实用的回球技术",
+      "category": "",
+      "tags": "体育；双打；羽毛球双打；羽毛球教学",
+      "status": "transcribed",
+      "classification_decision": "保留：用户确认合集",
+      "classification_reason": "用户确认合集该B站视频必须转写并进入知识存储",
+      "classification_rules_version": 3,
+      "classification_rules_hash": "4f7f09a6e62a58e4f26a2cc60d04f42192008d7c1aac3c48ac1ec1d5b9dbe32b",
+      "origin_verification": {
+        "status": "verified_collection_policy",
+        "verification_tier": "user_confirmed_collection_policy",
+        "methods": [
+          "verified_uploader_profile",
+          "user_confirmed_collection_policy"
+        ],
+        "verified_at": "2026-11-29T18:49:26.279350+00:00",
+        "signals": {
+          "video_id_matches": true,
+          "uploader_profile_matches": true,
+          "canonical_url_matches": true,
+          "publisher_text_names_liuhui": false,
+          "dedicated_origin_tag": false,
+          "duration_valid": true
+        },
+        "source_metadata": {
+          "uploader": "大G羽毛球",
+          "uploader_id": "1423436652",
+          "title": "双打被推底线怎么接？后场两点被动抽球教学！被动哦！业余超实用的回球技术",
+          "description": "双打被推底线怎么接？后场两点被动抽球教学！被动哦！业余超实用的回球技术",
+          "tags": [
+            "体育",
+            "双打",
+            "羽毛球双打",
+            "羽毛球教学"
+          ],
+          "duration_seconds": 1148.933,
+          "upload_date": "20261001"
+        }
+      },
+      "media_path": null,
+      "media_validation_version": 2,
+      "media_duration_seconds": 1148.923,
+      "media_codec": "aac",
+      "media_sample_rate": 44100,
+      "media_packet_count": 49480,
+      "media_decoded_frame_count": 49480,
+      "media_decoded_samples": 50667520,
+      "media_bytes": 9504077,
+      "media_sha256": "59d4688633ae612ba9992273b60c31f7ab8cde1108aed9e84352f5426adbf739",
+      "duration_seconds": 1148.923,
+      "attempts": 0,
+      "error": null,
+      "error_stage": null,
+      "downloaded_at": "2026-11-29T18:49:33.117558+00:00",
+      "transcript_model": "small",
+      "transcript_language": "zh",
+      "transcript_source_sha256": "59d4688633ae612ba9992273b60c31f7ab8cde1108aed9e84352f5426adbf739",
+      "transcript_source_bytes": 9504077,
+      "transcript_text_characters": 4548,
+      "transcription_retry_attempts": 0,
+      "transcription_retryable": false,
+      "transcription_isolated_at": null,
+      "last_attempt_at": "2026-11-29T19:25:24.632668+00:00",
+      "media_validated_at": "2026-11-29T19:25:24.632689+00:00"
+    },
+    {
+      "platform": "bilibili",
       "video_id": "BV1YR5EzbEv9",
       "evidence_id": "bilibili:BV1YR5EzbEv9",
       "url": "https://www.bilibili.com/video/BV1YR5EzbEv9/",
@@ -34628,6 +34772,77 @@
     },
     {
       "platform": "bilibili",
+      "video_id": "BV1nTpb66Eou",
+      "evidence_id": "bilibili:BV1nTpb66Eou",
+      "url": "https://www.bilibili.com/video/BV1nTpb66Eou/",
+      "title": "业余反手学不好的原因！都是大实话 90%业余中招！",
+      "description": "这就是为什么G哥说过，别谁都学",
+      "category": "",
+      "tags": "上B站看播客；体育；羽毛球双打；羽毛球教学",
+      "status": "transcribed",
+      "classification_decision": "保留：用户确认合集",
+      "classification_reason": "用户确认合集该B站视频必须转写并进入知识存储",
+      "classification_rules_version": 3,
+      "classification_rules_hash": "4f7f09a6e62a58e4f26a2cc60d04f42192008d7c1aac3c48ac1ec1d5b9dbe32b",
+      "origin_verification": {
+        "status": "verified_collection_policy",
+        "verification_tier": "user_confirmed_collection_policy",
+        "methods": [
+          "verified_uploader_profile",
+          "user_confirmed_collection_policy"
+        ],
+        "verified_at": "2026-11-29T18:49:46.241039+00:00",
+        "signals": {
+          "video_id_matches": true,
+          "uploader_profile_matches": true,
+          "canonical_url_matches": true,
+          "publisher_text_names_liuhui": false,
+          "dedicated_origin_tag": false,
+          "duration_valid": true
+        },
+        "source_metadata": {
+          "uploader": "大G羽毛球",
+          "uploader_id": "1423436652",
+          "title": "业余反手学不好的原因！都是大实话 90%业余中招！",
+          "description": "这就是为什么G哥说过，别谁都学",
+          "tags": [
+            "上B站看播客",
+            "体育",
+            "羽毛球双打",
+            "羽毛球教学"
+          ],
+          "duration_seconds": 235.056,
+          "upload_date": "20261010"
+        }
+      },
+      "media_path": null,
+      "media_validation_version": 2,
+      "media_duration_seconds": 235.056,
+      "media_codec": "aac",
+      "media_sample_rate": 44100,
+      "media_packet_count": 10123,
+      "media_decoded_frame_count": 10123,
+      "media_decoded_samples": 10365952,
+      "media_bytes": 2309310,
+      "media_sha256": "f23026b0f2fc933fdda3d2c217e86a86903f863ad1a51ec75b4b0390d7231e6e",
+      "duration_seconds": 235.056,
+      "attempts": 0,
+      "error": null,
+      "error_stage": null,
+      "downloaded_at": "2026-11-29T18:49:47.667342+00:00",
+      "transcript_model": "small",
+      "transcript_language": "zh",
+      "transcript_source_sha256": "f23026b0f2fc933fdda3d2c217e86a86903f863ad1a51ec75b4b0390d7231e6e",
+      "transcript_source_bytes": 2309310,
+      "transcript_text_characters": 902,
+      "transcription_retry_attempts": 0,
+      "transcription_retryable": false,
+      "transcription_isolated_at": null,
+      "last_attempt_at": "2026-11-29T19:05:06.424967+00:00",
+      "media_validated_at": "2026-11-29T19:05:06.427460+00:00"
+    },
+    {
+      "platform": "bilibili",
       "video_id": "BV1nWQAY1E5M",
       "evidence_id": "bilibili:BV1nWQAY1E5M",
       "url": "https://www.bilibili.com/video/BV1nWQAY1E5M/",
@@ -38992,6 +39207,79 @@
       "transcription_retryable": false,
       "transcription_isolated_at": null,
       "last_attempt_at": "2026-07-29T22:50:49.561641+00:00"
+    },
+    {
+      "platform": "bilibili",
+      "video_id": "BV1tgho6DE1n",
+      "evidence_id": "bilibili:BV1tgho6DE1n",
+      "url": "https://www.bilibili.com/video/BV1tgho6DE1n/",
+      "title": "羽毛球双打重杀教学！成人班学员杀球爆改全过程！适合有基础的业余中高手！全是细节",
+      "description": "羽毛球双打重杀教学！成人班学员杀球爆改全过程！适合有基础的业余中高手！全是细节",
+      "category": "",
+      "tags": "上B站看播客；体育；羽毛球双打；羽毛球教学；羽毛球杀球教学；羽毛球重杀教学",
+      "status": "transcribed",
+      "classification_decision": "保留：用户确认合集",
+      "classification_reason": "用户确认合集该B站视频必须转写并进入知识存储",
+      "classification_rules_version": 3,
+      "classification_rules_hash": "4f7f09a6e62a58e4f26a2cc60d04f42192008d7c1aac3c48ac1ec1d5b9dbe32b",
+      "origin_verification": {
+        "status": "verified_collection_policy",
+        "verification_tier": "user_confirmed_collection_policy",
+        "methods": [
+          "verified_uploader_profile",
+          "user_confirmed_collection_policy"
+        ],
+        "verified_at": "2026-11-29T18:49:58.787905+00:00",
+        "signals": {
+          "video_id_matches": true,
+          "uploader_profile_matches": true,
+          "canonical_url_matches": true,
+          "publisher_text_names_liuhui": false,
+          "dedicated_origin_tag": false,
+          "duration_valid": true
+        },
+        "source_metadata": {
+          "uploader": "大G羽毛球",
+          "uploader_id": "1423436652",
+          "title": "羽毛球双打重杀教学！成人班学员杀球爆改全过程！适合有基础的业余中高手！全是细节",
+          "description": "羽毛球双打重杀教学！成人班学员杀球爆改全过程！适合有基础的业余中高手！全是细节",
+          "tags": [
+            "上B站看播客",
+            "体育",
+            "羽毛球双打",
+            "羽毛球教学",
+            "羽毛球杀球教学",
+            "羽毛球重杀教学"
+          ],
+          "duration_seconds": 958.869,
+          "upload_date": "20260927"
+        }
+      },
+      "media_path": null,
+      "media_validation_version": 2,
+      "media_duration_seconds": 958.868,
+      "media_codec": "aac",
+      "media_sample_rate": 44100,
+      "media_packet_count": 41295,
+      "media_decoded_frame_count": 41295,
+      "media_decoded_samples": 42286080,
+      "media_bytes": 7932562,
+      "media_sha256": "08ecff9f11887cd422488857f9152e89abe19e48087fb336b6c4b7946ff61b14",
+      "duration_seconds": 958.868,
+      "attempts": 0,
+      "error": null,
+      "error_stage": null,
+      "downloaded_at": "2026-11-29T18:50:03.680561+00:00",
+      "transcript_model": "small",
+      "transcript_language": "zh",
+      "transcript_source_sha256": "08ecff9f11887cd422488857f9152e89abe19e48087fb336b6c4b7946ff61b14",
+      "transcript_source_bytes": 7932562,
+      "transcript_text_characters": 3755,
+      "transcription_retry_attempts": 0,
+      "transcription_retryable": false,
+      "transcription_isolated_at": null,
+      "last_attempt_at": "2026-11-29T19:23:36.009089+00:00",
+      "media_validated_at": "2026-11-29T19:23:36.011321+00:00"
     },
     {
       "platform": "bilibili",

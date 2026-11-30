@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from douyin_pipeline import (
+    DISCOVERY_STATE_PATH,
+    REVIEW_RESOLUTIONS,
     classify_video,
     commit_json_transaction,
     compute_status_counts,
@@ -22,7 +24,6 @@ INDEX_PATH = ROOT / "data" / "douyin_video_index.json"
 TEACHING_PATH = ROOT / "data" / "douyin_teaching_filtered.json"
 LEDGER_PATH = ROOT / "data" / "douyin_classification_ledger.json"
 QUEUE_PATH = ROOT / "data" / "processing" / "douyin_queue.json"
-DISCOVERY_STATE_PATH = ROOT / "data" / "processing" / "douyin_discovery_state.json"
 TRANSACTION_PATH = ROOT / "data" / "processing" / ".douyin-update-transaction.json"
 REPORT_PATH = ROOT / "output" / "douyin-update-report.json"
 SOURCE_CONFIG_PATH = ROOT / "config" / "douyin_source.json"
@@ -342,13 +343,6 @@ def apply_updates(new_videos, classified):
     payloads, counts = build_apply_payloads(new_videos, classified)
     commit_json_transaction(payloads, TRANSACTION_PATH)
     return counts
-
-
-REVIEW_RESOLUTIONS = {
-    "keep": ("classified_teaching", "保留：教学"),
-    "exclude-ad": ("excluded_ad", "排除：广告/器材推广"),
-    "exclude-non-teaching": ("excluded_non_teaching", "排除：非教学"),
-}
 
 
 def resolve_review(video_id, resolution, note):

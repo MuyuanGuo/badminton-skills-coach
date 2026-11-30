@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Compact public projections for ranked candidates and lookup evidence."""
 
+from bisect import bisect_left
+
 def ranked_result(candidate, video):
     return {
         **compact_candidate(candidate),
@@ -237,12 +239,16 @@ def rank_transcript_evidence(
     limit=6,
     context_radius=2,
     chunk_hints=None,
+    withheld_indexes=(),
 ):
     """Return query-matched timestamped transcript windows from one finalist video."""
 
     segments = video.get("transcript_segments") or []
     if not query.strip() or not segments or limit <= 0:
         return []
+    if len(withheld_indexes) == len(segments):
+        return []
+    withheld_set = set(withheld_indexes)
     query_normalized = normalize(query)
     query_grams = character_grams(query)
     term_weights = expansion.get("term_weights", {}) if expansion else {}
@@ -265,6 +271,7 @@ def rank_transcript_evidence(
             "".join(
                 str(segments[index].get("text") or "")
                 for index in sorted(candidate_indexes)
+                if index not in withheld_set
             )
         )
         original_terms = list(
@@ -281,8 +288,8 @@ def rank_transcript_evidence(
         ]
         if unmet_terms:
             normalized_segments = [
-                normalize(segment.get("text") or "")
-                for segment in segments
+                "" if index in withheld_set else normalize(segment.get("text") or "")
+                for index, segment in enumerate(segments)
             ]
             for term in unmet_terms:
                 normalized_term = normalize(term)
@@ -313,9 +320,15 @@ def rank_transcript_evidence(
                             ),
                         )
                     )
-    for index in sorted(candidate_indexes):
+    for index in sorted(candidate_indexes - withheld_set):
         start_index = max(0, index - context_radius)
         end_index = min(len(segments), index + context_radius + 1)
+        if withheld_indexes:
+            insertion = bisect_left(withheld_indexes, index)
+            if insertion:
+                start_index = max(start_index, withheld_indexes[insertion - 1] + 1)
+            if insertion < len(withheld_indexes):
+                end_index = min(end_index, withheld_indexes[insertion])
         window = segments[start_index:end_index]
         text_value = "".join(str(item.get("text") or "") for item in window)
         normalized_value = normalize(text_value)

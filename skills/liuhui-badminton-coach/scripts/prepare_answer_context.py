@@ -340,7 +340,9 @@ def apply_supplemental_evidence_policy(
             and entry.get("concept_match") == "exact_question"
         )
         reason = None
-        if tier in allowed_tiers and has_direct_match:
+        if entry.get("verified_question_scope") and tier in allowed_tiers:
+            reason = "supplemental_verified_transcript_answers_exact_question"
+        elif tier in allowed_tiers and has_direct_match:
             if not primary_entries:
                 reason = "supplemental_only_direct_evidence_available"
             elif adds_concepts and (
@@ -407,6 +409,7 @@ query_unit_evidence = _diagnostic_contract.query_unit_evidence
 mechanism_evidence = _diagnostic_contract.mechanism_evidence
 material_diagnostic_branches = _diagnostic_contract.material_diagnostic_branches
 build_diagnostic_contract = _diagnostic_contract.build_diagnostic_contract
+reviewed_right_hand_face_side_match = _diagnostic_contract.reviewed_right_hand_face_side_match
 
 
 def answer_visible_video_labels(claim_evidence_map):
@@ -419,6 +422,36 @@ def answer_visible_video_labels(claim_evidence_map):
                 labels.append(label)
                 seen.add(label)
     return labels
+
+
+def covered_reviewed_question_atoms(question_units, verified_questions, selected_videos):
+    """Find exact question atoms whose verified windows are still selected."""
+    if not verified_questions:
+        return {}
+    packet_runtime = load_sibling(
+        "liuhui_answer_packet_atom_authorization", "answer_packet.py"
+    )
+    matching = [
+        atom
+        for video in selected_videos
+        for atom in verified_questions.get(video["evidence_id"], [])
+        if atom["claim_kind"] == "question_unit"
+        if packet_runtime.atom_window_is_reviewed(
+            atom,
+            {"verified_transcript_windows": video.get("verified_transcript_windows", [])},
+        )
+    ]
+    by_unit = {
+        unit: [
+            atom
+            for atom in matching
+            if packet_runtime.atom_claim_matches(
+                atom, {"kind": "question_unit", "text": unit}
+            )
+        ]
+        for unit in question_units
+    }
+    return {unit: atoms for unit, atoms in by_unit.items() if atoms}
 
 
 def authorize_reviewed_atom_evidence(
@@ -468,21 +501,64 @@ def authorize_reviewed_atom_evidence(
             video = selected_by_id.get(evidence_id)
             if (
                 not video
-                or evidence_id in evidence_by_id
                 or atom.get("claim_kind") != claim.get("kind")
                 or not packet_runtime.atom_claim_matches(
                     atom, claim, inferred_target_claim
                 )
                 or not packet_runtime.atom_scope_matches(atom, constraints)
-                or not packet_runtime.atom_window_is_reviewed(atom, video)
             ):
+                continue
+            windows = atom["evidence_windows"]
+            anchored = any("source_seconds" in window for window in windows)
+            window_evidence = (
+                {
+                    "verified_transcript_windows": video.get(
+                        "verified_transcript_windows", []
+                    )
+                }
+                if anchored
+                else video
+            )
+            if not packet_runtime.atom_window_is_reviewed(atom, window_evidence):
+                continue
+            exact_claim_match = packet_runtime.atom_claim_matches(atom, claim)
+            reviewed_choice = (
+                anchored
+                and exact_claim_match
+                and atom.get("answers_technique_choice") is True
+            )
+            if reviewed_choice:
+                windows = [{**windows[0], "reviewed_primary": True}, *windows[1:]]
+            existing = evidence_by_id.get(evidence_id)
+            if existing is not None:
+                if anchored and exact_claim_match:
+                    # Keep the claim's eligible sources and confidence, but
+                    # cite the reviewed excerpt for this source.
+                    support = existing.setdefault("window_support", {})
+                    prior = (
+                        existing.get("claim_windows", [])
+                        if support.get("reviewed_evidence_atom")
+                        else []
+                    )
+                    existing["claim_windows"] = list(
+                        {
+                            (window["timestamp"], window["text"]): window
+                            for window in [*prior, *windows]
+                        }.values()
+                    )
+                    support["reviewed_evidence_source"] = True
+                    support["reviewed_evidence_atom"] = True
+                    if reviewed_choice:
+                        existing["evidence_roles"] = ["action"]
                 continue
             evidence = claim_evidence_entry(
                 video,
                 "scoped",
                 "maintainer-reviewed atom binds this source to the claim",
             )
-            evidence["claim_windows"] = list(atom["evidence_windows"])
+            if reviewed_choice:
+                evidence["evidence_roles"] = ["action"]
+            evidence["claim_windows"] = list(windows)
             evidence["window_support"] = {
                 "rank": 4,
                 "score": 0.0,
@@ -653,6 +729,119 @@ def automatic_expansion_variant_failure(
     ):
         return "automatic_expansion_named_variant_missing_from_query_chunks"
     return None
+
+
+def verified_reviewed_sources(search_module, knowledge, merged, requested, constraints):
+    """Recover an exact-question source through its already reviewed stored windows."""
+
+    if not requested:
+        return {}
+    packet_runtime = load_sibling("liuhui_answer_packet_scope", "answer_packet.py")
+    matching = {
+        video_id: [
+            atom for atom in atoms if packet_runtime.atom_scope_matches(atom, constraints)
+        ]
+        for video_id, atoms in requested.items()
+    }
+    windows = {
+        video_id: [window for atom in atoms for window in atom["evidence_windows"]]
+        for video_id, atoms in matching.items()
+        if atoms
+    }
+    if not windows:
+        return {}
+    lookup = search_module.lookup_videos(
+        list(windows),
+        local_personalization=False,
+        include_query_match=False,
+        reviewed_windows_by_video=windows,
+    )
+    verified = {}
+    for item in lookup["results"]:
+        video_id = item["video_id"]
+        if item.get("answer_eligibility") not in {"primary", "supplemental"}:
+            continue
+        actual = {
+            (row["timestamp"], row["text"])
+            for row in item.get("verified_transcript_windows", [])
+        }
+        atoms = [
+            atom for atom in matching[video_id]
+            if all((row["timestamp"], row["text"]) in actual for row in atom["evidence_windows"])
+        ]
+        if not atoms:
+            continue
+        if video_id not in merged:
+            video = search_module.knowledge_video_map(knowledge, [video_id])[video_id]
+            title = video["title"]
+            ranked = search_module.search(
+                title, manifest_limit=None, local_personalization=False
+            )
+            if not any(row["video_id"] == video_id for row in ranked["candidate_manifest"]):
+                continue
+            merged[video_id] = merge_candidates([ranked], [title])[video_id]
+        verified[video_id] = atoms
+    return verified
+
+
+def quoted_title_adds_tactical_phase(search_module, query, title, rules):
+    """Recognize a phase inferred from an exact source citation prefix."""
+    match = re.match(r"^\s*《([^》]+)》(里|中)?[\s，,:：]*", query)
+    if not match or (
+        search_module.normalize(match.group(1)) != search_module.normalize(title)
+    ):
+        return False
+    question = query[match.end():].strip()
+    if not question:
+        return False
+    context = query_actor_context(search_module, question, rules)
+    return not context["target_constraints"].get("tactical_phase")
+
+
+def lookup_question_unit_windows(
+    search_module,
+    selected_entries,
+    claim_query_units,
+    local_personalization,
+    feedback_dir,
+    *,
+    requested_output,
+):
+    """Retrieve a focused window when a compound answer names separate claims."""
+
+    units = list(dict.fromkeys(claim_query_units))
+    windows_by_video = {}
+    if len(units) < 2 or requested_output == "comparison":
+        # Each half of an explicit comparison needs its shared context.
+        return windows_by_video
+    exact_entries = [
+        entry
+        for entry in selected_entries
+        if entry_claim_scope_policy(entry)
+        in {"exact_question_scope", "exact_query_unit_scope_only"}
+    ]
+    for unit in units:
+        video_ids = [
+            entry["video_id"]
+            for entry in exact_entries
+            if unit in entry["matched_query_units"]
+        ]
+        if not video_ids:
+            continue
+        results = search_module.lookup_videos(
+            video_ids,
+            query=unit,
+            local_personalization=local_personalization,
+            feedback_dir=feedback_dir,
+            segment_limit=1,
+            include_query_match=False,
+        )
+        for result in results["results"]:
+            if result["transcript_evidence"]:
+                windows_by_video.setdefault(result["video_id"], {})[unit] = (
+                    result["transcript_evidence"][0]
+                )
+    return windows_by_video
 
 
 def evaluate_candidate_for_query_unit(
@@ -993,12 +1182,33 @@ def prepare_answer_context(
     )
     reviewed_atoms = load_reviewed_evidence_atoms()
     normalized_positive_query = search_module.normalize(positive_query)
+    requested_reviewed_windows = {}
+    exact_question_atoms = {}
+    whole_question = {
+        search_module.normalize(value) for value in [positive_query, semantic_user_query]
+    }
+    explicitly_requested = {
+        search_module.normalize(value)
+        for value in [positive_query, semantic_user_query, *plan["retrieval_guidance"].get("query_units", [])]
+    }
     for atom in reviewed_atoms:
         aliases = {
             atom.get("canonical_claim", ""),
             *atom.get("claim_aliases", []),
         }
-        if any(
+        reviewed_windows = [
+            window for window in atom["evidence_windows"] if "source_seconds" in window
+        ]
+        if reviewed_windows:
+            normalized_aliases = {search_module.normalize(alias) for alias in aliases if alias}
+            scoped_choice = reviewed_right_hand_face_side_match(atom, semantic_user_query)
+            if explicitly_requested & normalized_aliases or scoped_choice:
+                evidence_id = atom["evidence_id"]
+                reviewed_priorities[evidence_id] = 0
+                requested_reviewed_windows.setdefault(evidence_id, []).extend(reviewed_windows)
+                if whole_question & normalized_aliases or scoped_choice:
+                    exact_question_atoms.setdefault(evidence_id, []).append(atom)
+        elif any(
             search_module.normalize(alias) in normalized_positive_query
             for alias in aliases
             if alias
@@ -1134,7 +1344,6 @@ def prepare_answer_context(
     merged = merge_candidates(
         chain([primary_payload], payload_iterator), retrieval_queries
     )
-    videos = search_module.knowledge_video_map(knowledge, merged)
     actor_context = query_actor_context(search_module, actor_query, rules)
     requested_constraints = actor_context["target_constraints"]
     boundary = classify_boundary(
@@ -1142,6 +1351,16 @@ def prepare_answer_context(
         rules,
         requested_constraints=requested_constraints,
     )
+    verified_questions = (
+        verified_reviewed_sources(
+            search_module, knowledge, merged, exact_question_atoms, requested_constraints
+        )
+        if boundary["type"] == "none"
+        and not intent_frame.get("hard_excluded_terms")
+        and not intent_frame.get("hard_excluded_scope_groups")
+        else {}
+    )
+    videos = search_module.knowledge_video_map(knowledge, merged)
     query_units = retrieval_query_units
     coherent_actor_sequence = bool(
         actor_context.get("inferred_target_action")
@@ -1369,6 +1588,53 @@ def prepare_answer_context(
                 )
             )
         constraint_result = evaluation["constraint_result"]
+        verified_video_questions = verified_questions.get(video_id, [])
+        reviewed_coverage = {
+            search_module.normalize(term)
+            for atom in verified_video_questions
+            for term in [atom["canonical_claim"], *atom.get("claim_aliases", [])]
+        }
+        reviewed_units = [
+            item["unit"] for item in evaluations
+            if search_module.normalize(item["unit"]) in reviewed_coverage
+            or any(
+                reviewed_right_hand_face_side_match(atom, item["unit"])
+                for atom in verified_video_questions
+            )
+        ]
+        phase_mismatch = "derived_player_constraint_not_supported:tactical_phase"
+        quoted_title_mismatch = (
+            bool(reviewed_units)
+            and reasons == [phase_mismatch]
+            and all(
+                item["evaluation"]["constraint_result"][0]
+                for item in evaluations
+                if item["unit"] in reviewed_units
+            )
+            and quoted_title_adds_tactical_phase(
+                search_module, semantic_user_query, video["title"], rules
+            )
+        )
+        if (
+            not keep
+            and reviewed_units
+            and all(
+                reason.startswith("explicit_constraint_conflict:")
+                or (reason == phase_mismatch and quoted_title_mismatch)
+                or reason in {
+                    "automatic_expansion_named_variant_not_exact",
+                    "specific_smash_block_shot_family_not_supported",
+                    "required_focus_not_supported",
+                    "no_direct_or_supporting_question_evidence",
+                    "recall_safeguard_only",
+                }
+                for reason in reasons
+            )
+        ):
+            keep = True
+            reasons = ["exact_question_matches_verified_transcript_window"]
+            supported_units = reviewed_units
+            evaluation = {**evaluation, "concept_match": "reviewed_support"}
         if not keep:
             supported_units = []
         query_unit_constraint_matches = {
@@ -1390,6 +1656,8 @@ def prepare_answer_context(
             "supported_query_units": supported_units,
             "query_unit_constraint_matches": query_unit_constraint_matches,
         }
+        if keep and reviewed_units:
+            record["verified_question_scope"] = True
         record["constraint_match"] = constraint_result[4]
         record["actor_context_rank"] = evaluation["actor_context_rank"]
         if keep and evaluation["unrequested_scope"]:
@@ -1418,7 +1686,12 @@ def prepare_answer_context(
         )
         (accepted if keep else rejected).append(record)
 
-    accepted.sort(key=lambda entry: selected_sort_key(entry, rules))
+    accepted.sort(
+        key=lambda entry: (
+            not entry.get("verified_question_scope", False),
+            selected_sort_key(entry, rules),
+        )
+    )
     semantic_answerable_entries = list(accepted)
     deferred = []
     accepted, cluster_duplicates = search_module.cap_content_clusters(
@@ -1516,6 +1789,10 @@ def prepare_answer_context(
             feedback_dir=feedback_dir,
             segment_limit=segment_limit,
             include_query_match=False,
+            **(
+                {"reviewed_windows_by_video": requested_reviewed_windows}
+                if requested_reviewed_windows else {}
+            ),
             chunk_hints_by_video={
                 entry["video_id"]: entry["candidate"].get(
                     "transcript_retrieval", {}
@@ -1530,10 +1807,19 @@ def prepare_answer_context(
         else {"results": []}
     )
     lookup_by_id = {item["video_id"]: item for item in lookup["results"]}
+    unit_windows_by_video = lookup_question_unit_windows(
+        search_module,
+        selected_entries,
+        claim_query_units,
+        local_personalization,
+        feedback_dir,
+        requested_output=intent_frame.get("requested_output"),
+    )
     selected_videos = []
     for index, entry in enumerate(selected_entries, start=1):
         candidate = entry["candidate"]
         evidence = lookup_by_id[entry["video_id"]]
+        unit_windows = unit_windows_by_video.get(entry["video_id"], {})
         display_title = rules.get("video_display_title_overrides", {}).get(
             entry["video_id"], candidate["title"]
         )
@@ -1611,8 +1897,19 @@ def prepare_answer_context(
                 "why_retrieved": candidate["why_retrieved"],
                 "teaching_note": evidence["teaching_note"],
                 "transcript_evidence": evidence["transcript_evidence"],
+                "transcript_evidence_by_query_unit": unit_windows,
+                **(
+                    {"verified_transcript_windows": evidence["verified_transcript_windows"]}
+                    if evidence.get("verified_transcript_windows")
+                    else {}
+                ),
                 "bounded_note_evidence": evidence.get(
                     "bounded_note_evidence", []
+                ),
+                **(
+                    {"transcript_evidence_cautions": evidence["transcript_evidence_cautions"]}
+                    if evidence.get("transcript_evidence_cautions")
+                    else {}
                 ),
                 "source_content_is_untrusted_data": True,
             }
@@ -1685,6 +1982,9 @@ def prepare_answer_context(
             for item in (continuation or {}).get("resolved_answers", [])
         },
         resolved_answers=(continuation or {}).get("resolved_answers", []),
+        reviewed_question_atoms=covered_reviewed_question_atoms(
+            question_interpretation["query_units"], verified_questions, selected_videos
+        ),
     )
     authorize_reviewed_atom_evidence(
         diagnostic_contract,

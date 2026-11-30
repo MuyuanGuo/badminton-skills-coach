@@ -1,11 +1,11 @@
 {
-  "version": "retrieval-v33",
+  "version": "retrieval-v35",
   "field_weights": {
     "title": 4.0,
     "teaching_note": 1.5,
     "transcript": 1.0
   },
-  "description": "刘辉羽毛球 Skill 的高召回检索规则。概念组用于识别主题；只有 equivalent_groups 双向扩展，directed_expansions 按查询方向低权重扩展相邻概念。",
+  "description": "刘辉羽毛球 Skill 的高召回检索规则。概念组用于识别主题；只有 equivalent_groups 双向扩展，directed_expansions 按查询方向低权重扩展相邻概念及有上下文的转写词面。",
   "synonym_groups": [
     ["被动", "来不及", "赶不上", "后高点", "晚点", "摆脱", "压到底线"],
     ["杀球", "重杀", "扣杀", "突击"],
@@ -125,7 +125,16 @@
     {"query_terms": ["手腕"], "expanded_terms": {"内旋": 0.25, "小臂旋转": 0.25}},
     {"query_terms": ["拍面", "拍型", "控制不住"], "suppress_when_terms": ["网前", "搓球", "勾球", "扑球"], "expanded_terms": {"握拍": 0.55, "虎口": 0.3}},
     {"query_terms": ["高远"], "expanded_terms": {"底线": 0.5, "挥拍": 0.55, "基础挥拍": 0.5, "向前挥拍": 0.45}},
-    {"query_terms": ["落点"], "expanded_terms": {"线路": 0.65, "直线": 0.35, "斜线": 0.35}}
+    {"query_terms": ["落点"], "expanded_terms": {"线路": 0.65, "直线": 0.35, "斜线": 0.35}},
+    {"query_terms": ["马来步"], "expanded_terms": {"简易板的马来布": 0.9, "马来布不就是左脚": 0.8, "去做马来布": 0.7}},
+    {"query_terms": ["转髋"], "expanded_terms": {"转宽动作": 0.8}},
+    {"query_terms": ["腰腹"], "expanded_terms": {"腰扶带动": 0.85, "腰幅带大臂": 0.85}},
+    {"query_terms": ["磅数", "穿线"], "expanded_terms": {"缠太低的棒数": 0.85, "比实际棒术": 0.75, "低棒的线": 0.7}},
+    {"query_terms": ["高磅"], "expanded_terms": {"棒术高的话": 0.85}},
+    {"query_terms": ["低磅"], "expanded_terms": {"棒术低是": 0.75, "低棒的线": 0.85}},
+    {"query_terms": ["接发准备步法", "接发球准备步法", "接发的准备步法", "接发球站位"], "expanded_terms": {"揭发球的准备步法": 0.85, "揭发球有很多种状态": 0.75}},
+    {"query_terms": ["远网抓推"], "expanded_terms": {"原网抓推": 0.85}},
+    {"query_terms": ["挡斜线"], "expanded_terms": {"接杀党鞋": 0.75}}
   ],
   "stop_phrases": [
     "怎么",

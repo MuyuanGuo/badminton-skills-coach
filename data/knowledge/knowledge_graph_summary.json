@@ -2,25 +2,25 @@
   "version": "knowledge-graph-v2",
   "source": "data/knowledge/topic_index.json",
   "scope": "刘辉羽毛球多来源教学视频（抖音与经核验B站切片）",
-  "source_updated_at": "2026-08-11T09:19:47.612085+00:00",
-  "video_count": 1017,
-  "indexable_video_count": 959,
-  "assigned_video_count": 959,
-  "multi_topic_video_count": 455,
+  "source_updated_at": "2026-11-30T01:39:58.055258+00:00",
+  "video_count": 1034,
+  "indexable_video_count": 976,
+  "assigned_video_count": 976,
+  "multi_topic_video_count": 462,
   "evidence_graph": {
     "source": "data/knowledge/evidence_graph.json",
     "schema_version": 2,
     "counts": {
-      "video_nodes": 959,
-      "concept_nodes": 329,
+      "video_nodes": 976,
+      "concept_nodes": 345,
       "topic_nodes": 58,
       "role_nodes": 9,
-      "primary_videos": 784,
-      "supplemental_videos": 175,
-      "video_concept_edges": 11944,
-      "video_topic_edges": 1660,
-      "video_role_edges": 4203,
-      "total_edges": 17807
+      "primary_videos": 800,
+      "supplemental_videos": 176,
+      "video_concept_edges": 12176,
+      "video_topic_edges": 1684,
+      "video_role_edges": 4275,
+      "total_edges": 18135
     }
   },
   "categories": [
@@ -28,7 +28,7 @@
       "name": "后场技术",
       "description": "后场击球、被动处理、杀吊突击与架拍框架。",
       "discipline": "general",
-      "video_count": 424,
+      "video_count": 430,
       "subtopics": [
         {
           "name": "被动后场与高远",
@@ -40,8 +40,8 @@
             "高远",
             "底线"
           ],
-          "video_count": 132,
-          "ready_count": 132,
+          "video_count": 134,
+          "ready_count": 134,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -82,8 +82,8 @@
             "突击",
             "扣杀"
           ],
-          "video_count": 167,
-          "ready_count": 167,
+          "video_count": 169,
+          "ready_count": 169,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -211,8 +211,8 @@
             "过渡击球点",
             "过渡基础"
           ],
-          "video_count": 36,
-          "ready_count": 36,
+          "video_count": 37,
+          "ready_count": 37,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -252,8 +252,8 @@
             "反手杀球",
             "反拍"
           ],
-          "video_count": 41,
-          "ready_count": 41,
+          "video_count": 42,
+          "ready_count": 42,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -288,8 +288,8 @@
         {
           "name": "后场综合待细分",
           "keywords": [],
-          "video_count": 15,
-          "ready_count": 15,
+          "video_count": 16,
+          "ready_count": 16,
           "is_fallback": true,
           "representative_videos": [
             {
@@ -613,7 +613,7 @@
       "name": "中前场与抽挡",
       "description": "平抽挡、接杀、防反及中前场高速衔接。",
       "discipline": "general",
-      "video_count": 53,
+      "video_count": 54,
       "subtopics": [
         {
           "name": "平抽挡与高速对抗",
@@ -665,8 +665,8 @@
             "防反",
             "防守反击"
           ],
-          "video_count": 40,
-          "ready_count": 40,
+          "video_count": 41,
+          "ready_count": 41,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -763,7 +763,7 @@
       "name": "步法与移动",
       "description": "启动、回动、不同步型、重心与场区移动。",
       "discipline": "general",
-      "video_count": 91,
+      "video_count": 95,
       "subtopics": [
         {
           "name": "启动与预动",
@@ -773,8 +773,8 @@
             "起动",
             "第一步"
           ],
-          "video_count": 39,
-          "ready_count": 39,
+          "video_count": 40,
+          "ready_count": 40,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -815,8 +815,8 @@
             "下一拍",
             "衔接"
           ],
-          "video_count": 24,
-          "ready_count": 24,
+          "video_count": 25,
+          "ready_count": 25,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -856,8 +856,8 @@
             "垫步",
             "马来步"
           ],
-          "video_count": 19,
-          "ready_count": 19,
+          "video_count": 21,
+          "ready_count": 21,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -870,21 +870,21 @@
               "score": 24
             },
             {
+              "video_id": "7710196826179664762",
+              "title": "简配版马来步 比较适合业余球友，应对来球比较快的时候 ，可以用这种马来步",
+              "url": "https://www.douyin.com/video/7710196826179664762",
+              "confidence": "medium",
+              "category": "步法与移动",
+              "duration_seconds": 120.9,
+              "score": 15
+            },
+            {
               "video_id": "7064753436809514281",
               "title": "发个老库存，垫步和并步都接双脚起跳的合适步法",
               "url": "https://www.douyin.com/video/7064753436809514281",
               "confidence": "medium",
               "category": "步法与移动",
               "duration_seconds": 37.5,
-              "score": 12
-            },
-            {
-              "video_id": "bilibili:BV1Sy421q76d",
-              "title": "头顶区马来步和倒退步启动细节！让步法快人一步的秘诀",
-              "url": "https://www.bilibili.com/video/BV1Sy421q76d/",
-              "confidence": "medium",
-              "category": "步法与移动",
-              "duration_seconds": 297.8,
               "score": 12
             }
           ]
@@ -897,8 +897,8 @@
             "救球",
             "跑动不到位"
           ],
-          "video_count": 5,
-          "ready_count": 5,
+          "video_count": 6,
+          "ready_count": 6,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -911,6 +911,15 @@
               "score": 29
             },
             {
+              "video_id": "7707670868080454321",
+              "title": "高低重心转换 高转低最好不要小跳启动",
+              "url": "https://www.douyin.com/video/7707670868080454321",
+              "confidence": "medium",
+              "category": "步法与移动",
+              "duration_seconds": 81.1,
+              "score": 11
+            },
+            {
               "video_id": "7280727710740139264",
               "title": "后场就是刻意练的被动步法，不是不积极，主要练回动的节奏感",
               "url": "https://www.douyin.com/video/7280727710740139264",
@@ -918,15 +927,6 @@
               "category": "发球与接发",
               "duration_seconds": 133.9,
               "score": 9
-            },
-            {
-              "video_id": "7275536378321014051",
-              "title": "大家练习的时候注意安全，一定多看两遍，发球机是艾迪宝",
-              "url": "https://www.douyin.com/video/7275536378321014051",
-              "confidence": "medium",
-              "category": "发球与接发",
-              "duration_seconds": 150.9,
-              "score": 5
             }
           ]
         },
@@ -1014,7 +1014,7 @@
       "name": "发力与身体运用",
       "description": "放松传导、身体旋转、内外旋、击球空间与挥拍路径。",
       "discipline": "general",
-      "video_count": 380,
+      "video_count": 385,
       "subtopics": [
         {
           "name": "放松、传导与爆发",
@@ -1067,10 +1067,19 @@
             "转髋",
             "身体旋转"
           ],
-          "video_count": 61,
-          "ready_count": 61,
+          "video_count": 62,
+          "ready_count": 62,
           "is_fallback": false,
           "representative_videos": [
+            {
+              "video_id": "7710978810346586105",
+              "title": "腰腹带动 腰腹向前的时候大臂不能动，大臂向前的时候小臂不能动， 就可以做到腰腹带动大臂带动小臂",
+              "url": "https://www.douyin.com/video/7710978810346586105",
+              "confidence": "medium",
+              "category": "发力与身体运用",
+              "duration_seconds": 133.3,
+              "score": 24
+            },
             {
               "video_id": "7494729488699559225",
               "title": "腰腹发力 手放好位置，感受腰腹发力的方向，只有把方向做对，击球才能有效果",
@@ -1088,15 +1097,6 @@
               "category": "训练与纠错",
               "duration_seconds": 273.3,
               "score": 18
-            },
-            {
-              "video_id": "7057722299855801641",
-              "title": "学会腰腹带动后，反而是肩伤的高发期，充分的开肩扩胸架拍可减少受伤的概率",
-              "url": "https://www.douyin.com/video/7057722299855801641",
-              "confidence": "medium",
-              "category": "后场技术",
-              "duration_seconds": 63.5,
-              "score": 14
             }
           ]
         },
@@ -1108,8 +1108,8 @@
             "小臂旋转",
             "手腕"
           ],
-          "video_count": 113,
-          "ready_count": 113,
+          "video_count": 114,
+          "ready_count": 114,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -1149,8 +1149,8 @@
             "击球点",
             "高点"
           ],
-          "video_count": 71,
-          "ready_count": 71,
+          "video_count": 73,
+          "ready_count": 73,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -1193,8 +1193,8 @@
             "全程",
             "大臂"
           ],
-          "video_count": 144,
-          "ready_count": 144,
+          "video_count": 145,
+          "ready_count": 145,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -1207,6 +1207,15 @@
               "score": 36
             },
             {
+              "video_id": "7710978810346586105",
+              "title": "腰腹带动 腰腹向前的时候大臂不能动，大臂向前的时候小臂不能动， 就可以做到腰腹带动大臂带动小臂",
+              "url": "https://www.douyin.com/video/7710978810346586105",
+              "confidence": "medium",
+              "category": "发力与身体运用",
+              "duration_seconds": 133.3,
+              "score": 32
+            },
+            {
               "video_id": "bilibili:BV1EADqYPEjo",
               "title": "羽毛球杀球怎么杀得快？快杀理论知识+动作示范！P.S抡大臂就不可能快",
               "url": "https://www.bilibili.com/video/BV1EADqYPEjo/",
@@ -1214,23 +1223,14 @@
               "category": "后场技术",
               "duration_seconds": 719.4,
               "score": 29
-            },
-            {
-              "video_id": "7322291358931127592",
-              "title": "不用管身高，网带能卡住大臂就行在哪卡都可以，用网带辅助不依赖大臂挥下去",
-              "url": "https://www.douyin.com/video/7322291358931127592",
-              "confidence": "medium",
-              "category": "训练与纠错",
-              "duration_seconds": 162.3,
-              "score": 27
             }
           ]
         },
         {
           "name": "发力综合待细分",
           "keywords": [],
-          "video_count": 29,
-          "ready_count": 29,
+          "video_count": 30,
+          "ready_count": 30,
           "is_fallback": true,
           "representative_videos": [
             {
@@ -1243,21 +1243,21 @@
               "score": 0
             },
             {
+              "video_id": "bilibili:BV1nTpb66Eou",
+              "title": "业余反手学不好的原因！都是大实话 90%业余中招",
+              "url": "https://www.bilibili.com/video/BV1nTpb66Eou/",
+              "confidence": "medium",
+              "category": "发力与身体运用",
+              "duration_seconds": 235.1,
+              "score": 0
+            },
+            {
               "video_id": "bilibili:BV1Dg7WzyEyM",
               "title": "为什么新手不要学闪动发力？不仅是100%学不会的原因！循序渐进！听劝",
               "url": "https://www.bilibili.com/video/BV1Dg7WzyEyM/",
               "confidence": "medium",
               "category": "发力与身体运用",
               "duration_seconds": 119.5,
-              "score": 0
-            },
-            {
-              "video_id": "bilibili:BV1Zi4y1h7he",
-              "title": "为什么越使劲越打不出去？ 正手发力关键技巧！并不是绝对力量大就能打的远",
-              "url": "https://www.bilibili.com/video/BV1Zi4y1h7he/",
-              "confidence": "medium",
-              "category": "发力与身体运用",
-              "duration_seconds": 497.1,
               "score": 0
             }
           ]
@@ -1472,7 +1472,7 @@
       "name": "发球与接发",
       "description": "单双打发球、接发、变化和发接发目的性。",
       "discipline": "general",
-      "video_count": 47,
+      "video_count": 48,
       "subtopics": [
         {
           "name": "发小球",
@@ -1481,8 +1481,8 @@
             "反手发球",
             "正手发球"
           ],
-          "video_count": 10,
-          "ready_count": 10,
+          "video_count": 11,
+          "ready_count": 11,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -1680,7 +1680,7 @@
       "name": "双打战术",
       "description": "双打轮转、防守站位、封网和攻防组织。",
       "discipline": "doubles",
-      "video_count": 31,
+      "video_count": 32,
       "subtopics": [
         {
           "name": "轮转与补位",
@@ -1731,10 +1731,19 @@
             "平行站位",
             "护边"
           ],
-          "video_count": 3,
-          "ready_count": 3,
+          "video_count": 4,
+          "ready_count": 4,
           "is_fallback": false,
           "representative_videos": [
+            {
+              "video_id": "7702858487433628793",
+              "title": "双打防守规则 提前规划好，能大大提高防守质量",
+              "url": "https://www.douyin.com/video/7702858487433628793",
+              "confidence": "medium",
+              "category": "双打战术",
+              "duration_seconds": 148.5,
+              "score": 10
+            },
             {
               "video_id": "7621243051541587889",
               "title": "双打防守思路 你总会遇到你挑不起来的进攻",
@@ -1752,15 +1761,6 @@
               "category": "后场技术",
               "duration_seconds": 121.8,
               "score": 9
-            },
-            {
-              "video_id": "7122277769202896163",
-              "title": "训练的时候没有带麦，只能配音了，单双打都要有护边意识",
-              "url": "https://www.douyin.com/video/7122277769202896163",
-              "confidence": "medium",
-              "category": "双打战术",
-              "duration_seconds": 67.4,
-              "score": 6
             }
           ]
         },
@@ -1928,7 +1928,7 @@
       "name": "单打战术",
       "description": "单打线路、落点、节奏、攻防转换与目的性。",
       "discipline": "singles",
-      "video_count": 35,
+      "video_count": 36,
       "subtopics": [
         {
           "name": "线路与落点选择",
@@ -2081,8 +2081,8 @@
         {
           "name": "单打综合待细分",
           "keywords": [],
-          "video_count": 20,
-          "ready_count": 20,
+          "video_count": 21,
+          "ready_count": 21,
           "is_fallback": true,
           "representative_videos": [
             {
@@ -2120,7 +2120,7 @@
       "name": "装备选择",
       "description": "与动作能力直接相关的球拍、球线和参数选择，不包含商品推广。",
       "discipline": "general",
-      "video_count": 70,
+      "video_count": 71,
       "subtopics": [
         {
           "name": "球拍选择与重量",
@@ -2131,8 +2131,8 @@
             "拍重",
             "球拍"
           ],
-          "video_count": 66,
-          "ready_count": 66,
+          "video_count": 67,
+          "ready_count": 67,
           "is_fallback": false,
           "representative_videos": [
             {
@@ -2219,7 +2219,7 @@
       "name": "训练与纠错",
       "description": "训练设计、动作纠错、实战复盘、恢复与体能。",
       "discipline": "general",
-      "video_count": 117,
+      "video_count": 118,
       "subtopics": [
         {
           "name": "专项训练方法",
@@ -2372,8 +2372,8 @@
         {
           "name": "教学与训练综合待细分",
           "keywords": [],
-          "video_count": 71,
-          "ready_count": 71,
+          "video_count": 72,
+          "ready_count": 72,
           "is_fallback": true,
           "representative_videos": [
             {

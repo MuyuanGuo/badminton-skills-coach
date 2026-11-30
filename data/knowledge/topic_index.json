@@ -4,19 +4,19 @@
   "taxonomy_source": "config/topic_taxonomy.json",
   "source": "data/knowledge/douyin_knowledge_base.json",
   "scope": "刘辉羽毛球多来源教学视频（抖音与经核验B站切片）",
-  "source_updated_at": "2026-08-11T09:19:47.612085+00:00",
-  "video_count": 1017,
-  "indexable_video_count": 959,
-  "assigned_video_count": 959,
+  "source_updated_at": "2026-11-30T01:39:58.055258+00:00",
+  "video_count": 1034,
+  "indexable_video_count": 976,
+  "assigned_video_count": 976,
   "unassigned_video_ids": [],
-  "fallback_assigned_video_count": 180,
-  "multi_topic_video_count": 455,
+  "fallback_assigned_video_count": 184,
+  "multi_topic_video_count": 462,
   "categories": [
     {
       "name": "后场技术",
       "description": "后场击球、被动处理、杀吊突击与架拍框架。",
       "discipline": "general",
-      "video_count": 424,
+      "video_count": 430,
       "subtopics": [
         {
           "name": "被动后场与高远",
@@ -30,8 +30,8 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 132,
-          "ready_count": 132,
+          "video_count": 134,
+          "ready_count": 134,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1ZbcUzDEd6",
@@ -56,6 +56,7 @@
             "bilibili:BV1cT8gzWEST",
             "bilibili:BV1Yf421f7rT",
             "bilibili:BV1tDrUYtE46",
+            "7688290769912513765",
             "bilibili:BV1nJLUzZEyK",
             "bilibili:BV1uQ4y1H7gg",
             "bilibili:BV19wXyB5E8G",
@@ -92,6 +93,7 @@
             "bilibili:BV1Xoe9zkEVT",
             "bilibili:BV1GKpceMExM",
             "bilibili:BV1NN411m7sh",
+            "bilibili:BV1YDaW6MEbF",
             "bilibili:BV16G411B7fc",
             "bilibili:BV1NiX9YYEYg",
             "bilibili:BV1avyrB1EeT",
@@ -296,8 +298,8 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 167,
-          "ready_count": 167,
+          "video_count": 169,
+          "ready_count": 169,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1Dh4y1h7vW",
@@ -327,6 +329,7 @@
             "bilibili:BV1XmaAzfE6E",
             "bilibili:BV18KqWYmEx7",
             "bilibili:BV1WM4m1173q",
+            "bilibili:BV1tgho6DE1n",
             "bilibili:BV1c2XCBxE62",
             "bilibili:BV1ZiK6zrE3x",
             "bilibili:BV1kz421i7cj",
@@ -379,6 +382,7 @@
             "bilibili:BV1G8CFYvEKE",
             "bilibili:BV198CdBHEPF",
             "7068835198938516777",
+            "7695819679189495673",
             "bilibili:BV1wm411m7Uf",
             "bilibili:BV1ai421d7ns",
             "bilibili:BV1nGnnztEmA",
@@ -1030,8 +1034,8 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 36,
-          "ready_count": 36,
+          "video_count": 37,
+          "ready_count": 37,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1FB4y1Z7cD",
@@ -1064,6 +1068,7 @@
             "bilibili:BV1szHVzSELW",
             "bilibili:BV1BYftYcEuX",
             "bilibili:BV1VpY7zTE3H",
+            "bilibili:BV1ADeA6vEMY",
             "bilibili:BV1qnYyzpEdf",
             "bilibili:BV1KQ4y137en",
             "bilibili:BV1oNsbebEgo",
@@ -1205,8 +1210,8 @@
             "反拍"
           ],
           "is_fallback": false,
-          "video_count": 41,
-          "ready_count": 41,
+          "video_count": 42,
+          "ready_count": 42,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1ZbcUzDEd6",
@@ -1223,6 +1228,7 @@
             "bilibili:BV1MRSZBvEce",
             "7535400692573211962",
             "bilibili:BV1yiR9BfEpb",
+            "7688290769912513765",
             "bilibili:BV13cTMzgE3U",
             "7550305145877155131",
             "bilibili:BV19GmKBsEJ8",
@@ -1374,8 +1380,8 @@
           "keywords": [],
           "context_any": [],
           "is_fallback": true,
-          "video_count": 15,
-          "ready_count": 15,
+          "video_count": 16,
+          "ready_count": 16,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1QY6qBdEBt",
@@ -1385,6 +1391,7 @@
             "bilibili:BV1tGwezFENf",
             "7054395778814561575",
             "bilibili:BV1B9CrYFETR",
+            "7701751554504832482",
             "bilibili:BV1MZ421T7Lr",
             "bilibili:BV1jGJhz5EwL",
             "bilibili:BV1EjsizyEEz",
@@ -2549,7 +2556,7 @@
       "name": "中前场与抽挡",
       "description": "平抽挡、接杀、防反及中前场高速衔接。",
       "discipline": "general",
-      "video_count": 53,
+      "video_count": 54,
       "subtopics": [
         {
           "name": "平抽挡与高速对抗",
@@ -2698,8 +2705,8 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 40,
-          "ready_count": 40,
+          "video_count": 41,
+          "ready_count": 41,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV18V3Ez2ECs",
@@ -2728,6 +2735,7 @@
             "bilibili:BV1xz4y1M7Lx",
             "7586613438625959217",
             "7154558892742151464",
+            "7697995981703905658",
             "bilibili:BV1S8HVzdEiW",
             "bilibili:BV1MekeBjENe",
             "7609429014616637050",
@@ -3022,7 +3030,7 @@
       "name": "步法与移动",
       "description": "启动、回动、不同步型、重心与场区移动。",
       "discipline": "general",
-      "video_count": 91,
+      "video_count": 95,
       "subtopics": [
         {
           "name": "启动与预动",
@@ -3034,8 +3042,8 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 39,
-          "ready_count": 39,
+          "video_count": 40,
+          "ready_count": 40,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1H1421Q75w",
@@ -3057,6 +3065,7 @@
             "bilibili:BV1amcTztES5",
             "bilibili:BV1Sy421q76d",
             "bilibili:BV16hQ4BqENy",
+            "7707670868080454321",
             "bilibili:BV1xRyWY8EDW",
             "7309303794733485327",
             "7083684012513840424",
@@ -3205,8 +3214,8 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 24,
-          "ready_count": 24,
+          "video_count": 25,
+          "ready_count": 25,
           "needs_visual_review_count": 0,
           "video_ids": [
             "7229889111706848544",
@@ -3216,6 +3225,7 @@
             "7643719807951615482",
             "bilibili:BV1vc411k7aS",
             "7280727710740139264",
+            "7692520969206875121",
             "7659348110628345210",
             "7586613438625959217",
             "7309303794733485327",
@@ -3361,17 +3371,19 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 19,
-          "ready_count": 19,
+          "video_count": 21,
+          "ready_count": 21,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1oH4y1n7s7",
+            "7710196826179664762",
             "7064753436809514281",
             "bilibili:BV1Sy421q76d",
             "7065157571816000809",
             "bilibili:BV1aT4y187RN",
             "7643719807951615482",
             "7309303794733485327",
+            "7695819679189495673",
             "bilibili:BV1tVpceYEaB",
             "7099644893269839144",
             "7353467942706695458",
@@ -3405,6 +3417,27 @@
                 "title": 2,
                 "focus": 2,
                 "evidence": 6
+              },
+              "assignment_method": "rule_match"
+            },
+            {
+              "video_id": "7710196826179664762",
+              "title": "简配版马来步 比较适合业余球友，应对来球比较快的时候 ，可以用这种马来步",
+              "url": "https://www.douyin.com/video/7710196826179664762",
+              "category": "步法与移动",
+              "confidence": "medium",
+              "processing_status": "ready",
+              "answer_eligibility": "primary",
+              "evidence_roles": [
+                "action",
+                "principle"
+              ],
+              "topic": "简配版马来步 比较适合业余球友",
+              "score": 15,
+              "match_basis": {
+                "title": 2,
+                "focus": 1,
+                "evidence": 0
               },
               "assignment_method": "rule_match"
             },
@@ -3471,29 +3504,6 @@
                 "evidence": 2
               },
               "assignment_method": "rule_match"
-            },
-            {
-              "video_id": "bilibili:BV1aT4y187RN",
-              "title": "后场球怎么做半侧身步法？ 和半侧身最搭的万能步法！别再只会用马来步了，学万能步才是王道",
-              "url": "https://www.bilibili.com/video/BV1aT4y187RN/",
-              "category": "步法与移动",
-              "confidence": "medium",
-              "processing_status": "ready",
-              "answer_eligibility": "primary",
-              "evidence_roles": [
-                "action",
-                "correction",
-                "mechanism",
-                "principle"
-              ],
-              "topic": "后场球怎么做半侧身步法？ 和半侧身最搭的万能步法！别再只会用马来步了",
-              "score": 11,
-              "match_basis": {
-                "title": 1,
-                "focus": 1,
-                "evidence": 2
-              },
-              "assignment_method": "rule_match"
             }
           ]
         },
@@ -3507,11 +3517,12 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 5,
-          "ready_count": 5,
+          "video_count": 6,
+          "ready_count": 6,
           "needs_visual_review_count": 0,
           "video_ids": [
             "7085169366005714217",
+            "7707670868080454321",
             "7280727710740139264",
             "7275536378321014051",
             "bilibili:BV1SK411v7FG",
@@ -3539,6 +3550,28 @@
                 "title": 2,
                 "focus": 2,
                 "evidence": 11
+              },
+              "assignment_method": "rule_match"
+            },
+            {
+              "video_id": "7707670868080454321",
+              "title": "高低重心转换 高转低最好不要小跳启动",
+              "url": "https://www.douyin.com/video/7707670868080454321",
+              "category": "步法与移动",
+              "confidence": "medium",
+              "processing_status": "ready",
+              "answer_eligibility": "primary",
+              "evidence_roles": [
+                "action",
+                "correction",
+                "principle"
+              ],
+              "topic": "高低重心转换 高转低最好不要小跳启动",
+              "score": 11,
+              "match_basis": {
+                "title": 1,
+                "focus": 1,
+                "evidence": 2
               },
               "assignment_method": "rule_match"
             },
@@ -3609,31 +3642,6 @@
                 "title": 0,
                 "focus": 0,
                 "evidence": 3
-              },
-              "assignment_method": "rule_match"
-            },
-            {
-              "video_id": "bilibili:BV1V84y1Z7eJ",
-              "title": "鱼跃千万别学林丹 适合90%羽毛球友的鱼跃救球方式 李宗伟式鱼跃技巧",
-              "url": "https://www.bilibili.com/video/BV1V84y1Z7eJ/",
-              "category": "训练与纠错",
-              "confidence": "supplemental_note_only",
-              "processing_status": "ready",
-              "answer_eligibility": "supplemental",
-              "evidence_roles": [
-                "action",
-                "correction",
-                "mechanism",
-                "practice",
-                "principle",
-                "safety_boundary"
-              ],
-              "topic": "鱼跃千万别学林丹 适合90%羽毛球友的鱼跃救球方式 李宗伟式鱼跃技巧",
-              "score": 9,
-              "match_basis": {
-                "title": 1,
-                "focus": 1,
-                "evidence": 0
               },
               "assignment_method": "rule_match"
             }
@@ -3922,7 +3930,7 @@
       "name": "发力与身体运用",
       "description": "放松传导、身体旋转、内外旋、击球空间与挥拍路径。",
       "discipline": "general",
-      "video_count": 380,
+      "video_count": 385,
       "subtopics": [
         {
           "name": "放松、传导与爆发",
@@ -4124,10 +4132,11 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 61,
-          "ready_count": 61,
+          "video_count": 62,
+          "ready_count": 62,
           "needs_visual_review_count": 0,
           "video_ids": [
+            "7710978810346586105",
             "7494729488699559225",
             "7492357671853526329",
             "7057722299855801641",
@@ -4191,6 +4200,29 @@
             "bilibili:BV1Ua8kzxEcE"
           ],
           "representative_videos": [
+            {
+              "video_id": "7710978810346586105",
+              "title": "腰腹带动 腰腹向前的时候大臂不能动，大臂向前的时候小臂不能动， 就可以做到腰腹带动大臂带动小臂",
+              "url": "https://www.douyin.com/video/7710978810346586105",
+              "category": "发力与身体运用",
+              "confidence": "medium",
+              "processing_status": "ready",
+              "answer_eligibility": "primary",
+              "evidence_roles": [
+                "action",
+                "correction",
+                "mechanism",
+                "principle"
+              ],
+              "topic": "腰腹带动 腰腹向前的时候大臂不能动",
+              "score": 24,
+              "match_basis": {
+                "title": 3,
+                "focus": 2,
+                "evidence": 0
+              },
+              "assignment_method": "rule_match"
+            },
             {
               "video_id": "7494729488699559225",
               "title": "腰腹发力 手放好位置，感受腰腹发力的方向，只有把方向做对，击球才能有效果",
@@ -4282,29 +4314,6 @@
                 "evidence": 5
               },
               "assignment_method": "rule_match"
-            },
-            {
-              "video_id": "7346781656461724963",
-              "title": "腰腹发力，和我们生活一样，要张弛有度才合适",
-              "url": "https://www.douyin.com/video/7346781656461724963",
-              "category": "发力与身体运用",
-              "confidence": "medium",
-              "processing_status": "ready",
-              "answer_eligibility": "primary",
-              "evidence_roles": [
-                "action",
-                "correction",
-                "mechanism",
-                "principle"
-              ],
-              "topic": "腰腹发力",
-              "score": 14,
-              "match_basis": {
-                "title": 1,
-                "focus": 1,
-                "evidence": 5
-              },
-              "assignment_method": "rule_match"
             }
           ]
         },
@@ -4318,8 +4327,8 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 113,
-          "ready_count": 113,
+          "video_count": 114,
+          "ready_count": 114,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1bF6SYtEGz",
@@ -4409,6 +4418,7 @@
             "bilibili:BV1N8zCBFEib",
             "7641533740292048049",
             "bilibili:BV14m4y1x7dH",
+            "bilibili:BV1YDaW6MEbF",
             "7523163965838003514",
             "7077740726926298402",
             "7502895214820085049",
@@ -4563,14 +4573,15 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 71,
-          "ready_count": 71,
+          "video_count": 73,
+          "ready_count": 73,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1y4421F7KV",
             "bilibili:BV1DW4y1A7fx",
             "7055491154288102667",
             "bilibili:BV1ayeozEEWJ",
+            "7692520969206875121",
             "7440406891664133428",
             "bilibili:BV1keSEB1Ew9",
             "bilibili:BV1p34y1V7qa",
@@ -4621,6 +4632,7 @@
             "bilibili:BV1iF411k7R2",
             "bilibili:BV1fi421673F",
             "bilibili:BV1Qi4y1H7gt",
+            "7687174278156506085",
             "7524557392328461627",
             "bilibili:BV1Dh4y1h7vW",
             "7661940775983482097",
@@ -4732,25 +4744,24 @@
               "assignment_method": "rule_match"
             },
             {
-              "video_id": "7440406891664133428",
-              "title": "压球新讲 就算追求贴球发力，也得是建立在能把动作做完的基础上贴，怕打不到球也会本能的把球拍接近球而失去发力空间，这都是不对的",
-              "url": "https://www.douyin.com/video/7440406891664133428",
-              "category": "发力与身体运用",
+              "video_id": "7692520969206875121",
+              "title": "手脚配速 这种是衔接型的手段，不是最高点击球不好，是要看什么时候用",
+              "url": "https://www.douyin.com/video/7692520969206875121",
+              "category": "握拍与基本动作",
               "confidence": "medium",
               "processing_status": "ready",
               "answer_eligibility": "primary",
               "evidence_roles": [
-                "action",
-                "equipment",
+                "correction",
                 "mechanism",
                 "principle"
               ],
-              "topic": "压球新讲 就算追求贴球发力",
-              "score": 15,
+              "topic": "手脚配速 这种是衔接型的手段",
+              "score": 16,
               "match_basis": {
-                "title": 2,
-                "focus": 1,
-                "evidence": 0
+                "title": 1,
+                "focus": 0,
+                "evidence": 10
               },
               "assignment_method": "rule_match"
             }
@@ -4769,11 +4780,12 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 144,
-          "ready_count": 144,
+          "video_count": 145,
+          "ready_count": 145,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1P4DGYrE8B",
+            "7710978810346586105",
             "bilibili:BV1EADqYPEjo",
             "7322291358931127592",
             "7383154379915906319",
@@ -4944,6 +4956,29 @@
               "assignment_method": "rule_match"
             },
             {
+              "video_id": "7710978810346586105",
+              "title": "腰腹带动 腰腹向前的时候大臂不能动，大臂向前的时候小臂不能动， 就可以做到腰腹带动大臂带动小臂",
+              "url": "https://www.douyin.com/video/7710978810346586105",
+              "category": "发力与身体运用",
+              "confidence": "medium",
+              "processing_status": "ready",
+              "answer_eligibility": "primary",
+              "evidence_roles": [
+                "action",
+                "correction",
+                "mechanism",
+                "principle"
+              ],
+              "topic": "腰腹带动 腰腹向前的时候大臂不能动",
+              "score": 32,
+              "match_basis": {
+                "title": 3,
+                "focus": 1,
+                "evidence": 11
+              },
+              "assignment_method": "rule_match"
+            },
+            {
               "video_id": "bilibili:BV1EADqYPEjo",
               "title": "羽毛球杀球怎么杀得快？快杀理论知识+动作示范！P.S抡大臂就不可能快",
               "url": "https://www.bilibili.com/video/BV1EADqYPEjo/",
@@ -5014,30 +5049,6 @@
                 "evidence": 12
               },
               "assignment_method": "rule_match"
-            },
-            {
-              "video_id": "bilibili:BV1a64y1P76h",
-              "title": "发力时怎样让大臂停住？ 内旋动作原理和训练方法！好不好用自己试下就知道啦",
-              "url": "https://www.bilibili.com/video/BV1a64y1P76h/",
-              "category": "发力与身体运用",
-              "confidence": "medium",
-              "processing_status": "ready",
-              "answer_eligibility": "primary",
-              "evidence_roles": [
-                "action",
-                "correction",
-                "mechanism",
-                "practice",
-                "principle"
-              ],
-              "topic": "发力时怎样让大臂停住？ 内旋动作原理和训练方法！好不好用自己试下就知道啦",
-              "score": 23,
-              "match_basis": {
-                "title": 1,
-                "focus": 1,
-                "evidence": 14
-              },
-              "assignment_method": "rule_match"
             }
           ]
         },
@@ -5046,11 +5057,12 @@
           "keywords": [],
           "context_any": [],
           "is_fallback": true,
-          "video_count": 29,
-          "ready_count": 29,
+          "video_count": 30,
+          "ready_count": 30,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1TdHZz2EG3",
+            "bilibili:BV1nTpb66Eou",
             "bilibili:BV1Dg7WzyEyM",
             "bilibili:BV1Zi4y1h7he",
             "bilibili:BV1Az421f7xP",
@@ -5097,6 +5109,29 @@
                 "principle"
               ],
               "topic": "【羽毛球发力】慢球为什么难接？教你一个练习找到慢球节奏！不用借力一样发力",
+              "score": 0,
+              "match_basis": {
+                "title": 0,
+                "focus": 0,
+                "evidence": 0
+              },
+              "assignment_method": "category_fallback"
+            },
+            {
+              "video_id": "bilibili:BV1nTpb66Eou",
+              "title": "业余反手学不好的原因！都是大实话 90%业余中招",
+              "url": "https://www.bilibili.com/video/BV1nTpb66Eou/",
+              "category": "发力与身体运用",
+              "confidence": "medium",
+              "processing_status": "ready",
+              "answer_eligibility": "primary",
+              "evidence_roles": [
+                "action",
+                "correction",
+                "mechanism",
+                "principle"
+              ],
+              "topic": "业余反手学不好的原因！都是大实话 90%业余中招",
               "score": 0,
               "match_basis": {
                 "title": 0,
@@ -5168,29 +5203,6 @@
                 "principle"
               ],
               "topic": "为何集中发力和大发力相悖？巧发力 vs 大发力！可能很多人看不懂",
-              "score": 0,
-              "match_basis": {
-                "title": 0,
-                "focus": 0,
-                "evidence": 0
-              },
-              "assignment_method": "category_fallback"
-            },
-            {
-              "video_id": "bilibili:BV1px4y147uG",
-              "title": "力传导连贯发力教学！全发力不连贯传导链断了的试试改变这个细节",
-              "url": "https://www.bilibili.com/video/BV1px4y147uG/",
-              "category": "发力与身体运用",
-              "confidence": "medium",
-              "processing_status": "ready",
-              "answer_eligibility": "primary",
-              "evidence_roles": [
-                "action",
-                "correction",
-                "mechanism",
-                "principle"
-              ],
-              "topic": "力传导连贯发力教学！全发力不连贯传导链断了的试试改变这个细节",
               "score": 0,
               "match_basis": {
                 "title": 0,
@@ -5880,7 +5892,7 @@
       "name": "发球与接发",
       "description": "单双打发球、接发、变化和发接发目的性。",
       "discipline": "general",
-      "video_count": 47,
+      "video_count": 48,
       "subtopics": [
         {
           "name": "发小球",
@@ -5891,8 +5903,8 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 10,
-          "ready_count": 10,
+          "video_count": 11,
+          "ready_count": 11,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1RD421n7iC",
@@ -5901,6 +5913,7 @@
             "bilibili:BV14E421M7ye",
             "7589590613499595185",
             "7626127268884067249",
+            "7704984238512865978",
             "7522041413614816570",
             "bilibili:BV1Nr4y1R7Rq",
             "7113001319694224655",
@@ -6572,7 +6585,7 @@
       "name": "双打战术",
       "description": "双打轮转、防守站位、封网和攻防组织。",
       "discipline": "doubles",
-      "video_count": 31,
+      "video_count": 32,
       "subtopics": [
         {
           "name": "轮转与补位",
@@ -6737,15 +6750,41 @@
             "队友"
           ],
           "is_fallback": false,
-          "video_count": 3,
-          "ready_count": 3,
+          "video_count": 4,
+          "ready_count": 4,
           "needs_visual_review_count": 0,
           "video_ids": [
+            "7702858487433628793",
             "7621243051541587889",
             "7414339897990843663",
             "7122277769202896163"
           ],
           "representative_videos": [
+            {
+              "video_id": "7702858487433628793",
+              "title": "双打防守规则 提前规划好，能大大提高防守质量",
+              "url": "https://www.douyin.com/video/7702858487433628793",
+              "category": "双打战术",
+              "confidence": "medium",
+              "processing_status": "ready",
+              "answer_eligibility": "primary",
+              "evidence_roles": [
+                "action",
+                "correction",
+                "equipment",
+                "mechanism",
+                "principle",
+                "tactics"
+              ],
+              "topic": "双打防守规则 提前规划好",
+              "score": 10,
+              "match_basis": {
+                "title": 1,
+                "focus": 1,
+                "evidence": 1
+              },
+              "assignment_method": "rule_match"
+            },
             {
               "video_id": "7621243051541587889",
               "title": "双打防守思路 你总会遇到你挑不起来的进攻",
@@ -7325,7 +7364,7 @@
       "name": "单打战术",
       "description": "单打线路、落点、节奏、攻防转换与目的性。",
       "discipline": "singles",
-      "video_count": 35,
+      "video_count": 36,
       "subtopics": [
         {
           "name": "线路与落点选择",
@@ -7766,8 +7805,8 @@
           "keywords": [],
           "context_any": [],
           "is_fallback": true,
-          "video_count": 20,
-          "ready_count": 20,
+          "video_count": 21,
+          "ready_count": 21,
           "needs_visual_review_count": 0,
           "video_ids": [
             "7630800123594285305",
@@ -7775,6 +7814,7 @@
             "bilibili:BV1Tu4y177Pi",
             "7154187492487335203",
             "7069948509838904591",
+            "7708714907688695909",
             "7252154554828033295",
             "bilibili:BV1U88kzoE71",
             "bilibili:BV1k8411D7Ts",
@@ -7914,7 +7954,7 @@
       "name": "装备选择",
       "description": "与动作能力直接相关的球拍、球线和参数选择，不包含商品推广。",
       "discipline": "general",
-      "video_count": 70,
+      "video_count": 71,
       "subtopics": [
         {
           "name": "球拍选择与重量",
@@ -7927,8 +7967,8 @@
           ],
           "context_any": [],
           "is_fallback": false,
-          "video_count": 66,
-          "ready_count": 66,
+          "video_count": 67,
+          "ready_count": 67,
           "needs_visual_review_count": 0,
           "video_ids": [
             "bilibili:BV1VejRziExt",
@@ -7976,6 +8016,7 @@
             "bilibili:BV1sKRjBREQj",
             "7101123673062378767",
             "7272944156618542336",
+            "7687174278156506085",
             "7112628690395106560",
             "bilibili:BV1QD421g7Gb",
             "bilibili:BV1ZjftBHEgW",
@@ -8257,7 +8298,7 @@
       "name": "训练与纠错",
       "description": "训练设计、动作纠错、实战复盘、恢复与体能。",
       "discipline": "general",
-      "video_count": 117,
+      "video_count": 118,
       "subtopics": [
         {
           "name": "专项训练方法",
@@ -8763,8 +8804,8 @@
           "keywords": [],
           "context_any": [],
           "is_fallback": true,
-          "video_count": 71,
-          "ready_count": 71,
+          "video_count": 72,
+          "ready_count": 72,
           "needs_visual_review_count": 0,
           "video_ids": [
             "7061422431386324264",
@@ -8777,6 +8818,7 @@
             "7079966173307194639",
             "7307817481257766178",
             "7059927286186822946",
+            "7701752721749384099",
             "7591112983016940977",
             "7193151905139395872",
             "7094072057608047913",

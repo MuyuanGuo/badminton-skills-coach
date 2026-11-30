@@ -23,6 +23,7 @@ RUNTIME_SKILL_PATHS = {
     "references/runtime-store.sqlite3",
     "references/topic-index.md",
     "references/topic-map.json",
+    "references/transcript-evidence-review.json",
     "scripts/audit_answer.py",
     "scripts/answer_candidate_selection.py",
     "scripts/answer_constraints.py",
@@ -47,6 +48,7 @@ RUNTIME_SKILL_PATHS = {
     "scripts/runtime_store.py",
     "scripts/search_knowledge.py",
     "scripts/token_budget.py",
+    "scripts/transcript_evidence_review.py",
 }
 
 # These deterministic mirrors are useful for maintainer parity checks. They are

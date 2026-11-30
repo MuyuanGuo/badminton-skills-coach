@@ -742,6 +742,9 @@ rank_bounded_note_evidence = (
     _retrieval_projection.rank_bounded_note_evidence
 )
 compact_lookup_feedback = _retrieval_projection.compact_lookup_feedback
+_transcript_review = load_component(
+    "liuhui_transcript_evidence_review", "transcript_evidence_review.py"
+)
 
 
 def primary_content_cluster_id(candidate):
@@ -1044,6 +1047,7 @@ def lookup_videos(
     segment_limit=6,
     include_query_match=True,
     chunk_hints_by_video=None,
+    reviewed_windows_by_video=None,
 ):
     knowledge, retrieval_index, rules = load_resources()
     videos = knowledge_video_map(knowledge, video_ids)
@@ -1093,6 +1097,9 @@ def lookup_videos(
             if video.get("transcript_segments") is not None
             else {**video, "transcript_segments": transcript_segments}
         )
+        withheld_indexes, teaching_note, cautions = _transcript_review.filter_evidence(
+            video_id, transcript_segments, compact_teaching_note(video["teaching_note"])
+        )
         result = {
             "video_id": video_id,
             "evidence": evidence_descriptor(video),
@@ -1113,13 +1120,14 @@ def lookup_videos(
             "url": video["url"],
             "duration_seconds": video["duration_seconds"],
             "quality": compact_quality(video.get("quality")),
-            "teaching_note": compact_teaching_note(video["teaching_note"]),
+            "teaching_note": teaching_note,
             "transcript_evidence": rank_transcript_evidence(
                 evidence_video,
                 query,
                 expansion,
                 limit=segment_limit,
                 chunk_hints=(chunk_hints_by_video or {}).get(video_id),
+                withheld_indexes=withheld_indexes,
             ),
             "retrieval_summary": {
                 "topic_ids": record.get("topic_ids", []),
@@ -1140,6 +1148,13 @@ def lookup_videos(
                 query,
                 expansion,
                 limit=segment_limit,
+            )
+        if cautions:
+            result["transcript_evidence_cautions"] = cautions
+        reviewed_windows = (reviewed_windows_by_video or {}).get(video_id)
+        if reviewed_windows:
+            result["verified_transcript_windows"] = _transcript_review.exact_reviewed_windows(
+                transcript_segments, reviewed_windows, withheld_indexes
             )
         if video_id in candidates:
             candidate = candidates[video_id]

@@ -6,6 +6,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -215,6 +216,105 @@ class AnswerPacketTests(unittest.TestCase):
             for window_id in video["window_ids"]
         }
         self.assertEqual(referenced, set(packet["evidence_windows"]))
+
+    def test_fallback_prefers_equally_strong_compound_claim_window(self):
+        focused_window = {"timestamp": "00:10-00:20", "text": "动作一的关键证据"}
+        evidence = [
+            {
+                "label": "V1",
+                "evidence_id": "weaker_scope",
+                "directness": "scoped",
+                "scope": "additional_specific_scope_only_not_unrestricted_full_question_proof",
+                "window_support": {"rank": 2},
+            },
+            {
+                "label": "V2",
+                "evidence_id": "exact_scope",
+                "directness": "scoped",
+                "scope": "exact_query_unit_scope_only",
+                "window_support": {"rank": 2},
+                "claim_windows": [focused_window],
+            },
+        ]
+        context = {
+            "question_interpretation": {},
+            "evidence_layer_contract": {"max_synthesis_evidence_per_claim": 1},
+            "claim_evidence_map": [
+                {
+                    "claim_id": "Q1",
+                    "kind": "question_unit",
+                    "text": "动作一",
+                    "status": "conditional",
+                    "confidence_ceiling": "moderate",
+                    "evidence": evidence,
+                }
+            ],
+        }
+        plan = self.packet_runtime.build_closed_answer_plan(context, [])
+        self.assertEqual(plan["claim_directives"][0]["evidence_labels"], ["V1"])
+        context["selected_videos"] = [
+            {
+                "evidence_id": "exact_scope",
+                "transcript_evidence_by_query_unit": {"动作一": focused_window},
+            }
+        ]
+        plan = self.packet_runtime.build_closed_answer_plan(context, [])
+        self.assertEqual(plan["claim_directives"][0]["evidence_labels"], ["V2"])
+        self.assertEqual(context["claim_evidence_map"][0]["evidence"], evidence)
+
+    def test_relational_comparison_has_no_independent_question_window_lookup(self):
+        windows = self.runtime.lookup_question_unit_windows(
+            None,
+            [],
+            ["动作一", "动作二哪个先"],
+            False,
+            None,
+            requested_output="comparison",
+        )
+        self.assertEqual(windows, {})
+
+    def test_budget_preserves_both_claim_and_reviewed_atom_windows(self):
+        packet = {
+            "answer_plan": {
+                "mode": "hybrid_reviewed_atoms_and_claim_evidence",
+                "selected_evidence_atoms": [{"window_ids": ["atom"]}],
+            },
+            "claim_evidence_map": [{"evidence": [{"window_ids": ["claim"]}]}],
+            "selected_videos": [{"window_ids": ["optional", "atom", "claim"]}],
+            "evidence_windows": {
+                "optional": {"text": "额外文字" * 100},
+                "atom": {"text": "复核来源"},
+                "claim": {"text": "限定主张来源"},
+            },
+        }
+        with patch.object(self.packet_runtime, "ANSWER_PACKET_TARGET_BYTES", 550):
+            self.packet_runtime.enforce_answer_packet_budget(packet)
+        self.assertEqual(packet["selected_videos"][0]["window_ids"], ["atom", "claim"])
+        self.assertEqual(set(packet["evidence_windows"]), {"atom", "claim"})
+
+    def test_fallback_prefers_claim_windows_before_optional_notes(self):
+        review_windows = [
+            {"timestamp": f"00:{index:02}-00:{index + 1:02}", "text": f"证据{index}"}
+            for index in range(0, 10, 2)
+        ]
+        video = {
+            "video_id": "1",
+            "evidence_id": "1",
+            "teaching_note": {
+                "evidence": [
+                    {"timestamp": "00:12-00:13", "text": "补充笔记一"},
+                    {"timestamp": "00:14-00:15", "text": "补充笔记二"},
+                ]
+            },
+        }
+        projected = self.packet_runtime.compact_video(video, [], True, review_windows)
+        self.assertEqual(
+            [
+                (window["timestamp"], window["text"])
+                for window in projected["evidence_windows"][: len(review_windows)]
+            ],
+            [(window["timestamp"], window["text"]) for window in review_windows],
+        )
 
     def test_mixed_plan_keeps_fallback_claim_windows_without_empty_videos(self):
         context = copy.deepcopy(self.context)

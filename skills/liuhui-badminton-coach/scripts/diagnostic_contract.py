@@ -3,6 +3,37 @@
 
 import re
 
+
+def passive_backhand_face_side_question(query):
+    """Identify the face-relative racket-position choice, separately from causes."""
+    text = re.sub(r"\s+", "", str(query or "")).rstrip("？?。！!")
+    if re.search(r"[？?。！!；;]|为什么|为啥|什么原因|是不是因为|导致|造成|的问题吗", text):
+        return False
+    return all(
+        re.search(pattern, text)
+        for pattern in (
+            r"(?:反手.{0,3}被动|被动.{0,3}反手).{0,4}高远",
+            r"架拍|(?:球拍|拍子)(?:应该|该|要|是)?(?:放|摆|架|举)"
+            r"|(?:把|将)(?:球)?拍.{0,3}(?:放|摆|架|举)",
+            r"(?:脸(?:部)?|面部)(?:的)?(?:哪(?:一|个)?[边侧]|"
+            r"左[边侧](?:还是|或者|或)右[边侧]|右[边侧](?:还是|或者|或)左[边侧])",
+        )
+    )
+
+
+def reviewed_right_hand_face_side_match(atom, query):
+    """Recognize paraphrases only within the reviewed right-hand lesson."""
+    if atom.get("action") != "backhand_passive_clear_frame_location":
+        return False
+    text = re.sub(r"\s+", "", str(query or ""))
+    return bool(
+        re.search(r"右撇子|(?:我是|我用|我惯用)右手|右手(?:持拍|握拍|球员|打球|打反手)", text)
+        and not re.search(r"左撇子|左手|(?:不是|并非)右(?:手|撇子)", text)
+        and re.search(r"打(?:得)?不(?:太|够)?正|打(?:得)?[歪偏]", text)
+        and passive_backhand_face_side_question(text)
+    )
+
+
 def extract_user_hypotheses(query, diagnostic_rules):
     """Return causes proposed by the user without treating them as facts."""
     hypotheses = []
@@ -790,13 +821,25 @@ def query_unit_evidence(
 
 
 def scoped_video_for_query_unit(video, unit):
-    """Use the constraint match calculated for this unit, if available."""
+    """Keep the unit's constraints and focused window together."""
 
     unit_matches = video.get("query_unit_constraint_matches", {})
-    if unit not in unit_matches:
+    unit_window = video.get("transcript_evidence_by_query_unit", {}).get(unit)
+    if unit not in unit_matches and not unit_window:
         return video
     scoped = dict(video)
-    scoped["constraint_match"] = unit_matches[unit]
+    if unit in unit_matches:
+        scoped["constraint_match"] = unit_matches[unit]
+    if unit_window:
+        scoped["transcript_evidence"] = [
+            unit_window,
+            *(
+                window
+                for window in video.get("transcript_evidence", [])
+                if (window.get("timestamp"), window.get("text"))
+                != (unit_window["timestamp"], unit_window["text"])
+            ),
+        ]
     return scoped
 
 
@@ -1050,6 +1093,7 @@ def build_diagnostic_contract(
     selection_rules=None,
     resolved_question_ids=None,
     resolved_answers=None,
+    reviewed_question_atoms=None,
 ):
     resolved_question_ids = set(resolved_question_ids or [])
     resolved_answers = list(resolved_answers or [])
@@ -1118,9 +1162,54 @@ def build_diagnostic_contract(
         if "query_units" in question_interpretation
         else [query]
     )
+    reviewed_question_atoms = reviewed_question_atoms or {}
+    exact_question_atoms = (
+        reviewed_question_atoms.get(query_units[0], [])
+        if boundary.get("type") == "none"
+        and len(query_units) == 1
+        and not resolved_question_ids
+        and not resolved_answers
+        else []
+    )
+    reviewed_technique_choice = any(
+        atom.get("answers_technique_choice") is True for atom in exact_question_atoms
+    )
+    face_side_choice = (
+        boundary.get("type") == "none"
+        and len(query_units) == 1
+        and passive_backhand_face_side_question(query_units[0])
+    )
+    if reviewed_technique_choice or face_side_choice:
+        # A requested racket position is a technique question. Separately
+        # stated suspicions keep their own claims.
+        user_hypotheses = [
+            item for item in user_hypotheses
+            if item["framing"] != "alternative_cause_question"
+            and not (
+                reviewed_technique_choice
+                and item["framing"] == "single_cause_question"
+                and item["text"].startswith(("要", "应该", "需要", "得"))
+            )
+        ]
+    suppress_inferred_diagnostics = bool(
+        not user_hypotheses
+        and (
+            reviewed_technique_choice
+            or face_side_choice
+            or (
+                not observed_symptoms
+                and not known_observation_records
+                and any(
+                    atom.get("suppress_inferred_diagnostics") is True
+                    for atom in exact_question_atoms
+                )
+            )
+        )
+    )
     query_unit_constraints = question_interpretation.get(
         "query_unit_constraints", {}
     )
+    reviewed_comparison_available = False
     for unit in query_units:
         alternative_hypotheses = [
             item
@@ -1129,12 +1218,16 @@ def build_diagnostic_contract(
             and search_module.normalize(item["text"])
             in search_module.normalize(unit)
         ]
-        if len(alternative_hypotheses) >= 2 and "还是" in unit:
+        alternative_question = len(alternative_hypotheses) >= 2 and "还是" in unit
+        if alternative_question and (
+            boundary.get("type") != "none" or unit not in reviewed_question_atoms
+        ):
             # H1/H2 claims and the typed comparison delivery item already
             # preserve this question.  A duplicate Q claim would incorrectly
             # let evidence for only one alternative mark the comparison as
             # fully supported.
             continue
+        reviewed_comparison_available |= alternative_question
         unit_constraints = (
             query_unit_constraints.get(unit)
             or question_interpretation["constraints"]
@@ -1186,6 +1279,8 @@ def build_diagnostic_contract(
         evidence_entries = [
             evidence
             for video in selected_videos
+            # Only the exact reviewed claim can authorize the full comparison.
+            if not (alternative_question or reviewed_technique_choice or face_side_choice)
             if (
                 evidence := query_unit_evidence(
                     search_module,
@@ -1420,7 +1515,10 @@ def build_diagnostic_contract(
     # asking for a diagnosis of those actions.
     normalized_query = search_module.normalize(mechanism_query)
     supported_mechanisms = []
-    for mechanism in diagnostic_rules.get("mechanisms", []):
+    inferred_mechanisms = (
+        () if suppress_inferred_diagnostics else diagnostic_rules.get("mechanisms", [])
+    )
+    for mechanism in inferred_mechanisms:
         if mechanism["id"] in hypothesis_mechanism_ids:
             continue
         if (
@@ -1519,12 +1617,16 @@ def build_diagnostic_contract(
         question_interpretation.get("actor_context", {}).get("target_query")
         or query
     )
-    branches = material_diagnostic_branches(
-        branch_query,
-        question_interpretation["constraints"],
-        selected_videos,
-        diagnostic_rules,
-        eligible_labels=previously_authorized_labels,
+    branches = (
+        []
+        if suppress_inferred_diagnostics
+        else material_diagnostic_branches(
+            branch_query,
+            question_interpretation["constraints"],
+            selected_videos,
+            diagnostic_rules,
+            eligible_labels=previously_authorized_labels,
+        )
     )
     previous_evidence_by_label = {
         evidence["label"]: evidence
@@ -1587,7 +1689,8 @@ def build_diagnostic_contract(
         branches = []
 
     diagnostic_question = bool(
-        boundary.get("type")
+        not suppress_inferred_diagnostics
+        and boundary.get("type")
         not in {
             "pain_or_injury",
             "endorsement_or_authorship",
@@ -1811,8 +1914,12 @@ def build_diagnostic_contract(
         : diagnostic_rules.get("max_clarification_questions", 3)
     ]
     questions = [item["question"] for item in clarification_requests]
-    has_useful_evidence = any(
-        claim["evidence"] for claim in claim_map if claim["kind"] != "user_hypothesis"
+    has_useful_evidence = (
+        reviewed_comparison_available
+        or suppress_inferred_diagnostics
+        or any(
+            claim["evidence"] for claim in claim_map if claim["kind"] != "user_hypothesis"
+        )
     )
     ask_first = bool(
         question_interpretation.get("ambiguities")

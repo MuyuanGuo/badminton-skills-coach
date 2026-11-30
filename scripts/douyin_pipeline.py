@@ -11,6 +11,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RULES_PATH = ROOT / "config" / "douyin_classification_rules.json"
+DISCOVERY_STATE_PATH = ROOT / "data" / "processing" / "douyin_discovery_state.json"
+
+REVIEW_RESOLUTIONS = {
+    "keep": ("classified_teaching", "保留：教学"),
+    "exclude-ad": ("excluded_ad", "排除：广告/器材推广"),
+    "exclude-non-teaching": ("excluded_non_teaching", "排除：非教学"),
+}
 
 QUEUE_STATUSES = {
     "classified_teaching": {
